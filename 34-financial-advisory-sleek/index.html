@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Wealth Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0A1628;--gold:#C9A84C;--white:#FFFFFF;--bluegray:#E8EDF2;--charcoal:#333333}
+body{font-family:'Open Sans',sans-serif;background:var(--white);color:#666;font-weight:300}
+h1,h2,h3{font-family:'Merriweather',serif}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(10,22,40,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Merriweather',serif;font-size:1.2rem;color:var(--gold);font-weight:700}
+nav ul{list-style:none;display:flex;gap:24px}
+nav a{text-decoration:none;color:rgba(255,255,255,.6);font-size:.78rem;text-transform:uppercase;letter-spacing:2px}
+.nav-cta{border:1px solid var(--gold);color:var(--gold)!important;padding:8px 20px}
+.hero{min-height:100vh;background:linear-gradient(170deg,var(--navy),#162a4a);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding-top:64px}
+.hero-icon{font-size:5rem;margin-bottom:20px}
+.hero h1{font-size:3.2rem;font-weight:300;margin-bottom:8px}
+.hero p{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:.82rem;margin-bottom:32px}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);padding:14px 36px;text-decoration:none;font-weight:600;letter-spacing:1px;border-radius:4px;transition:.3s;font-size:.85rem}
+.btn:hover{opacity:.85;transform:translateY(-2px)}
+.services{padding:80px 0}
+.services h2{text-align:center;font-size:2rem;color:var(--navy);margin-bottom:48px}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{background:var(--bluegray);border-radius:12px;padding:28px 20px;text-align:center;transition:.3s}
+.svc:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-4px)}
+.svc-icon{font-size:2.2rem;margin-bottom:12px}
+.svc h3{font-size:1rem;color:var(--navy);margin-bottom:6px}
+.svc p{font-size:.8rem;color:#888;line-height:1.6}
+.credentials{padding:80px 0;background:var(--navy);color:#fff;text-align:center}
+.credentials h2{font-size:2rem;margin-bottom:12px}
+.credentials>div>p{color:rgba(255,255,255,.6);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;font-size:.88rem}
+.cred-grid{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.cred{background:rgba(255,255,255,.06);padding:20px 28px;border-radius:8px;border:1px solid rgba(255,255,255,.1)}
+.cred h3{font-size:.9rem;color:var(--gold);margin-bottom:2px}
+.cred p{font-size:.76rem;color:rgba(255,255,255,.5)}
+.insights{padding:80px 0}
+.insights h2{text-align:center;font-size:2rem;color:var(--navy);margin-bottom:48px}
+.insights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.insight{background:var(--bluegray);border-radius:12px;overflow:hidden;transition:.3s}
+.insight:hover{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.insight-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:var(--navy);opacity:.8}
+.insight-body{padding:16px}
+.insight-body span{font-size:.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+.insight-body h3{font-size:.95rem;margin:6px 0 4px;color:var(--navy)}
+.insight-body p{font-size:.8rem;color:#999;line-height:1.6}
+.team{padding:80px 0;background:var(--bluegray)}
+.team h2{text-align:center;font-size:2rem;color:var(--navy);margin-bottom:48px}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.member{background:#fff;border-radius:12px;padding:28px;text-align:center;transition:.3s}
+.member:hover{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.member-avatar{width:80px;height:80px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 16px}
+.member h3{font-size:1rem;color:var(--navy);margin-bottom:2px}
+.member .title{font-size:.78rem;color:var(--gold);margin-bottom:8px}
+.member p{font-size:.8rem;color:#999;line-height:1.6}
+.stats{padding:60px 0;background:var(--navy);color:#fff}
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.stat-num{font-family:'Merriweather';font-size:2.4rem;color:var(--gold);font-weight:700}
+.stat-label{font-size:.78rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.cta{padding:80px 0;text-align:center;background:linear-gradient(135deg,var(--navy),#1a3a5c)}
+.cta h2{font-size:2rem;color:#fff;margin-bottom:12px}
+.cta p{color:rgba(255,255,255,.6);margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto;font-size:.88rem}
+footer{padding:32px 0;text-align:center;color:#aaa;font-size:.8rem;border-top:1px solid #ddd}
+@media(max-width:768px){.hero h1{font-size:2.2rem}.services-grid{grid-template-columns:repeat(2,1fr)}.insights-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr}.stats-bar{grid-template-columns:repeat(2,1fr);gap:24px}nav ul{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="container"><div class="logo">Meridian Wealth</div><ul><li><a href="#services">Services</a></li><li><a href="#insights">Insights</a></li><li><a href="#team">Team</a></li></ul><a href="#cta" class="nav-cta">Free Consultation</a></div></nav>
+<section class="hero"><div><div class="hero-icon">📊</div><h1>Meridian Wealth</h1><p>Your Financial Future &middot; Secured</p><a href="#services" class="btn">Our Services</a></div></section>
+<section class="services" id="services"><div class="container"><h2>How We Help</h2><div class="services-grid">
+<div class="svc"><div class="svc-icon">💰</div><h3>Wealth Management</h3><p>Personalized strategies to grow, protect, and transfer your wealth.</p></div>
+<div class="svc"><div class="svc-icon">🏖️</div><h3>Retirement Planning</h3><p>Comprehensive plans so you can retire with confidence and security.</p></div>
+<div class="svc"><div class="svc-icon">📋</div><h3>Tax Planning</h3><p>Proactive strategies to minimize tax liability and maximize savings.</p></div>
+<div class="svc"><div class="svc-icon">📈</div><h3>Investment Advisory</h3><p>Data-driven portfolio management across equities, bonds, and alternatives.</p></div>
+</div></div></section>
+<section class="credentials"><div class="container"><h2>Credentials &amp; Certifications</h2><p>Our advisors hold the industry's most respected designations.</p><div class="cred-grid">
+<div class="cred"><h3>CFP®</h3><p>Certified Financial Planner</p></div>
+<div class="cred"><h3>CFA®</h3><p>Chartered Financial Analyst</p></div>
+<div class="cred"><h3>CPA</h3><p>Certified Public Accountant</p></div>
+<div class="cred"><h3>Series 65</h3><p>Investment Adviser Rep</p></div>
+</div></div></section>
+<section class="insights" id="insights"><div class="container"><h2>Market Insights</h2><div class="insights-grid">
+<div class="insight"><div class="insight-thumb">📉</div><div class="insight-body"><span>Market Update &bull; May 2025</span><h3>Navigating Volatility in Q2</h3><p>How to position your portfolio amid shifting interest rate expectations.</p></div></div>
+<div class="insight"><div class="insight-thumb">🏠</div><div class="insight-body"><span>Real Estate &bull; Apr 2025</span><h3>Is Real Estate Still a Safe Haven?</h3><p>Analyzing commercial and residential trends for long-term investors.</p></div></div>
+<div class="insight"><div class="insight-thumb">💡</div><div class="insight-body"><span>Strategy &bull; Mar 2025</span><h3>Tax-Loss Harvesting Explained</h3><p>A practical guide to offsetting gains and improving after-tax returns.</p></div></div>
+</div></div></section>
+<section class="team" id="team"><div class="container"><h2>Our Team</h2><div class="team-grid">
+<div class="member"><div class="member-avatar">👤</div><h3>Elizabeth Harper</h3><div class="title">Managing Director, CFP®</div><p>25+ years in wealth management. Specializes in high-net-worth families.</p></div>
+<div class="member"><div class="member-avatar">👤</div><h3>Marcus Chen</h3><div class="title">Senior Advisor, CFA®</div><p>Former Goldman Sachs analyst. Expert in alternative investments.</p></div>
+<div class="member"><div class="member-avatar">👤</div><h3>Priya Mehta</h3><div class="title">Tax Strategist, CPA</div><p>Specialist in estate planning and multi-generational wealth transfer.</p></div>
+</div></div></section>
+<section class="stats"><div class="container"><div class="stats-bar">
+<div><div class="stat-num">$2.4B</div><div class="stat-label">Assets Managed</div></div>
+<div><div class="stat-num">850+</div><div class="stat-label">Client Families</div></div>
+<div><div class="stat-num">32</div><div class="stat-label">Years of Service</div></div>
+<div><div class="stat-num">98%</div><div class="stat-label">Client Retention</div></div>
+</div></div></section>
+<section class="cta" id="cta"><div class="container"><h2>Start Your Journey</h2><p>Schedule a complimentary 30-minute consultation to discuss your financial goals.</p><a href="#" class="btn">Book a Consultation</a></div></section>
+<footer><div class="container">&copy; 2025 Meridian Wealth Advisory. All rights reserved.</div></footer>
+</body>
+</html>

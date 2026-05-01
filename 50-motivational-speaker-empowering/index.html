@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>James Carter - Ignite Your Potential</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#FF6B00;--navy:#0D1B2A;--white:#FFFFFF;--gold:#D4A853;--lgray:#F5F5F5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:var(--navy);background:var(--white)}
+h1,h2,h3{font-family:'Montserrat',sans-serif}
+a{text-decoration:none;color:inherit}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{padding:18px 0;position:sticky;top:0;background:rgba(255,255,255,.97);z-index:100;border-bottom:1px solid rgba(0,0,0,.06)}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Montserrat',sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:1px}
+nav ul{list-style:none;display:flex;gap:25px;align-items:center}
+nav ul a{font-size:.85rem;font-weight:500;transition:color .3s}
+nav ul a:hover{color:var(--orange)}
+.nav-cta{background:var(--orange);color:var(--white)!important;padding:10px 22px;border-radius:6px;font-weight:600;transition:all .3s}
+.nav-cta:hover{background:#e05e00}
+.hero{min-height:90vh;background:linear-gradient(135deg,var(--navy) 0%,#1B2D45 100%);color:var(--white);display:flex;align-items:center;padding:60px 20px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-100px;bottom:-100px;width:500px;height:500px;border-radius:50%;background:rgba(255,107,0,.08)}
+.hero-content{max-width:600px;position:relative;z-index:1}
+.hero-icon{font-size:3rem;margin-bottom:20px}
+.hero-label{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:15px}
+.hero h1{font-size:3.5rem;font-weight:900;line-height:1.1;margin-bottom:20px}
+.hero h1 span{color:var(--orange)}
+.hero p{font-size:1.05rem;line-height:1.8;color:rgba(255,255,255,.7);margin-bottom:30px}
+.hero-btn{display:inline-block;padding:15px 40px;background:var(--orange);color:var(--white);font-family:'Montserrat',sans-serif;font-weight:700;font-size:.9rem;border-radius:6px;transition:all .3s}
+.hero-btn:hover{background:#e05e00;transform:translateY(-2px)}
+.section{padding:80px 20px}
+.section-title{text-align:center;font-size:2rem;font-weight:800;margin-bottom:10px}
+.section-sub{text-align:center;color:#888;margin-bottom:50px;font-size:.9rem}
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.topic-card{background:var(--lgray);padding:35px 20px;border-radius:12px;text-align:center;transition:all .3s;border:2px solid transparent}
+.topic-card:hover{border-color:var(--orange);transform:translateY(-4px)}
+.topic-card .icon{font-size:2.5rem;margin-bottom:15px}
+.topic-card h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.topic-card p{font-size:.82rem;color:#777;line-height:1.6}
+.video-section{background:var(--navy);color:var(--white);text-align:center}
+.video-section .section-sub{color:rgba(255,255,255,.5)}
+.video-placeholder{max-width:700px;margin:0 auto;aspect-ratio:16/9;background:rgba(255,255,255,.05);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:4rem;border:2px solid rgba(255,107,0,.2)}
+.events{background:var(--lgray)}
+.event-list{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.event-item{display:flex;align-items:center;gap:25px;background:var(--white);padding:25px;border-radius:10px;box-shadow:0 2px 15px rgba(0,0,0,.04);transition:transform .3s}
+.event-item:hover{transform:translateX(5px)}
+.event-date{text-align:center;min-width:70px}
+.event-date .month{font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--orange);font-weight:600}
+.event-date .day{font-size:2rem;font-weight:800;font-family:'Montserrat',sans-serif;line-height:1}
+.event-info h3{font-size:1rem;font-weight:700;margin-bottom:3px}
+.event-info p{font-size:.82rem;color:#888}
+.event-info .loc{color:var(--orange);font-size:.8rem;font-weight:500;margin-top:5px}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.book-card{background:var(--lgray);border-radius:12px;padding:30px;text-align:center;transition:transform .3s}
+.book-card:hover{transform:translateY(-5px)}
+.book-card .icon{font-size:4rem;margin-bottom:15px}
+.book-card h3{font-size:1rem;font-weight:700;margin-bottom:5px}
+.book-card .year{font-size:.75rem;color:var(--orange);margin-bottom:10px}
+.book-card p{font-size:.82rem;color:#777;line-height:1.6}
+.logos-bar{background:var(--lgray);padding:40px 20px;text-align:center}
+.logos-bar p{font-size:.75rem;text-transform:uppercase;letter-spacing:3px;color:#aaa;margin-bottom:20px;font-weight:500}
+.logos{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;font-size:1.8rem;opacity:.4}
+.testimonials{background:var(--navy);color:var(--white)}
+.testimonials .section-sub{color:rgba(255,255,255,.5)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.test-card{background:rgba(255,255,255,.05);padding:30px;border-radius:12px;border-left:3px solid var(--orange)}
+.test-card p{font-size:.85rem;line-height:1.7;color:rgba(255,255,255,.8);margin-bottom:15px;font-style:italic}
+.test-card .name{font-weight:600;font-size:.85rem}
+.test-card .role{font-size:.75rem;color:var(--gold)}
+.booking{background:linear-gradient(135deg,var(--orange),#e05e00);color:var(--white);text-align:center}
+.booking .section-title{color:var(--white)}
+.booking .section-sub{color:rgba(255,255,255,.8)}
+.booking-form{max-width:550px;margin:0 auto;display:flex;flex-direction:column;gap:15px}
+.booking-form input,.booking-form textarea,.booking-form select{padding:14px;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:.9rem}
+.booking-form textarea{height:100px;resize:vertical}
+.booking-form button{padding:16px;background:var(--navy);color:var(--white);border:none;border-radius:8px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:1px;cursor:pointer;transition:all .3s}
+.booking-form button:hover{background:#1B2D45}
+footer{text-align:center;padding:30px;font-size:.85rem;color:#999}
+@media(max-width:768px){
+nav ul{display:none}.hero h1{font-size:2.5rem}.topics{grid-template-columns:1fr 1fr}.books{grid-template-columns:1fr}
+.test-grid{grid-template-columns:1fr}.event-item{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){.hero h1{font-size:1.8rem}.topics{grid-template-columns:1fr}.section{padding:50px 20px}.hero{min-height:auto;padding:80px 20px}}
+</style>
+</head>
+<body>
+<nav><div class="container"><div class="logo">JAMES CARTER</div><ul><li><a href="#topics">Topics</a></li><li><a href="#events">Events</a></li><li><a href="#books">Books</a></li><li><a href="#book" class="nav-cta">Book James</a></li></ul></div></nav>
+
+<section class="hero"><div class="container"><div class="hero-content"><div class="hero-icon">🎤</div><div class="hero-label">Keynote Speaker &amp; Author</div><h1>Ignite Your <span>Potential</span></h1><p>For over 15 years, James Carter has inspired millions worldwide to lead boldly, think creatively, and perform at their peak.</p><a href="#book" class="hero-btn">Book a Keynote</a></div></div></section>
+
+<section id="topics" class="section"><div class="container"><h2 class="section-title">Keynote Topics</h2><p class="section-sub">Transformative talks tailored to your audience</p><div class="topics">
+<div class="topic-card"><div class="icon">🚀</div><h3>Leadership</h3><p>Building resilient leaders who inspire action and drive lasting organizational change.</p></div>
+<div class="topic-card"><div class="icon">💡</div><h3>Innovation</h3><p>Cultivating a mindset of creative problem-solving and breakthrough thinking.</p></div>
+<div class="topic-card"><div class="icon">🎯</div><h3>Peak Performance</h3><p>Science-backed strategies to unlock your highest levels of focus and output.</p></div>
+<div class="topic-card"><div class="icon">🤝</div><h3>Team Building</h3><p>Forging high-trust, high-performing teams that thrive under pressure.</p></div>
+</div></div></section>
+
+<section class="section video-section"><div class="container"><h2 class="section-title">See James In Action</h2><p class="section-sub">A glimpse of the energy and impact</p><div class="video-placeholder">🎬</div></div></section>
+
+<section id="events" class="section events"><div class="container"><h2 class="section-title">Upcoming Events</h2><p class="section-sub">Catch James live at these events</p><div class="event-list">
+<div class="event-item"><div class="event-date"><div class="month">JUN</div><div class="day">14</div></div><div class="event-info"><h3>Global Leadership Summit</h3><p>Opening keynote on resilient leadership in the age of AI.</p><div class="loc">New York, NY</div></div></div>
+<div class="event-item"><div class="event-date"><div class="month">AUG</div><div class="day">22</div></div><div class="event-info"><h3>TEDx Innovation Forum</h3><p>Talk: "The 5-Second Rule for Breakthrough Ideas"</p><div class="loc">San Francisco, CA</div></div></div>
+<div class="event-item"><div class="event-date"><div class="month">OCT</div><div class="day">05</div></div><div class="event-info"><h3>Corporate Wellness Expo</h3><p>Workshop on peak performance habits for executive teams.</p><div class="loc">Chicago, IL</div></div></div>
+</div></div></section>
+
+<section id="books" class="section"><div class="container"><h2 class="section-title">Published Books</h2><p class="section-sub">Bestselling titles that empower millions</p><div class="books">
+<div class="book-card"><div class="icon">📕</div><h3>Ignite: The Power Within</h3><div class="year">2023 - Bestseller</div><p>A roadmap to discovering your inner drive and channeling it into extraordinary results.</p></div>
+<div class="book-card"><div class="icon">📕</div><h3>Lead Without Limits</h3><div class="year">2021</div><p>How modern leaders can break barriers, build trust, and inspire teams to achieve the impossible.</p></div>
+<div class="book-card"><div class="icon">📕</div><h3>The 1% Edge</h3><div class="year">2019</div><p>Small daily habits that compound into massive personal and professional transformation.</p></div>
+</div></div></section>
+
+<div class="logos-bar"><p>Trusted by leading organizations</p><div class="logos"><span>🏢</span><span>🏦</span><span>🏥</span><span>🎓</span><span>🏛️</span><span>💼</span></div></div>
+
+<section class="section testimonials"><div class="container"><h2 class="section-title">What People Say</h2><p class="section-sub">Impact that lasts beyond the stage</p><div class="test-grid">
+<div class="test-card"><p>"James's keynote was the single most impactful hour our team experienced all year. The energy shift was immediate."</p><div class="name">Rebecca Torres</div><div class="role">VP of People, Apex Corp</div></div>
+<div class="test-card"><p>"He doesn't just motivate, he equips. Our leaders left with actionable strategies they still use daily."</p><div class="name">David Park</div><div class="role">CEO, NovaTech</div></div>
+<div class="test-card"><p>"Standing ovation. That's all I need to say. James Carter is the real deal."</p><div class="name">Michelle Grant</div><div class="role">Event Director, Global Summit</div></div>
+</div></div></section>
+
+<section id="book" class="section booking"><div class="container"><h2 class="section-title">Book James to Speak</h2><p class="section-sub">Bring transformative energy to your next event</p><form class="booking-form"><input type="text" placeholder="Your Name"><input type="email" placeholder="Email Address"><input type="text" placeholder="Organization"><select><option>Keynote Speech</option><option>Workshop</option><option>Corporate Training</option><option>Panel / Fireside Chat</option></select><input type="text" placeholder="Event Date"><textarea placeholder="Tell us about your event..."></textarea><button type="submit">Submit Inquiry</button></form></div></section>
+
+<footer>&copy; 2025 James Carter</footer>
+</body>
+</html>

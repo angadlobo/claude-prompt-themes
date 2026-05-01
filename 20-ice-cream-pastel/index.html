@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scoops & Dreams - Ice Cream</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#FFB5C2;--mint:#B8E8D0;--yellow:#FFF4BD;--lav:#D4B8E8;--blue:#B8D8F8;--white:#FFFFFF}
+body{font-family:'Comfortaa',cursive;background:var(--white);color:#444;overflow-x:hidden}
+.container{max-width:1060px;margin:0 auto;padding:0 24px}
+nav{padding:16px 0;background:var(--white);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.4rem;font-weight:700;color:#e88a9a}
+nav ul{list-style:none;display:flex;gap:24px}
+nav a{text-decoration:none;color:#888;font-size:.82rem;font-weight:600}
+.nav-cta{background:var(--pink);color:#fff;padding:10px 24px;border-radius:50px;font-size:.8rem;font-weight:700}
+
+.hero{padding:80px 0;text-align:center;background:linear-gradient(180deg,var(--yellow),var(--pink),var(--blue));position:relative}
+.hero-icon{font-size:6rem;margin-bottom:20px}
+.hero h1{font-size:3rem;color:#fff;margin-bottom:12px;text-shadow:0 2px 10px rgba(0,0,0,.1)}
+.hero p{color:rgba(255,255,255,.9);font-size:1rem;max-width:440px;margin:0 auto 32px}
+.btn-pink{display:inline-block;background:#fff;color:#e88a9a;padding:16px 40px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.9rem;box-shadow:0 4px 20px rgba(0,0,0,.08);transition:.3s}
+.btn-pink:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.12)}
+
+.flavors{padding:80px 0}
+.flavors h2{text-align:center;font-size:2rem;margin-bottom:48px;color:#555}
+.flav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.flav{border-radius:20px;padding:28px;text-align:center;transition:.3s}
+.flav:hover{transform:translateY(-6px) rotate(-1deg)}
+.flav:nth-child(1){background:var(--pink)}
+.flav:nth-child(2){background:var(--mint)}
+.flav:nth-child(3){background:var(--yellow)}
+.flav:nth-child(4){background:var(--lav)}
+.flav:nth-child(5){background:var(--blue)}
+.flav:nth-child(6){background:#F8D0C8}
+.flav:nth-child(7){background:#C8E8D8}
+.flav:nth-child(8){background:#E8D8F0}
+.flav-icon{font-size:2rem;margin-bottom:8px}
+.flav h3{font-size:.9rem;margin-bottom:4px;color:#555}
+.flav p{font-size:.75rem;color:#888}
+
+.sundae{padding:80px 0;background:var(--mint);text-align:center}
+.sundae h2{font-size:2rem;margin-bottom:12px;color:#555}
+.sundae p{color:#666;margin-bottom:32px;max-width:420px;margin-left:auto;margin-right:auto}
+.build-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:700px;margin:0 auto}
+.bs{background:rgba(255,255,255,.7);border-radius:20px;padding:28px;text-align:center}
+.bs-num{font-size:1.8rem;font-weight:700;color:#e88a9a;margin-bottom:8px}
+.bs h3{font-size:.9rem;margin-bottom:4px}
+.bs p{font-size:.78rem;color:#888}
+
+.monthly{padding:80px 0;text-align:center}
+.monthly h2{font-size:2rem;margin-bottom:12px;color:#555}
+.monthly-card{max-width:400px;margin:24px auto 0;background:var(--lav);border-radius:24px;padding:40px;text-align:center}
+.monthly-icon{font-size:3rem;margin-bottom:12px}
+.monthly-card h3{font-size:1.2rem;margin-bottom:8px;color:#555}
+.monthly-card p{color:#666;font-size:.88rem;line-height:1.7;margin-bottom:16px}
+.tag{display:inline-block;background:rgba(255,255,255,.5);padding:6px 16px;border-radius:50px;font-size:.75rem;font-weight:700;color:#8a6aaa}
+
+.location{padding:80px 0;background:var(--yellow)}
+.location h2{text-align:center;font-size:2rem;margin-bottom:48px;color:#555}
+.loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.loc{background:rgba(255,255,255,.7);border-radius:20px;padding:28px;text-align:center}
+.loc-icon{font-size:2rem;margin-bottom:12px}
+.loc h3{font-size:.95rem;margin-bottom:4px;color:#555}
+.loc p{font-size:.82rem;color:#888;line-height:1.6}
+
+.catering{padding:80px 0;text-align:center}
+.catering h2{font-size:2rem;margin-bottom:12px;color:#555}
+.catering p{color:#888;margin-bottom:28px;max-width:440px;margin-left:auto;margin-right:auto}
+
+footer{padding:40px 0;background:var(--pink);text-align:center;color:#fff;font-size:.82rem}
+@media(max-width:768px){
+  .hero h1{font-size:2rem}
+  .flav-grid{grid-template-columns:repeat(2,1fr)}
+  .build-steps,.loc-grid{grid-template-columns:1fr}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">Scoops & Dreams</div>
+  <ul><li><a href="#flavors">Flavors</a></li><li><a href="#sundae">Sundae Bar</a></li><li><a href="#location">Visit</a></li></ul>
+  <a href="#" class="nav-cta">Order Now</a>
+</div></nav>
+
+<section class="hero">
+  <div class="hero-icon">🍦</div>
+  <h1>Happiness in Every Scoop</h1>
+  <p>Handcrafted small-batch ice cream in dreamy flavors. Made fresh daily with real ingredients.</p>
+  <a href="#flavors" class="btn-pink">See Flavors</a>
+</section>
+
+<section class="flavors" id="flavors"><div class="container">
+  <h2>Our Flavors</h2>
+  <div class="flav-grid">
+    <div class="flav"><div class="flav-icon">🍓</div><h3>Strawberry Bliss</h3><p>Real strawberries</p></div>
+    <div class="flav"><div class="flav-icon">🌿</div><h3>Fresh Mint</h3><p>Garden mint + choc chips</p></div>
+    <div class="flav"><div class="flav-icon">🍋</div><h3>Lemon Sorbet</h3><p>Tangy & refreshing</p></div>
+    <div class="flav"><div class="flav-icon">💜</div><h3>Lavender Honey</h3><p>Floral & sweet</p></div>
+    <div class="flav"><div class="flav-icon">🫐</div><h3>Blueberry Dream</h3><p>Wild blueberry swirl</p></div>
+    <div class="flav"><div class="flav-icon">🍑</div><h3>Peach Cobbler</h3><p>Summer peach + crumble</p></div>
+    <div class="flav"><div class="flav-icon">🍵</div><h3>Matcha</h3><p>Ceremonial grade</p></div>
+    <div class="flav"><div class="flav-icon">🍪</div><h3>Cookie Dough</h3><p>Classic chunks</p></div>
+  </div>
+</div></section>
+
+<section class="sundae" id="sundae"><div class="container">
+  <h2>Build Your Sundae</h2>
+  <p>Create your perfect sundae in three easy steps!</p>
+  <div class="build-steps">
+    <div class="bs"><div class="bs-num">1</div><h3>Pick Your Base</h3><p>Choose 2-3 scoops of any flavor</p></div>
+    <div class="bs"><div class="bs-num">2</div><h3>Add Toppings</h3><p>Sprinkles, nuts, fruit, sauces</p></div>
+    <div class="bs"><div class="bs-num">3</div><h3>Crown It</h3><p>Whipped cream, wafer, cherry</p></div>
+  </div>
+</div></section>
+
+<section class="monthly">
+  <div class="container">
+    <h2>Flavor of the Month</h2>
+    <div class="monthly-card">
+      <div class="monthly-icon">🫧</div>
+      <h3>Cotton Candy Swirl</h3>
+      <p>A magical blend of vanilla bean and cotton candy with sparkle sugar ribbons. Available this month only!</p>
+      <span class="tag">Limited Edition</span>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="location"><div class="container">
+  <h2>Find Us</h2>
+  <div class="loc-grid">
+    <div class="loc"><div class="loc-icon">🏪</div><h3>Main Street</h3><p>42 Main St<br>Open daily 11am-10pm</p></div>
+    <div class="loc"><div class="loc-icon">🏖️</div><h3>Boardwalk</h3><p>88 Ocean Blvd<br>Open daily 10am-11pm</p></div>
+    <div class="loc"><div class="loc-icon">🛒</div><h3>Food Truck</h3><p>Check Instagram for<br>daily locations!</p></div>
+  </div>
+</div></section>
+
+<section class="catering"><div class="container">
+  <h2>Catering & Events</h2>
+  <p>Ice cream bars, sundae stations, and custom flavors for your next event.</p>
+  <a href="#" class="btn-pink" style="background:var(--pink);color:#fff">Get a Quote</a>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Scoops & Dreams. Made with love (and cream).</div></footer>
+</body>
+</html>

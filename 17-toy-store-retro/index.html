@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetroToys - Classic Fun</title>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--mustard:#E8B731;--red:#C23B22;--teal:#3B8C8C;--cream:#FFF8E7;--brown:#6B4226}
+body{font-family:'Lora',serif;background:var(--cream);color:var(--brown)}
+h1,h2,h3,.logo{font-family:'Righteous',cursive;font-weight:400}
+.container{max-width:1060px;margin:0 auto;padding:0 24px}
+nav{padding:16px 0;background:var(--red);color:#fff}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.6rem;color:#fff}
+nav ul{list-style:none;display:flex;gap:24px}
+nav a{text-decoration:none;color:rgba(255,255,255,.85);font-size:.85rem}
+.nav-cta{background:var(--mustard);color:var(--brown);padding:10px 24px;border-radius:50px;font-family:'Righteous';font-size:.85rem}
+
+.hero{padding:80px 0;text-align:center;background:repeating-linear-gradient(0deg,var(--cream),var(--cream) 4px,rgba(232,183,49,.06) 4px,rgba(232,183,49,.06) 8px);position:relative}
+.hero-badge{display:inline-block;background:var(--mustard);color:var(--brown);padding:12px 28px;border-radius:50%;font-family:'Righteous';font-size:.85rem;transform:rotate(-5deg);margin-bottom:20px;box-shadow:2px 2px 0 var(--brown)}
+.hero h1{font-size:3.2rem;color:var(--brown);margin-bottom:12px}
+.hero p{font-size:1rem;color:#8a6a4a;max-width:480px;margin:0 auto 32px;line-height:1.8}
+.btn-retro{display:inline-block;background:var(--red);color:#fff;padding:16px 40px;border-radius:50px;text-decoration:none;font-family:'Righteous';font-size:1rem;box-shadow:3px 3px 0 var(--brown);transition:.3s}
+.btn-retro:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--brown)}
+
+.products{padding:80px 0}
+.products h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.prod{background:var(--cream);border:3px dotted var(--mustard);border-radius:20px;padding:24px;text-align:center;transition:.3s}
+.prod:hover{transform:translateY(-4px)}
+.prod-img{height:160px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:12px}
+.prod:nth-child(1) .prod-img{background:#FFE8D0}
+.prod:nth-child(2) .prod-img{background:#D0EAE8}
+.prod:nth-child(3) .prod-img{background:#FFE0E0}
+.prod h3{font-size:1rem;margin-bottom:8px}
+.price-tag{display:inline-block;background:var(--mustard);color:var(--brown);padding:6px 16px;border-radius:8px;font-family:'Righteous';font-size:1rem;box-shadow:2px 2px 0 rgba(0,0,0,.1);transform:rotate(-2deg)}
+
+.classics{padding:80px 0;background:var(--teal);color:#fff;text-align:center}
+.classics h2{font-size:2.2rem;margin-bottom:48px}
+.classic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.classic{background:rgba(255,255,255,.1);border-radius:16px;padding:24px;transition:.3s}
+.classic:hover{background:rgba(255,255,255,.2)}
+.classic-icon{font-size:2.5rem;margin-bottom:12px}
+.classic h3{font-size:.95rem;margin-bottom:4px}
+.classic p{opacity:.7;font-size:.8rem}
+
+.gift-guide{padding:80px 0}
+.gift-guide h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.gift{background:var(--mustard);border-radius:20px;padding:28px;text-align:center;color:var(--brown)}
+.gift-icon{font-size:2rem;margin-bottom:12px}
+.gift h3{font-size:1rem;margin-bottom:4px}
+.gift p{font-size:.82rem;opacity:.7;line-height:1.6}
+
+.newsletter{padding:60px 0;background:var(--red);text-align:center;color:#fff}
+.newsletter h2{font-size:2rem;margin-bottom:12px}
+.newsletter p{opacity:.85;margin-bottom:24px}
+.nl-form{display:flex;gap:8px;max-width:400px;margin:0 auto}
+.nl-form input{flex:1;padding:14px 20px;border:none;border-radius:50px;font-family:inherit;font-size:.9rem}
+.nl-form button{padding:14px 24px;background:var(--mustard);color:var(--brown);border:none;border-radius:50px;font-family:'Righteous';cursor:pointer;font-size:.9rem}
+
+footer{padding:32px 0;text-align:center;color:var(--brown);font-size:.82rem;border-top:3px dotted var(--mustard)}
+@media(max-width:768px){
+  .hero h1{font-size:2.2rem}
+  .prod-grid,.gift-grid{grid-template-columns:1fr}
+  .classic-grid{grid-template-columns:repeat(2,1fr)}
+  nav ul{display:none}
+  .nl-form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">RetroToys</div>
+  <ul><li><a href="#products">Shop</a></li><li><a href="#classics">Classics</a></li><li><a href="#gift-guide">Gift Guide</a></li></ul>
+  <a href="#" class="nav-cta">🛒 Cart</a>
+</div></nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">EST. 1972</div>
+    <h1>Classic Toys, Timeless Joy</h1>
+    <p>Remember the toys that made childhood magical? We've brought them back — the originals, the classics, the ones that spark real play.</p>
+    <a href="#products" class="btn-retro">Shop Classics</a>
+  </div>
+</section>
+
+<section class="products" id="products"><div class="container">
+  <h2>Best Sellers</h2>
+  <div class="prod-grid">
+    <div class="prod"><div class="prod-img">🪀</div><h3>Classic Yo-Yo Set</h3><div class="price-tag">$12.99</div></div>
+    <div class="prod"><div class="prod-img">🧲</div><h3>Etch A Sketch</h3><div class="price-tag">$19.99</div></div>
+    <div class="prod"><div class="prod-img">🪁</div><h3>Diamond Kite</h3><div class="price-tag">$15.99</div></div>
+  </div>
+</div></section>
+
+<section class="classics" id="classics"><div class="container">
+  <h2>Classics Collection</h2>
+  <div class="classic-grid">
+    <div class="classic"><div class="classic-icon">🎲</div><h3>Board Games</h3><p>Timeless family favorites</p></div>
+    <div class="classic"><div class="classic-icon">🧸</div><h3>Plush Toys</h3><p>Vintage stuffed friends</p></div>
+    <div class="classic"><div class="classic-icon">🚗</div><h3>Die-Cast Cars</h3><p>Collectible metal models</p></div>
+    <div class="classic"><div class="classic-icon">🪅</div><h3>Outdoor Play</h3><p>Kites, jump ropes & more</p></div>
+  </div>
+</div></section>
+
+<section class="gift-guide" id="gift-guide"><div class="container">
+  <h2>Gift Guide</h2>
+  <div class="gift-grid">
+    <div class="gift"><div class="gift-icon">🎂</div><h3>Birthday Bundles</h3><p>Curated toy sets wrapped and ready to gift.</p></div>
+    <div class="gift"><div class="gift-icon">🎄</div><h3>Holiday Collection</h3><p>Seasonal favorites and limited editions.</p></div>
+    <div class="gift"><div class="gift-icon">🎁</div><h3>Gift Cards</h3><p>Let them choose their own adventure.</p></div>
+  </div>
+</div></section>
+
+<section class="newsletter"><div class="container">
+  <h2>Join the Fun Club</h2>
+  <p>Get exclusive deals, new arrivals, and a sprinkle of nostalgia in your inbox.</p>
+  <form class="nl-form"><input type="email" placeholder="Your email"><button>Sign Up</button></form>
+</div></section>
+
+<footer><div class="container">&copy; 2025 RetroToys. Playing since 1972.</div></footer>
+</body>
+</html>

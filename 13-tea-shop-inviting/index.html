@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaf & Steep - Tea Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--matcha:#8DB580;--honey:#D4A745;--cream:#FDF6EC;--brown:#4A3728;--peach:#F5D5C3;--white:#FFFFFF}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--brown)}
+h1,h2,h3{font-family:'Cormorant Garamond',serif}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{padding:20px 0;border-bottom:1px solid #e8ddd0}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--brown)}
+.logo span{color:var(--matcha)}
+nav ul{list-style:none;display:flex;gap:28px}
+nav a{text-decoration:none;color:var(--brown);font-size:.88rem;font-weight:400}
+.nav-cta{background:var(--matcha);color:#fff;padding:10px 24px;border-radius:50px;font-size:.82rem;font-weight:500}
+
+.hero{padding:80px 0;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:3rem;line-height:1.2;margin-bottom:16px;font-weight:400}
+.hero h1 span{color:var(--matcha)}
+.hero p{color:#7a6a5a;font-size:1rem;line-height:1.8;margin-bottom:28px}
+.btn{display:inline-block;padding:14px 36px;border-radius:50px;font-weight:500;text-decoration:none;transition:.3s;font-size:.9rem}
+.btn-matcha{background:var(--matcha);color:#fff}
+.btn-matcha:hover{background:#7aa570}
+.hero-img{background:var(--peach);border-radius:20px;height:400px;display:flex;align-items:center;justify-content:center;font-size:5rem}
+
+.collection{padding:80px 0}
+.collection h2{text-align:center;font-size:2.2rem;margin-bottom:48px;font-weight:400}
+.tea-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tea-card{background:var(--white);border-radius:16px;padding:24px;text-align:center;transition:.3s;border:1px solid #eee}
+.tea-card:hover{border-color:var(--matcha);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.tea-icon{font-size:2.2rem;margin-bottom:12px}
+.tea-tag{display:inline-block;padding:4px 12px;border-radius:50px;font-size:.7rem;margin-bottom:8px;font-weight:500}
+.tag-green{background:#e8f5e1;color:#4a7a3f}
+.tag-black{background:#e8e0d5;color:#5a4a3a}
+.tag-herbal{background:#f5e8f0;color:#8a5a7a}
+.tag-oolong{background:#e8f0f5;color:#4a6a7a}
+.tea-card h3{font-size:1rem;margin-bottom:4px;font-weight:500}
+.tea-card p{color:#8a7a6a;font-size:.8rem}
+.tea-price{color:var(--honey);font-weight:600;margin-top:8px;font-size:.9rem}
+
+.brewing{padding:80px 0;background:var(--matcha);color:#fff;border-radius:0}
+.brewing h2{text-align:center;font-size:2.2rem;margin-bottom:48px;font-weight:400}
+.brew-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.brew-step{background:rgba(255,255,255,.12);border-radius:16px;padding:28px}
+.brew-num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--honey);margin-bottom:8px}
+.brew-step h3{font-size:.95rem;margin-bottom:8px;font-weight:500}
+.brew-step p{font-size:.82rem;opacity:.85;line-height:1.6}
+
+.pairings{padding:80px 0}
+.pairings h2{text-align:center;font-size:2.2rem;margin-bottom:48px;font-weight:400}
+.pair-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pair{background:var(--white);border-radius:16px;padding:28px;display:flex;gap:16px;align-items:start;border:1px solid #eee}
+.pair-icon{font-size:2rem;flex-shrink:0}
+.pair h3{font-size:.95rem;margin-bottom:4px;font-weight:500}
+.pair p{color:#8a7a6a;font-size:.82rem;line-height:1.6}
+
+.subscription{padding:80px 0;background:var(--peach);text-align:center;border-radius:0}
+.subscription h2{font-size:2.2rem;margin-bottom:12px;font-weight:400}
+.subscription p{color:var(--brown);opacity:.7;margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto}
+.sub-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:800px;margin:0 auto}
+.sub-card{background:var(--white);border-radius:16px;padding:28px;text-align:center;border:2px solid transparent;transition:.3s}
+.sub-card:nth-child(2){border-color:var(--matcha)}
+.sub-card h3{font-size:1.1rem;margin-bottom:4px;font-weight:500}
+.sub-price{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--matcha);margin-bottom:8px}
+.sub-card ul{list-style:none;font-size:.82rem;color:#8a7a6a;line-height:2}
+
+.blog{padding:80px 0}
+.blog h2{text-align:center;font-size:2.2rem;margin-bottom:48px;font-weight:400}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.blog-card{background:var(--white);border-radius:16px;overflow:hidden;transition:.3s;border:1px solid #eee}
+.blog-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.blog-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.blog-card:nth-child(1) .blog-img{background:var(--matcha);opacity:.4}
+.blog-card:nth-child(2) .blog-img{background:var(--honey);opacity:.4}
+.blog-card:nth-child(3) .blog-img{background:var(--peach)}
+.blog-body{padding:20px}
+.blog-body h3{font-size:.95rem;margin-bottom:4px;font-weight:500}
+.blog-body p{color:#8a7a6a;font-size:.8rem;line-height:1.6}
+
+footer{padding:40px 0;text-align:center;color:#8a7a6a;font-size:.82rem;border-top:1px solid #e8ddd0}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr}
+  .tea-grid,.brew-steps,.pair-grid,.sub-cards,.blog-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.2rem}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">Leaf <span>&</span> Steep</div>
+  <ul><li><a href="#collection">Shop</a></li><li><a href="#brewing">Brewing</a></li><li><a href="#blog">Journal</a></li></ul>
+  <a href="#collection" class="nav-cta">Shop Teas</a>
+</div></nav>
+
+<section class="hero"><div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center">
+  <div>
+    <h1>Discover the Art of <span>Fine Tea</span></h1>
+    <p>Sourced directly from the world's finest tea gardens. Each cup tells a story of terroir, tradition, and craft.</p>
+    <a href="#collection" class="btn btn-matcha">Explore Collection</a>
+  </div>
+  <div class="hero-img">🍵</div>
+</div></section>
+
+<section class="collection" id="collection"><div class="container">
+  <h2>Our Collection</h2>
+  <div class="tea-grid">
+    <div class="tea-card"><div class="tea-icon">🍃</div><span class="tea-tag tag-green">Green</span><h3>Dragon Well</h3><p>Pan-fired Chinese classic</p><div class="tea-price">$18.00</div></div>
+    <div class="tea-card"><div class="tea-icon">🫖</div><span class="tea-tag tag-black">Black</span><h3>Earl Grey Supreme</h3><p>Bergamot & blue cornflower</p><div class="tea-price">$14.00</div></div>
+    <div class="tea-card"><div class="tea-icon">🌸</div><span class="tea-tag tag-herbal">Herbal</span><h3>Chamomile Bliss</h3><p>Egyptian chamomile & honey</p><div class="tea-price">$12.00</div></div>
+    <div class="tea-card"><div class="tea-icon">🏔️</div><span class="tea-tag tag-oolong">Oolong</span><h3>High Mountain</h3><p>Taiwanese alpine oolong</p><div class="tea-price">$22.00</div></div>
+  </div>
+</div></section>
+
+<section class="brewing" id="brewing"><div class="container">
+  <h2>Brewing Guide</h2>
+  <div class="brew-steps">
+    <div class="brew-step"><div class="brew-num">01</div><h3>Measure</h3><p>Use 2g of tea per 200ml of water for the perfect ratio.</p></div>
+    <div class="brew-step"><div class="brew-num">02</div><h3>Heat</h3><p>Green: 75°C. Oolong: 85°C. Black: 95°C. Herbal: 100°C.</p></div>
+    <div class="brew-step"><div class="brew-num">03</div><h3>Steep</h3><p>Green: 2 min. Oolong: 3 min. Black: 4 min. Herbal: 5 min.</p></div>
+    <div class="brew-step"><div class="brew-num">04</div><h3>Enjoy</h3><p>Savor the aroma first, then taste. Re-steep quality teas 2-3 times.</p></div>
+  </div>
+</div></section>
+
+<section class="pairings"><div class="container">
+  <h2>Tea Pairings</h2>
+  <div class="pair-grid">
+    <div class="pair"><div class="pair-icon">🍰</div><div><h3>Earl Grey + Lemon Cake</h3><p>The citrus bergamot notes complement sweet lemon perfectly.</p></div></div>
+    <div class="pair"><div class="pair-icon">🍫</div><div><h3>Oolong + Dark Chocolate</h3><p>Roasted notes meet rich cacao for a luxurious pairing.</p></div></div>
+    <div class="pair"><div class="pair-icon">🧀</div><div><h3>Green Tea + Mild Cheese</h3><p>The grassy freshness cuts through creamy textures beautifully.</p></div></div>
+  </div>
+</div></section>
+
+<section class="subscription"><div class="container">
+  <h2>Monthly Tea Box</h2>
+  <p>Curated selections delivered to your door each month. Discover new favorites effortlessly.</p>
+  <div class="sub-cards">
+    <div class="sub-card"><h3>Explorer</h3><div class="sub-price">$24/mo</div><ul><li>3 teas (30g each)</li><li>Tasting notes</li><li>Free shipping</li></ul></div>
+    <div class="sub-card"><h3>Connoisseur</h3><div class="sub-price">$42/mo</div><ul><li>5 teas (50g each)</li><li>Tasting notes + guide</li><li>Free shipping + gift</li></ul></div>
+    <div class="sub-card"><h3>Ceremony</h3><div class="sub-price">$68/mo</div><ul><li>6 premium teas (50g)</li><li>Full brewing kit</li><li>Exclusive access</li></ul></div>
+  </div>
+</div></section>
+
+<section class="blog" id="blog"><div class="container">
+  <h2>Tea Journal</h2>
+  <div class="blog-grid">
+    <div class="blog-card"><div class="blog-img">🌿</div><div class="blog-body"><h3>The Ritual of Morning Tea</h3><p>How a mindful tea practice can transform your morning routine.</p></div></div>
+    <div class="blog-card"><div class="blog-img">🗾</div><div class="blog-body"><h3>A Visit to Uji, Japan</h3><p>Exploring the matcha capital of the world and its centuries-old farms.</p></div></div>
+    <div class="blog-card"><div class="blog-img">🫖</div><div class="blog-body"><h3>Gongfu vs Western Brewing</h3><p>Understanding two approaches to extracting the best from your leaves.</p></div></div>
+  </div>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Leaf & Steep. Steeped with care.</div></footer>
+</body>
+</html>

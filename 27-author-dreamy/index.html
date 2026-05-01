@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elara Winslow | Author</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Cormorant+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#7B9EB9;--cream:#FFF8EE;--purple:#9B8EC3;--sand:#D4C5A9;--ink:#2C2C3E}
+body{font-family:'Libre Baskerville',serif;color:var(--ink);background:var(--cream);line-height:1.8}
+h1,h2,h3,h4{font-family:'Cormorant SC',serif;font-weight:600;letter-spacing:.04em}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,248,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--sand);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+nav .logo{font-family:'Cormorant SC',serif;font-size:1.4rem;color:var(--ink);text-decoration:none;letter-spacing:.08em}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul a{text-decoration:none;color:var(--ink);font-size:.85rem;letter-spacing:.05em;transition:color .3s}
+nav ul a:hover{color:var(--purple)}
+.nav-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--ink)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;
+background:linear-gradient(180deg,#c8d8e8 0%,#d4c5e8 20%,#e8d0d0 40%,#f0e0c8 60%,var(--cream) 100%)}
+.hero::before{content:'';position:absolute;inset:0;
+background:radial-gradient(ellipse at 30% 20%,rgba(155,142,195,.25) 0%,transparent 50%),
+radial-gradient(ellipse at 70% 40%,rgba(123,158,185,.2) 0%,transparent 50%),
+radial-gradient(ellipse at 50% 80%,rgba(212,197,169,.3) 0%,transparent 40%)}
+.hero::after{content:'';position:absolute;top:0;left:0;right:0;height:60%;
+background:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.6) 0%,transparent 60%),
+radial-gradient(ellipse at 80% 10%,rgba(255,255,255,.4) 0%,transparent 50%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:700px;padding:2rem}
+.hero-emoji{font-size:4rem;margin-bottom:1rem;animation:floatCloud 6s ease-in-out infinite}
+@keyframes floatCloud{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero h1{font-size:3.5rem;color:var(--ink);margin-bottom:.5rem;line-height:1.2}
+.hero .subtitle{font-style:italic;font-size:1.1rem;color:var(--purple);margin-bottom:2rem}
+.hero p{font-size:1rem;color:#555;max-width:500px;margin:0 auto 2rem}
+.btn{display:inline-block;padding:.9rem 2.2rem;text-decoration:none;font-family:'Cormorant SC',serif;font-size:1rem;letter-spacing:.1em;border-radius:2px;transition:all .3s}
+.btn-primary{background:var(--blue);color:#fff;border:2px solid var(--blue)}
+.btn-primary:hover{background:transparent;color:var(--blue)}
+.btn-outline{border:2px solid var(--ink);color:var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--cream)}
+
+/* SECTIONS */
+section{padding:5rem 2rem}
+.section-title{text-align:center;font-size:2.2rem;margin-bottom:.5rem;color:var(--ink)}
+.section-subtitle{text-align:center;font-style:italic;color:var(--blue);margin-bottom:3rem;font-size:1rem}
+.container{max-width:1100px;margin:0 auto}
+
+/* BOOKS */
+.books{background:var(--cream)}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem;margin-top:2rem}
+.book-card{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 8px 30px rgba(44,44,62,.08);transition:transform .3s}
+.book-card:hover{transform:translateY(-6px)}
+.book-cover{height:260px;display:flex;align-items:center;justify-content:center;font-size:5rem;
+background:linear-gradient(135deg,var(--blue),var(--purple));position:relative;perspective:600px}
+.book-3d{width:140px;height:200px;background:linear-gradient(135deg,#f0e8ff,#e0d8f0);border-radius:2px 8px 8px 2px;
+box-shadow:6px 6px 0 rgba(44,44,62,.15),-2px 0 0 rgba(44,44,62,.08);display:flex;align-items:center;justify-content:center;
+font-size:3rem;transform:rotateY(-8deg);transition:transform .4s}
+.book-card:hover .book-3d{transform:rotateY(0deg)}
+.book-info{padding:1.5rem}
+.book-info h3{font-size:1.4rem;margin-bottom:.3rem}
+.book-info .genre{color:var(--purple);font-size:.85rem;font-style:italic;margin-bottom:.8rem}
+.book-info p{font-size:.9rem;color:#666}
+
+/* EXCERPT */
+.excerpt{background:linear-gradient(180deg,#e8dff0 0%,var(--cream) 100%);text-align:center}
+.excerpt-text{max-width:700px;margin:0 auto;font-size:1.15rem;line-height:2;font-style:italic;color:#444;position:relative;padding:2rem 0}
+.pull-quote{font-family:'Cormorant SC',serif;font-size:2rem;color:var(--purple);margin:2rem 0;line-height:1.4;position:relative}
+.pull-quote::before,.pull-quote::after{content:'"';font-size:4rem;color:var(--sand);position:absolute}
+.pull-quote::before{top:-1rem;left:-1.5rem}
+.pull-quote::after{bottom:-2rem;right:-1rem}
+.excerpt-attribution{color:var(--blue);font-size:.9rem;margin-top:1rem}
+
+/* EVENTS */
+.events{background:#fff}
+.events-list{max-width:700px;margin:0 auto}
+.event-item{display:flex;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--sand);align-items:flex-start}
+.event-date{min-width:70px;text-align:center;background:var(--blue);color:#fff;border-radius:4px;padding:.6rem .5rem}
+.event-date .month{font-family:'Cormorant SC',serif;font-size:.75rem;letter-spacing:.1em;display:block}
+.event-date .day{font-size:1.6rem;font-weight:700;display:block;line-height:1}
+.event-details h4{font-size:1.1rem;margin-bottom:.2rem}
+.event-details p{font-size:.85rem;color:#777}
+.event-details .location{color:var(--purple);font-style:italic}
+
+/* BLOG */
+.blog{background:var(--cream)}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.blog-card{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 4px 15px rgba(44,44,62,.06)}
+.blog-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem;
+background:linear-gradient(135deg,var(--sand),var(--cream))}
+.blog-body{padding:1.5rem}
+.blog-body .date{font-size:.78rem;color:var(--blue);margin-bottom:.4rem}
+.blog-body h4{font-size:1.15rem;margin-bottom:.5rem}
+.blog-body p{font-size:.88rem;color:#666}
+
+/* NEWSLETTER */
+.newsletter{background:linear-gradient(135deg,var(--ink) 0%,#3d3d5c 100%);color:#fff;text-align:center}
+.newsletter .section-title{color:#fff}
+.newsletter .section-subtitle{color:var(--sand)}
+.newsletter p{max-width:500px;margin:0 auto 2rem;font-size:.95rem;color:rgba(255,255,255,.7)}
+.newsletter-form{display:flex;gap:.8rem;max-width:460px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.newsletter-form input{flex:1;min-width:220px;padding:.9rem 1.2rem;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);border-radius:2px;color:#fff;font-family:'Libre Baskerville',serif;font-size:.9rem}
+.newsletter-form input::placeholder{color:rgba(255,255,255,.4)}
+.newsletter-form button{padding:.9rem 2rem;background:var(--purple);color:#fff;border:none;font-family:'Cormorant SC',serif;font-size:1rem;letter-spacing:.08em;cursor:pointer;border-radius:2px;transition:background .3s}
+.newsletter-form button:hover{background:var(--blue)}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.5);text-align:center;padding:3rem 2rem}
+footer .footer-links{display:flex;justify-content:center;gap:2rem;margin-bottom:1rem;flex-wrap:wrap}
+footer .footer-links a{color:var(--sand);text-decoration:none;font-size:.85rem;transition:color .3s}
+footer .footer-links a:hover{color:#fff}
+footer p{font-size:.8rem}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;padding:1rem 2rem;gap:1rem;border-bottom:1px solid var(--sand)}
+  nav ul.active{display:flex}
+  .nav-toggle{display:block}
+  .hero h1{font-size:2.2rem}
+  .book-grid,.blog-grid{grid-template-columns:1fr}
+  .event-item{flex-direction:column;gap:.8rem}
+  .pull-quote{font-size:1.5rem}
+  .pull-quote::before,.pull-quote::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Elara Winslow</a>
+  <button class="nav-toggle" onclick="document.querySelector('nav ul').classList.toggle('active')">&#9776;</button>
+  <ul>
+    <li><a href="#books">Books</a></li>
+    <li><a href="#excerpt">Excerpt</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#blog">Writing Life</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-emoji">&#9729;&#65039; &#10024; &#9729;&#65039;</div>
+    <h1>Elara Winslow</h1>
+    <p class="subtitle">Novelist &middot; Storyteller &middot; Dreamer</p>
+    <p>Weaving tales of wonder at the edge of memory and imagination, where every word becomes a doorway.</p>
+    <a href="#books" class="btn btn-primary">Explore My Books</a>
+  </div>
+</section>
+
+<section class="books" id="books">
+  <div class="container">
+    <h2 class="section-title">Book Showcase</h2>
+    <p class="section-subtitle">Stories born from starlight and quiet afternoons</p>
+    <div class="book-grid">
+      <div class="book-card">
+        <div class="book-cover"><div class="book-3d">&#127770;</div></div>
+        <div class="book-info">
+          <h3>The Midnight Library</h3>
+          <p class="genre">Literary Fiction</p>
+          <p>A luminous novel about the paths not taken, and the courage to step into a life fully lived.</p>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover"><div class="book-3d">&#127800;</div></div>
+        <div class="book-info">
+          <h3>Petals & Rust</h3>
+          <p class="genre">Historical Fiction</p>
+          <p>Two women, a century apart, connected by a garden that remembers what history tries to forget.</p>
+        </div>
+      </div>
+      <div class="book-card">
+        <div class="book-cover"><div class="book-3d">&#128300;</div></div>
+        <div class="book-info">
+          <h3>Beneath Still Water</h3>
+          <p class="genre">Literary Suspense</p>
+          <p>In a lakeside town where secrets run deeper than the water, truth surfaces when least expected.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="excerpt" id="excerpt">
+  <div class="container">
+    <h2 class="section-title">Reading Excerpt</h2>
+    <p class="section-subtitle">From "The Midnight Library"</p>
+    <div class="excerpt-text">
+      <p>She stood at the threshold of a room made entirely of books. Each spine bore not a title but a date, a name, a whispered possibility. The librarian &mdash; if that is what one called a keeper of unlived lives &mdash; smiled with the patience of someone who had watched a thousand visitors tremble at the magnitude of their own potential.</p>
+      <div class="pull-quote">Every book is a life you could have lived, every unread page a tomorrow still waiting.</div>
+      <p>She reached for the nearest volume. Its cover was warm to the touch, as though it had been waiting for her hand, and only her hand, since the moment it was written.</p>
+      <p class="excerpt-attribution">&mdash; Chapter 3, "The Midnight Library"</p>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="container">
+    <h2 class="section-title">Event Calendar</h2>
+    <p class="section-subtitle">Readings, signings, and conversations</p>
+    <div class="events-list">
+      <div class="event-item">
+        <div class="event-date"><span class="month">Jun</span><span class="day">14</span></div>
+        <div class="event-details">
+          <h4>&#128218; Book Launch &mdash; "Beneath Still Water"</h4>
+          <p class="location">Moonstone Books, Portland OR</p>
+          <p>Join for a reading, Q&A, and signed copies of the new novel.</p>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="event-date"><span class="month">Jul</span><span class="day">02</span></div>
+        <div class="event-details">
+          <h4>&#127897;&#65039; Podcast Interview &mdash; "The Writer's Hour"</h4>
+          <p class="location">Online / Streaming</p>
+          <p>A candid conversation about craft, creativity, and the stories that haunt us.</p>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="event-date"><span class="month">Aug</span><span class="day">19</span></div>
+        <div class="event-details">
+          <h4>&#127891; Writing Workshop &mdash; "Finding Your Voice"</h4>
+          <p class="location">Hawthorne Literary Center, Seattle WA</p>
+          <p>A half-day intensive on developing an authentic narrative voice.</p>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="event-date"><span class="month">Sep</span><span class="day">10</span></div>
+        <div class="event-details">
+          <h4>&#128214; Literary Festival Panel</h4>
+          <p class="location">Bay Area Book Festival, San Francisco CA</p>
+          <p>Panel discussion: "Women Writing the Unseen" with three acclaimed authors.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blog" id="blog">
+  <div class="container">
+    <h2 class="section-title">The Writing Life</h2>
+    <p class="section-subtitle">Musings from the desk and beyond</p>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-thumb">&#9749;&#65039;</div>
+        <div class="blog-body">
+          <p class="date">April 22, 2026</p>
+          <h4>On Morning Rituals & First Drafts</h4>
+          <p>The quiet hours before dawn hold a particular magic for putting words on the page without the critic's voice.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">&#127758;</div>
+        <div class="blog-body">
+          <p class="date">March 15, 2026</p>
+          <h4>Traveling for Research: A Writer's Passport</h4>
+          <p>How immersing yourself in unfamiliar landscapes can unlock stories you never knew you carried.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">&#128221;</div>
+        <div class="blog-body">
+          <p class="date">February 8, 2026</p>
+          <h4>The Art of Revision: Loving the Mess</h4>
+          <p>Why the second draft is where the real writing begins, and how to embrace the beautiful chaos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter" id="newsletter">
+  <div class="container">
+    <h2 class="section-title">Letters from the Writing Desk</h2>
+    <p class="section-subtitle">Join the inner circle</p>
+    <p>Receive monthly letters with behind-the-scenes stories, early excerpts, book recommendations, and quiet reflections on the creative life.</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault();alert('Thank you for subscribing!')">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="#">&#128218; Books</a>
+    <a href="#">&#128221; Blog</a>
+    <a href="#">&#128231; Contact</a>
+    <a href="#">Instagram</a>
+    <a href="#">Goodreads</a>
+  </div>
+  <p>&copy; 2026 Elara Winslow. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

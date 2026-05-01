@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NXVA - Music</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--purple:#7B2DFF;--pink:#FF2D7B;--black:#0A0A0A;--gray:#2D2D2D;--white:#FFF}
+body{font-family:'Inter',sans-serif;background:var(--black);color:#ccc;overflow-x:hidden}
+h1,h2,h3{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:2px}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1a1a1a}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Anton';font-size:1.6rem;color:var(--purple);letter-spacing:6px}
+nav ul{list-style:none;display:flex;gap:24px}
+nav a{text-decoration:none;color:#888;font-size:.8rem;text-transform:uppercase;letter-spacing:2px}
+.nav-cta{border:1px solid var(--pink);color:var(--pink);padding:8px 20px}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:64px;background:radial-gradient(ellipse at center,var(--gray),var(--black) 70%)}
+.hero-icon{font-size:5rem;margin-bottom:20px}
+.hero h1{font-size:5rem;color:var(--white);margin-bottom:8px;text-shadow:0 0 40px rgba(123,45,255,.3)}
+.hero p{color:var(--pink);letter-spacing:4px;text-transform:uppercase;margin-bottom:40px}
+.btn-neon{display:inline-block;background:var(--purple);color:#fff;padding:16px 40px;text-decoration:none;font-family:'Anton';letter-spacing:3px;text-transform:uppercase;box-shadow:0 0 30px rgba(123,45,255,.3);transition:.3s}
+.btn-neon:hover{box-shadow:0 0 50px rgba(123,45,255,.5);transform:translateY(-2px)}
+.music{padding:80px 0}
+.music h2{color:var(--white);font-size:2rem;margin-bottom:32px;text-align:center}
+.track{display:flex;align-items:center;gap:16px;padding:16px;background:var(--gray);border-radius:8px;margin-bottom:8px;transition:.3s}
+.track:hover{background:#3a3a3a}
+.track-play{width:40px;height:40px;border:1px solid var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--purple);cursor:pointer;font-size:.9rem;background:none}
+.track-info{flex:1}
+.track-info h3{color:var(--white);font-size:.9rem;letter-spacing:1px;font-family:'Inter';font-weight:500;text-transform:none}
+.track-info p{color:#888;font-size:.78rem}
+.track-dur{color:#888;font-size:.82rem}
+.tour{padding:80px 0;background:var(--gray)}
+.tour h2{color:var(--white);font-size:2rem;margin-bottom:32px;text-align:center}
+.show{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #444;max-width:700px;margin:0 auto}
+.show-date{color:var(--pink);font-family:'Anton';font-size:1.1rem;min-width:100px}
+.show-venue{flex:1;margin-left:20px}
+.show-venue h3{color:var(--white);font-size:.9rem;font-family:'Inter';font-weight:500;text-transform:none}
+.show-venue p{color:#888;font-size:.78rem}
+.show-link{color:var(--purple);text-decoration:none;font-size:.8rem;text-transform:uppercase;letter-spacing:1px;border:1px solid var(--purple);padding:8px 16px}
+.merch{padding:80px 0}
+.merch h2{color:var(--white);font-size:2rem;margin-bottom:48px;text-align:center}
+.merch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.merch-item{background:var(--gray);border-radius:12px;overflow:hidden;transition:.3s}
+.merch-item:hover{transform:translateY(-4px)}
+.merch-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:#1a1a1a}
+.merch-body{padding:16px}
+.merch-body h3{color:var(--white);font-size:.9rem;margin-bottom:4px;font-family:'Inter';font-weight:500;text-transform:none}
+.merch-body p{color:var(--pink);font-weight:600}
+.signup{padding:80px 0;background:linear-gradient(135deg,var(--purple),var(--pink));text-align:center}
+.signup h2{color:#fff;font-size:2rem;margin-bottom:12px}
+.signup p{color:rgba(255,255,255,.8);margin-bottom:24px}
+.nl{display:flex;gap:8px;max-width:400px;margin:0 auto}
+.nl input{flex:1;padding:14px;border:none;border-radius:4px;font-family:inherit}
+.nl button{background:var(--black);color:#fff;border:none;padding:14px 24px;font-family:'Anton';letter-spacing:2px;cursor:pointer}
+footer{padding:32px 0;text-align:center;color:#555;font-size:.8rem;border-top:1px solid #1a1a1a}
+@media(max-width:768px){.hero h1{font-size:3rem}.merch-grid{grid-template-columns:1fr}.show{flex-wrap:wrap;gap:8px}nav ul{display:none}.nl{flex-direction:column}}
+</style>
+</head>
+<body>
+<nav><div class="container"><div class="logo">NXVA</div><ul><li><a href="#music">Music</a></li><li><a href="#tour">Tour</a></li><li><a href="#merch">Merch</a></li></ul><a href="#signup" class="nav-cta">Subscribe</a></div></nav>
+<section class="hero"><div><div class="hero-icon">🎤</div><h1>NXVA</h1><p>New Album "Afterglow" Out Now</p><a href="#music" class="btn-neon">Listen Now</a></div></section>
+<section class="music" id="music"><div class="container"><h2>Latest Tracks</h2>
+<div class="track"><button class="track-play">▶</button><div class="track-info"><h3>Afterglow</h3><p>Afterglow (2025)</p></div><div class="track-dur">3:48</div></div>
+<div class="track"><button class="track-play">▶</button><div class="track-info"><h3>Neon Dreams</h3><p>Afterglow (2025)</p></div><div class="track-dur">4:12</div></div>
+<div class="track"><button class="track-play">▶</button><div class="track-info"><h3>Midnight Run</h3><p>Afterglow (2025)</p></div><div class="track-dur">3:56</div></div>
+<div class="track"><button class="track-play">▶</button><div class="track-info"><h3>Electric Pulse</h3><p>Voltage (2023)</p></div><div class="track-dur">4:32</div></div>
+</div></section>
+<section class="tour" id="tour"><div class="container"><h2>Tour Dates</h2>
+<div class="show"><div class="show-date">NOV 12</div><div class="show-venue"><h3>The Wiltern, Los Angeles</h3><p>Afterglow World Tour</p></div><a href="#" class="show-link">Tickets</a></div>
+<div class="show"><div class="show-date">NOV 18</div><div class="show-venue"><h3>Terminal 5, New York</h3><p>Afterglow World Tour</p></div><a href="#" class="show-link">Tickets</a></div>
+<div class="show"><div class="show-date">DEC 02</div><div class="show-venue"><h3>O2 Brixton, London</h3><p>Afterglow World Tour</p></div><a href="#" class="show-link">Tickets</a></div>
+<div class="show"><div class="show-date">DEC 10</div><div class="show-venue"><h3>Zenith, Paris</h3><p>Afterglow World Tour</p></div><a href="#" class="show-link">Sold Out</a></div>
+</div></section>
+<section class="merch" id="merch"><div class="container"><h2>Merch</h2><div class="merch-grid">
+<div class="merch-item"><div class="merch-img">👕</div><div class="merch-body"><h3>Afterglow Tour Tee</h3><p>$35</p></div></div>
+<div class="merch-item"><div class="merch-img">🧢</div><div class="merch-body"><h3>NXVA Logo Cap</h3><p>$28</p></div></div>
+<div class="merch-item"><div class="merch-img">💿</div><div class="merch-body"><h3>Afterglow Vinyl</h3><p>$32</p></div></div>
+</div></div></section>
+<section class="signup" id="signup"><div class="container"><h2>Join the List</h2><p>Early access to tickets, exclusives, and new music.</p><form class="nl"><input type="email" placeholder="Email"><button>Join</button></form></div></section>
+<footer><div class="container">&copy; 2025 NXVA. All rights reserved.</div></footer>
+</body>
+</html>

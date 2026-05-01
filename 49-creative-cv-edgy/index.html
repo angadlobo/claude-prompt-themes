@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Alex Chen - Creative Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--yellow:#FFE600;--black:#0A0A0A;--white:#FFFFFF;--neon:#39FF14;--dgray:#1A1A1A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:var(--white);background:var(--black)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+a{text-decoration:none;color:inherit}
+.container{max-width:1000px;margin:0 auto;padding:0 20px}
+nav{padding:20px 0;position:sticky;top:0;background:rgba(10,10,10,.95);z-index:100;border-bottom:1px solid rgba(255,230,0,.15)}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:var(--yellow)}
+nav ul{list-style:none;display:flex;gap:25px}
+nav ul a{font-size:.8rem;letter-spacing:1px;transition:color .3s}
+nav ul a:hover{color:var(--yellow)}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding:60px 20px}
+.hero-label{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--neon);margin-bottom:15px}
+.hero h1{font-size:4.5rem;font-weight:700;line-height:1.05;margin-bottom:15px}
+.hero h1 span{color:var(--yellow)}
+.hero-title{font-size:1.8rem;font-weight:400;color:rgba(255,255,255,.5);margin-bottom:25px}
+.hero p{max-width:500px;font-size:.9rem;line-height:1.8;color:rgba(255,255,255,.5)}
+.hero-links{margin-top:30px;display:flex;gap:15px}
+.hero-links a{padding:12px 30px;border:1px solid var(--yellow);color:var(--yellow);font-family:'Space Grotesk',sans-serif;font-size:.8rem;letter-spacing:2px;transition:all .3s}
+.hero-links a:hover{background:var(--yellow);color:var(--black)}
+.hero-links a.secondary{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+.hero-links a.secondary:hover{border-color:var(--white);color:var(--white);background:transparent}
+.section{padding:80px 20px}
+.section-title{font-size:1.6rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.section-title::before{content:'';width:30px;height:3px;background:var(--yellow)}
+.section-sub{color:rgba(255,255,255,.4);margin-bottom:40px;font-size:.85rem}
+.skills{background:var(--dgray)}
+.skill-list{display:flex;flex-direction:column;gap:20px;max-width:600px}
+.skill-item label{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:8px;font-weight:500}
+.skill-item label span{color:var(--neon);font-family:'Space Grotesk',sans-serif}
+.skill-bar{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.skill-fill{height:100%;background:var(--neon);border-radius:3px;box-shadow:0 0 10px rgba(57,255,20,.4)}
+.timeline{position:relative;max-width:700px}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(255,230,0,.2)}
+.timeline-item{padding-left:35px;position:relative;margin-bottom:40px}
+.timeline-item::before{content:'';position:absolute;left:-5px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--yellow);box-shadow:0 0 12px rgba(255,230,0,.5)}
+.timeline-item .date{font-size:.75rem;color:var(--yellow);letter-spacing:2px;margin-bottom:5px;font-family:'Space Grotesk',sans-serif}
+.timeline-item h3{font-size:1.1rem;margin-bottom:3px}
+.timeline-item .company{font-size:.85rem;color:var(--neon);margin-bottom:8px}
+.timeline-item p{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.7}
+.projects{background:var(--dgray)}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.project-card{border:1px solid rgba(255,255,255,.08);padding:30px;transition:all .3s;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--yellow),var(--neon));transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.project-card:hover::before{transform:scaleX(1)}
+.project-card:hover{border-color:rgba(255,230,0,.3)}
+.project-card .icon{font-size:2rem;margin-bottom:15px}
+.project-card h3{font-size:1rem;margin-bottom:8px}
+.project-card p{font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:12px}
+.project-card .tags{display:flex;gap:6px;flex-wrap:wrap}
+.project-card .tag{font-size:.65rem;padding:3px 10px;border:1px solid rgba(57,255,20,.3);color:var(--neon);border-radius:2px}
+.education{border-left:3px solid var(--yellow);padding-left:25px;max-width:500px}
+.education h3{font-size:1.1rem;margin-bottom:3px}
+.education .school{color:var(--neon);font-size:.85rem;margin-bottom:5px}
+.education p{font-size:.82rem;color:rgba(255,255,255,.5)}
+.download-btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:14px 35px;background:var(--yellow);color:var(--black);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.85rem;letter-spacing:2px;border:none;cursor:pointer;transition:all .3s}
+.download-btn:hover{box-shadow:0 0 25px rgba(255,230,0,.4)}
+.contact-section{background:var(--dgray)}
+.contact-form{max-width:500px;display:flex;flex-direction:column;gap:15px}
+.contact-form input,.contact-form textarea{padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--white);font-family:'Inter',sans-serif;font-size:.85rem;transition:border-color .3s}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--neon);box-shadow:0 0 8px rgba(57,255,20,.15)}
+.contact-form textarea{height:120px;resize:vertical}
+.contact-form button{padding:14px;background:var(--neon);color:var(--black);border:none;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.85rem;letter-spacing:2px;cursor:pointer;transition:all .3s}
+.contact-form button:hover{box-shadow:0 0 25px rgba(57,255,20,.4)}
+footer{text-align:center;padding:30px;font-size:.75rem;color:rgba(255,255,255,.3);border-top:1px solid rgba(255,255,255,.05)}
+@media(max-width:768px){
+nav ul{display:none}.hero h1{font-size:2.8rem}.hero-title{font-size:1.3rem}.project-grid{grid-template-columns:1fr}
+.hero-links{flex-direction:column;width:fit-content}
+}
+@media(max-width:480px){.hero h1{font-size:2rem}.section{padding:50px 20px}.hero{min-height:auto;padding:80px 20px}}
+</style>
+</head>
+<body>
+<nav><div class="container"><div class="logo">ALEX CHEN</div><ul><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<section class="hero"><div class="container"><div class="hero-label">Available for hire</div><h1>ALEX<br><span>CHEN</span></h1><div class="hero-title">Creative Developer</div><p>I build bold digital experiences at the intersection of design and code. Specializing in interactive frontends and creative web applications.</p><div class="hero-links"><a href="#contact">Get In Touch</a><a href="#projects" class="secondary">View Work</a></div></div></section>
+
+<section id="skills" class="section skills"><div class="container"><h2 class="section-title">Skills</h2><p class="section-sub">Technical proficiency</p><div class="skill-list">
+<div class="skill-item"><label>HTML / Semantic Markup <span>95%</span></label><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+<div class="skill-item"><label>CSS / Animations <span>90%</span></label><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+<div class="skill-item"><label>JavaScript / TypeScript <span>85%</span></label><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+<div class="skill-item"><label>React / Next.js <span>80%</span></label><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+</div></div></section>
+
+<section id="experience" class="section"><div class="container"><h2 class="section-title">Experience</h2><p class="section-sub">Where I've been building</p><div class="timeline">
+<div class="timeline-item"><div class="date">2023 - PRESENT</div><h3>Senior Creative Developer</h3><div class="company">Studio Neon</div><p>Leading frontend development for high-profile brand campaigns. Built interactive experiences reaching 2M+ users.</p></div>
+<div class="timeline-item"><div class="date">2021 - 2023</div><h3>Frontend Developer</h3><div class="company">Digital Forge</div><p>Developed responsive web applications and design systems for enterprise clients across fintech and health sectors.</p></div>
+<div class="timeline-item"><div class="date">2019 - 2021</div><h3>UI Developer</h3><div class="company">Pixelwave Agency</div><p>Translated design mockups into pixel-perfect, accessible, and performant web interfaces for 30+ client projects.</p></div>
+<div class="timeline-item"><div class="date">2018 - 2019</div><h3>Junior Developer</h3><div class="company">Freelance</div><p>Started career building WordPress sites and custom landing pages for local businesses and startups.</p></div>
+</div></div></section>
+
+<section id="projects" class="section projects"><div class="container"><h2 class="section-title">Projects</h2><p class="section-sub">Selected recent work</p><div class="project-grid">
+<div class="project-card"><div class="icon">🎮</div><h3>GameVault UI</h3><p>Interactive dashboard for a gaming analytics platform with real-time data visualization.</p><div class="tags"><span class="tag">React</span><span class="tag">D3.js</span><span class="tag">WebSocket</span></div></div>
+<div class="project-card"><div class="icon">🎵</div><h3>SoundScape</h3><p>Generative music visualizer that responds to audio input with WebGL-powered graphics.</p><div class="tags"><span class="tag">Three.js</span><span class="tag">Web Audio</span><span class="tag">GLSL</span></div></div>
+<div class="project-card"><div class="icon">🌐</div><h3>PortfolioOS</h3><p>An operating system-themed portfolio builder with draggable windows and custom themes.</p><div class="tags"><span class="tag">Next.js</span><span class="tag">Framer</span><span class="tag">TypeScript</span></div></div>
+</div></div></section>
+
+<section class="section"><div class="container"><h2 class="section-title">Education</h2><p class="section-sub">Academic background</p><div class="education"><h3>B.Sc. Computer Science</h3><div class="school">University of Washington, 2018</div><p>Focus on Human-Computer Interaction and Visual Computing. Dean's List, graduated with honors.</p></div><a href="#" class="download-btn">📄 Download Resume PDF</a></div></section>
+
+<section id="contact" class="section contact-section"><div class="container"><h2 class="section-title">Let's Work Together</h2><p class="section-sub">Got a project in mind? Let's talk.</p><form class="contact-form"><input type="text" placeholder="Your Name"><input type="email" placeholder="Your Email"><input type="text" placeholder="Project / Subject"><textarea placeholder="Tell me about your project..."></textarea><button type="submit">SEND MESSAGE</button></form></div></section>
+
+<footer>&copy; 2025 Alex Chen</footer>
+</body>
+</html>

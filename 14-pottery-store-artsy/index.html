@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clay & Kiln - Pottery Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--terra:#C67B5C;--clay:#D9C4A9;--teal:#2E6B62;--warm:#FAF6F0;--charcoal:#383838}
+body{font-family:'Work Sans',sans-serif;background:var(--warm);color:var(--charcoal)}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{padding:20px 0;border-bottom:1px solid #e0d6c8}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--teal)}
+nav ul{list-style:none;display:flex;gap:28px}
+nav a{text-decoration:none;color:var(--charcoal);font-size:.88rem}
+.nav-cta{background:var(--teal);color:#fff;padding:10px 24px;border-radius:6px;font-size:.82rem}
+
+.hero{padding:80px 0;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:3rem;line-height:1.2;margin-bottom:16px}
+.hero h1 span{color:var(--terra)}
+.hero p{color:#6a6050;font-size:1rem;line-height:1.8;margin-bottom:28px}
+.btn{display:inline-block;padding:14px 36px;border-radius:6px;font-weight:500;text-decoration:none;transition:.3s}
+.btn-terra{background:var(--terra);color:#fff}.btn-terra:hover{background:#b56a4c}
+.btn-teal{background:var(--teal);color:#fff;margin-left:12px}.btn-teal:hover{background:#24574f}
+.hero-img{background:var(--clay);border-radius:20px;height:420px;display:flex;align-items:center;justify-content:center;font-size:5rem}
+
+.gallery{padding:80px 0}
+.gallery h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.gal-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:16px}
+.gal-item{background:var(--clay);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;transition:.3s;opacity:.7}
+.gal-item:hover{opacity:1}
+.gal-item:first-child{grid-row:span 2;background:var(--terra);opacity:.5}
+.gal-item:nth-child(2){background:#c4b8a0}
+.gal-item:nth-child(3){background:var(--teal);opacity:.4}
+.gal-item:nth-child(4){background:#b0a08a}
+
+.maker{padding:80px 0;background:var(--teal);color:#fff}
+.maker .container{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:center}
+.maker-img{background:rgba(255,255,255,.1);border-radius:16px;height:320px;display:flex;align-items:center;justify-content:center;font-size:4rem}
+.maker h2{font-size:2rem;margin-bottom:16px}
+.maker p{opacity:.85;line-height:1.8;font-size:.95rem}
+
+.process{padding:80px 0}
+.process h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tl-step{text-align:center;position:relative}
+.tl-icon{width:72px;height:72px;background:var(--terra);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.8rem;color:#fff}
+.tl-step h3{font-size:1rem;margin-bottom:8px}
+.tl-step p{color:#8a7a6a;font-size:.82rem;line-height:1.6}
+
+.workshops{padding:80px 0;background:var(--clay)}
+.workshops h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.ws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ws{background:var(--warm);border-radius:16px;padding:28px;text-align:center;transition:.3s}
+.ws:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.ws-icon{font-size:2rem;margin-bottom:12px}
+.ws h3{font-size:1rem;margin-bottom:4px}
+.ws p{color:#8a7a6a;font-size:.82rem;line-height:1.6;margin-bottom:12px}
+.ws-price{color:var(--teal);font-weight:600}
+
+.custom{padding:80px 0;text-align:center}
+.custom h2{font-size:2.2rem;margin-bottom:12px}
+.custom>p{color:#8a7a6a;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto}
+.custom-form{max-width:500px;margin:0 auto;text-align:left}
+.custom-form input,.custom-form textarea{width:100%;padding:14px 16px;border:1px solid #d8cfc0;border-radius:8px;margin-bottom:14px;font-family:inherit;font-size:.9rem;background:var(--warm)}
+.custom-form input:focus,.custom-form textarea:focus{outline:none;border-color:var(--teal)}
+.custom-form textarea{height:100px;resize:vertical}
+.custom-form button{width:100%;padding:16px;background:var(--teal);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:.95rem;font-weight:500;cursor:pointer}
+
+footer{padding:40px 0;text-align:center;color:#8a7a6a;font-size:.82rem;border-top:1px solid #e0d6c8}
+@media(max-width:768px){
+  .hero,.maker .container{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .gal-item:first-child{grid-row:auto}
+  .timeline,.ws-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.2rem}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">Clay & Kiln</div>
+  <ul><li><a href="#gallery">Gallery</a></li><li><a href="#workshops">Workshops</a></li><li><a href="#custom">Custom Orders</a></li></ul>
+  <a href="#gallery" class="nav-cta">Shop</a>
+</div></nav>
+
+<section class="hero"><div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center">
+  <div>
+    <h1>Handcrafted Pottery for <span>Everyday Beauty</span></h1>
+    <p>Each piece is shaped by hand, fired in our studio kiln, and glazed with care. No two pieces are exactly alike.</p>
+    <a href="#gallery" class="btn btn-terra">View Collection</a>
+    <a href="#workshops" class="btn btn-teal">Book a Workshop</a>
+  </div>
+  <div class="hero-img">🏺</div>
+</div></section>
+
+<section class="gallery" id="gallery"><div class="container">
+  <h2>Our Pieces</h2>
+  <div class="gal-grid">
+    <div class="gal-item">🏺</div>
+    <div class="gal-item">🍶</div>
+    <div class="gal-item">🫖</div>
+    <div class="gal-item">🍵</div>
+  </div>
+</div></section>
+
+<section class="maker"><div class="container">
+  <div class="maker-img">👩‍🎨</div>
+  <div><h2>Meet the Maker</h2><p>I'm Sofia — a ceramicist working from my sunlit studio in the coastal hills. After studying traditional Japanese pottery in Kyoto, I returned home to blend Eastern techniques with Mediterranean aesthetics. Every piece I create starts on the wheel and ends in the kiln, guided by intuition and a deep respect for the material.</p></div>
+</div></section>
+
+<section class="process"><div class="container">
+  <h2>The Process</h2>
+  <div class="timeline">
+    <div class="tl-step"><div class="tl-icon">🤲</div><h3>Shape</h3><p>Hand-thrown on the wheel or sculpted by hand from stoneware clay.</p></div>
+    <div class="tl-step"><div class="tl-icon">🔥</div><h3>Bisque Fire</h3><p>First firing at 1000°C to harden the clay body.</p></div>
+    <div class="tl-step"><div class="tl-icon">🎨</div><h3>Glaze</h3><p>Each piece dipped or brushed with our custom-mixed glazes.</p></div>
+    <div class="tl-step"><div class="tl-icon">✨</div><h3>Final Fire</h3><p>High-fire at 1280°C for durable, food-safe pieces.</p></div>
+  </div>
+</div></section>
+
+<section class="workshops" id="workshops"><div class="container">
+  <h2>Workshops</h2>
+  <div class="ws-grid">
+    <div class="ws"><div class="ws-icon">🔰</div><h3>Beginner Wheel</h3><p>Learn the basics of wheel throwing. Make your first bowl.</p><div class="ws-price">$85 / 2 hours</div></div>
+    <div class="ws"><div class="ws-icon">🏺</div><h3>Hand Building</h3><p>Explore slab, coil, and pinch techniques. All levels welcome.</p><div class="ws-price">$75 / 2 hours</div></div>
+    <div class="ws"><div class="ws-icon">🎨</div><h3>Glaze Lab</h3><p>Mix and test your own glazes. Intermediate potters.</p><div class="ws-price">$95 / 3 hours</div></div>
+  </div>
+</div></section>
+
+<section class="custom" id="custom"><div class="container">
+  <h2>Custom Orders</h2>
+  <p>Need a bespoke set or a special gift? Tell us about your vision and we'll bring it to life in clay.</p>
+  <form class="custom-form">
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Email">
+    <textarea placeholder="Describe what you have in mind..."></textarea>
+    <button>Submit Inquiry</button>
+  </form>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Clay & Kiln. Handmade with love.</div></footer>
+</body>
+</html>

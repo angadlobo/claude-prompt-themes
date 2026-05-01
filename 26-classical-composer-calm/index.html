@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elena Voss - Composer</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--midnight:#1A1A2E;--gold:#C9A961;--ivory:#F8F4E8;--gray:#D0CFC7;--burgundy:#6B2737}
+body{font-family:'Jost',sans-serif;background:var(--ivory);color:var(--midnight);font-weight:300}
+h1,h2,h3{font-family:'Crimson Text',serif}
+.container{max-width:960px;margin:0 auto;padding:0 24px}
+nav{padding:24px 0;border-bottom:1px solid #d8d4c8}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Crimson Text',serif;font-size:1.6rem}
+nav ul{list-style:none;display:flex;gap:28px}
+nav a{text-decoration:none;color:#888;font-size:.82rem;letter-spacing:1px;text-transform:uppercase}
+
+.hero{padding:120px 0;text-align:center;background:var(--midnight);color:var(--ivory)}
+.hero h1{font-size:3.5rem;font-weight:400;margin-bottom:12px;letter-spacing:2px}
+.hero p{color:var(--gold);font-size:1rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:40px}
+.hero-icon{font-size:4rem;margin-bottom:24px;opacity:.5}
+
+.music{padding:80px 0}
+.music h2{text-align:center;font-size:2rem;margin-bottom:48px}
+.track-list{max-width:640px;margin:0 auto}
+.track{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #d8d4c8}
+.track-info h3{font-size:1rem;font-weight:400;margin-bottom:2px}
+.track-info p{color:#888;font-size:.8rem}
+.track-play{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold);transition:.3s;background:transparent;font-size:1rem}
+.track-play:hover{background:var(--gold);color:var(--ivory)}
+.track-dur{color:#aaa;font-size:.82rem;min-width:50px;text-align:right}
+
+.performances{padding:80px 0;background:var(--midnight);color:var(--ivory)}
+.performances h2{text-align:center;font-size:2rem;margin-bottom:48px}
+.perf-list{max-width:640px;margin:0 auto}
+.perf{display:grid;grid-template-columns:80px 1fr auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.perf-date{text-align:center}
+.perf-date .month{font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+.perf-date .day{font-family:'Crimson Text';font-size:1.8rem}
+.perf-info h3{font-size:1rem;font-weight:400;margin-bottom:2px}
+.perf-info p{color:#888;font-size:.82rem}
+.perf-link{color:var(--gold);text-decoration:none;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--gold);padding:8px 16px;white-space:nowrap;transition:.3s}
+.perf-link:hover{background:var(--gold);color:var(--midnight)}
+
+.discography{padding:80px 0}
+.discography h2{text-align:center;font-size:2rem;margin-bottom:48px}
+.album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.album{text-align:center}
+.album-art{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:12px}
+.album:nth-child(1) .album-art{background:var(--midnight)}
+.album:nth-child(2) .album-art{background:var(--burgundy)}
+.album:nth-child(3) .album-art{background:var(--gray)}
+.album h3{font-size:1rem;font-weight:400;margin-bottom:2px}
+.album p{color:#888;font-size:.82rem}
+
+.bio{padding:80px 0;background:var(--gray)}
+.bio .container{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:center}
+.bio-photo{background:var(--midnight);border-radius:12px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:4rem;color:var(--gold);opacity:.5}
+.bio h2{font-size:2rem;margin-bottom:16px}
+.bio p{line-height:1.9;color:#555;font-size:.95rem}
+
+.commission{padding:80px 0;text-align:center}
+.commission h2{font-size:2rem;margin-bottom:12px}
+.commission p{color:#888;margin-bottom:28px;max-width:440px;margin-left:auto;margin-right:auto}
+.btn-gold{display:inline-block;background:var(--gold);color:var(--midnight);padding:14px 40px;text-decoration:none;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;transition:.3s}
+.btn-gold:hover{background:#b89050}
+
+footer{padding:40px 0;text-align:center;color:#aaa;font-size:.8rem;border-top:1px solid #d8d4c8}
+@media(max-width:768px){
+  .hero h1{font-size:2.4rem}
+  .album-grid{grid-template-columns:1fr}
+  .bio .container{grid-template-columns:1fr}
+  .perf{grid-template-columns:60px 1fr;gap:12px}
+  .perf-link{display:none}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">Elena Voss</div>
+  <ul><li><a href="#music">Music</a></li><li><a href="#performances">Events</a></li><li><a href="#bio">About</a></li><li><a href="#commission">Commission</a></li></ul>
+</div></nav>
+
+<section class="hero">
+  <div class="hero-icon">🎵</div>
+  <h1>Elena Voss</h1>
+  <p>Composer &middot; Pianist</p>
+</section>
+
+<section class="music" id="music"><div class="container">
+  <h2>Selected Works</h2>
+  <div class="track-list">
+    <div class="track"><button class="track-play">▶</button><div class="track-info"><h3>Nocturne in E Minor</h3><p>Solo Piano</p></div><div class="track-dur">4:32</div></div>
+    <div class="track"><button class="track-play">▶</button><div class="track-info"><h3>Elegy for Strings</h3><p>Chamber Orchestra</p></div><div class="track-dur">7:18</div></div>
+    <div class="track"><button class="track-play">▶</button><div class="track-info"><h3>Three Preludes</h3><p>Piano & Cello</p></div><div class="track-dur">12:04</div></div>
+    <div class="track"><button class="track-play">▶</button><div class="track-info"><h3>Winterreise Suite</h3><p>Full Orchestra</p></div><div class="track-dur">18:42</div></div>
+  </div>
+</div></section>
+
+<section class="performances" id="performances"><div class="container">
+  <h2>Upcoming Performances</h2>
+  <div class="perf-list">
+    <div class="perf"><div class="perf-date"><div class="month">Nov</div><div class="day">14</div></div><div class="perf-info"><h3>Berlin Philharmonie</h3><p>Nocturne Premiere with Berlin Symphony</p></div><a href="#" class="perf-link">Tickets</a></div>
+    <div class="perf"><div class="perf-date"><div class="month">Dec</div><div class="day">3</div></div><div class="perf-info"><h3>Wigmore Hall, London</h3><p>Solo Piano Recital</p></div><a href="#" class="perf-link">Tickets</a></div>
+    <div class="perf"><div class="perf-date"><div class="month">Jan</div><div class="day">22</div></div><div class="perf-info"><h3>Carnegie Hall, NYC</h3><p>Winterreise Suite - US Premiere</p></div><a href="#" class="perf-link">Tickets</a></div>
+  </div>
+</div></section>
+
+<section class="discography"><div class="container">
+  <h2>Discography</h2>
+  <div class="album-grid">
+    <div class="album"><div class="album-art">💿</div><h3>Still Waters</h3><p>2025</p></div>
+    <div class="album"><div class="album-art">💿</div><h3>Nocturnes</h3><p>2023</p></div>
+    <div class="album"><div class="album-art">💿</div><h3>First Light</h3><p>2021</p></div>
+  </div>
+</div></section>
+
+<section class="bio" id="bio"><div class="container">
+  <div class="bio-photo">🎹</div>
+  <div><h2>Biography</h2><p>Elena Voss is a German-born composer and pianist whose music bridges the worlds of classical tradition and contemporary expression. A graduate of the Royal Academy of Music, her compositions have been performed by ensembles including the London Symphony Orchestra, Berliner Philharmoniker, and New York Philharmonic. Her work is characterized by its emotional depth, tonal beauty, and structural elegance.</p></div>
+</div></section>
+
+<section class="commission" id="commission"><div class="container">
+  <h2>Commission a Piece</h2>
+  <p>Available for commissions — concert works, film scores, and ceremonial music.</p>
+  <a href="#" class="btn-gold">Inquire</a>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Elena Voss. All rights reserved.</div></footer>
+</body>
+</html>

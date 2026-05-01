@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FunBox - Toy Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#FF4444;--yellow:#FFD700;--blue:#4FC3F7;--green:#66BB6A;--white:#FFFFFF;--dark:#333}
+body{font-family:'Nunito',sans-serif;background:var(--white);color:var(--dark);overflow-x:hidden}
+h1,h2,h3{font-family:'Fredoka One',cursive;font-weight:400}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{padding:16px 0;background:var(--white);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--red)}
+.logo span{color:var(--blue)}
+nav ul{list-style:none;display:flex;gap:24px}
+nav a{text-decoration:none;color:var(--dark);font-size:.9rem;font-weight:700}
+.nav-cta{background:var(--red);color:#fff;padding:10px 24px;border-radius:50px;font-size:.85rem;font-weight:800}
+
+.hero{padding:80px 0;background:linear-gradient(135deg,#FFF9E6,#E8F5FE);text-align:center;position:relative;overflow:hidden}
+.confetti{position:absolute;font-size:1.5rem;opacity:.3;animation:fall 6s linear infinite}
+@keyframes fall{0%{transform:translateY(-100px) rotate(0deg)}100%{transform:translateY(800px) rotate(360deg)}}
+.hero h1{font-size:3.5rem;color:var(--dark);margin-bottom:16px}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:1.1rem;color:#666;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
+.btn-fun{display:inline-block;background:var(--red);color:#fff;padding:16px 40px;border-radius:50px;text-decoration:none;font-weight:800;font-size:1rem;transition:.3s;box-shadow:0 4px 15px rgba(255,68,68,.3)}
+.btn-fun:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 25px rgba(255,68,68,.4)}
+
+.categories{padding:80px 0}
+.categories h2{text-align:center;font-size:2.2rem;margin-bottom:48px;color:var(--dark)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat{background:var(--white);border-radius:20px;padding:28px;text-align:center;transition:.3s;border:3px solid #eee;cursor:pointer}
+.cat:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--yellow);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.cat:nth-child(1){border-color:var(--red)}
+.cat:nth-child(2){border-color:var(--blue)}
+.cat:nth-child(3){border-color:var(--green)}
+.cat:nth-child(4){border-color:var(--yellow)}
+.cat-icon{font-size:2.5rem;margin-bottom:12px}
+.cat h3{font-size:1rem;margin-bottom:4px}
+.cat p{color:#888;font-size:.8rem}
+
+.products{padding:80px 0;background:linear-gradient(180deg,#FFF9E6,var(--white));position:relative}
+.products::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 20% 50%,rgba(255,68,68,.03),transparent),radial-gradient(circle at 80% 50%,rgba(79,195,247,.03),transparent)}
+.products h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.prod{background:var(--white);border-radius:20px;padding:20px;text-align:center;transition:.3s;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.prod:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
+.prod-img{height:160px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:12px}
+.prod:nth-child(1) .prod-img{background:#FFE8E8}
+.prod:nth-child(2) .prod-img{background:#E8F4FF}
+.prod:nth-child(3) .prod-img{background:#E8FFE8}
+.prod:nth-child(4) .prod-img{background:#FFF8E0}
+.prod h3{font-size:.95rem;margin-bottom:4px}
+.prod-price{color:var(--red);font-weight:800;font-size:1.1rem}
+.prod-age{color:#888;font-size:.75rem;margin-top:4px}
+
+.wishlist{padding:80px 0;background:var(--blue);color:#fff;text-align:center}
+.wishlist h2{font-size:2.2rem;margin-bottom:12px}
+.wishlist p{opacity:.85;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto}
+.btn-white{display:inline-block;background:#fff;color:var(--blue);padding:16px 40px;border-radius:50px;text-decoration:none;font-weight:800;font-size:1rem}
+
+.stores{padding:80px 0}
+.stores h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.store-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.store{background:#FFF9E6;border-radius:20px;padding:28px;text-align:center;border:2px dashed var(--yellow)}
+.store-icon{font-size:2rem;margin-bottom:12px}
+.store h3{font-size:1rem;margin-bottom:4px}
+.store p{color:#888;font-size:.82rem;line-height:1.6}
+
+footer{padding:40px 0;background:var(--red);color:#fff;text-align:center;font-size:.85rem}
+@media(max-width:768px){
+  .hero h1{font-size:2.2rem}
+  .cat-grid,.prod-grid{grid-template-columns:repeat(2,1fr)}
+  .store-grid{grid-template-columns:1fr}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">Fun<span>Box</span></div>
+  <ul><li><a href="#categories">Shop</a></li><li><a href="#products">Bestsellers</a></li><li><a href="#stores">Stores</a></li></ul>
+  <a href="#" class="nav-cta">🛒 Cart (0)</a>
+</div></nav>
+
+<section class="hero">
+  <div style="position:absolute;top:20px;left:10%;font-size:2rem;opacity:.15">⭐</div>
+  <div style="position:absolute;top:60px;right:15%;font-size:1.5rem;opacity:.15">🎈</div>
+  <div style="position:absolute;bottom:40px;left:20%;font-size:1.5rem;opacity:.15">🎪</div>
+  <div style="position:absolute;bottom:80px;right:10%;font-size:2rem;opacity:.15">🌟</div>
+  <div class="container">
+    <h1>Where <span>Play</span> Comes to Life!</h1>
+    <p>Discover thousands of toys, games, and gifts that spark imagination and bring endless smiles.</p>
+    <a href="#categories" class="btn-fun">Start Shopping 🎉</a>
+  </div>
+</section>
+
+<section class="categories" id="categories"><div class="container">
+  <h2>Shop by Age</h2>
+  <div class="cat-grid">
+    <div class="cat"><div class="cat-icon">👶</div><h3>Baby (0-2)</h3><p>Soft toys & rattles</p></div>
+    <div class="cat"><div class="cat-icon">🧒</div><h3>Toddler (3-5)</h3><p>Learning & building</p></div>
+    <div class="cat"><div class="cat-icon">🧑</div><h3>Kids (6-9)</h3><p>Games & creativity</p></div>
+    <div class="cat"><div class="cat-icon">🎮</div><h3>Tweens (10+)</h3><p>Tech & strategy</p></div>
+  </div>
+</div></section>
+
+<section class="products" id="products"><div class="container">
+  <h2>Top Sellers</h2>
+  <div class="prod-grid">
+    <div class="prod"><div class="prod-img">🧸</div><h3>Cuddly Bear</h3><div class="prod-price">$24.99</div><div class="prod-age">Ages 0+</div></div>
+    <div class="prod"><div class="prod-img">🚂</div><h3>Train Set Deluxe</h3><div class="prod-price">$49.99</div><div class="prod-age">Ages 3+</div></div>
+    <div class="prod"><div class="prod-img">🧩</div><h3>1000pc Puzzle</h3><div class="prod-price">$18.99</div><div class="prod-age">Ages 8+</div></div>
+    <div class="prod"><div class="prod-img">🤖</div><h3>Robot Builder Kit</h3><div class="prod-price">$59.99</div><div class="prod-age">Ages 10+</div></div>
+  </div>
+</div></section>
+
+<section class="wishlist">
+  <div class="container">
+    <h2>Birthday Wish List 🎂</h2>
+    <p>Create a wish list and share it with friends and family. Making gift-giving easy and fun!</p>
+    <a href="#" class="btn-white">Create Wish List</a>
+  </div>
+</section>
+
+<section class="stores" id="stores"><div class="container">
+  <h2>Find a Store</h2>
+  <div class="store-grid">
+    <div class="store"><div class="store-icon">🏪</div><h3>Downtown</h3><p>123 Main St<br>Mon-Sat 9am-8pm</p></div>
+    <div class="store"><div class="store-icon">🏬</div><h3>Mall of Play</h3><p>456 Shopping Blvd<br>Mon-Sun 10am-9pm</p></div>
+    <div class="store"><div class="store-icon">🏫</div><h3>Westside</h3><p>789 Park Ave<br>Mon-Sat 10am-7pm</p></div>
+  </div>
+</div></section>
+
+<footer><div class="container">&copy; 2025 FunBox. Play, Learn, Grow!</div></footer>
+</body>
+</html>

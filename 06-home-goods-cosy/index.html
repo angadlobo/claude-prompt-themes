@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearth & Home - Home Goods</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#F9F3EE;--caramel:#C4956A;--olive:#8B8B6A;--charcoal:#3D3D3D;--rose:#C9A9A6;--white:#FFFFFF}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--charcoal)}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400}
+
+nav{padding:20px 0;background:var(--cream);border-bottom:1px solid rgba(0,0,0,.06)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--charcoal)}
+nav ul{list-style:none;display:flex;gap:28px}
+nav a{text-decoration:none;color:var(--charcoal);font-size:.9rem}
+.nav-cta{background:var(--caramel);color:#fff;padding:10px 28px;border-radius:50px;font-size:.85rem;font-weight:600}
+
+.hero{padding:80px 0;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:3rem;color:var(--charcoal);line-height:1.2;margin-bottom:16px}
+.hero p{color:var(--olive);font-size:1.05rem;line-height:1.8;margin-bottom:28px}
+.btn{display:inline-block;padding:14px 36px;border-radius:50px;font-weight:700;text-decoration:none;transition:.3s;font-size:.95rem}
+.btn-caramel{background:var(--caramel);color:#fff}
+.btn-caramel:hover{background:#b58558}
+.hero-img{background:var(--rose);border-radius:24px;height:420px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden}
+.hero-img::after{content:'';position:absolute;inset:8px;border:1px solid rgba(255,255,255,.3);border-radius:20px}
+
+.categories{padding:100px 0}
+.categories h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cat-card{background:var(--white);border-radius:20px;padding:32px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.04);transition:.3s}
+.cat-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.cat-icon{font-size:2.4rem;margin-bottom:16px}
+.cat-card h3{font-size:1.1rem;margin-bottom:6px}
+.cat-card p{color:var(--olive);font-size:.82rem}
+
+.featured{padding:100px 0;background:var(--white)}
+.featured h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.prod{border-radius:16px;overflow:hidden;background:var(--cream);transition:.3s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.06)}
+.prod-img{height:240px;background:var(--rose);display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.7}
+.prod:nth-child(2) .prod-img{background:var(--olive);opacity:.5}
+.prod:nth-child(3) .prod-img{background:var(--caramel);opacity:.5}
+.prod-info{padding:20px}
+.prod-info h3{font-size:1.05rem;margin-bottom:4px}
+.prod-price{color:var(--caramel);font-weight:700}
+
+.shop-look{padding:100px 0}
+.shop-look h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.look-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.look-main{background:var(--olive);border-radius:20px;height:400px;display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.6}
+.look-side{display:grid;gap:24px}
+.look-item{background:var(--caramel);border-radius:16px;flex:1;display:flex;align-items:center;justify-content:center;font-size:2.5rem;opacity:.5}
+
+.reviews{padding:100px 0;background:var(--white)}
+.reviews h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev{background:var(--cream);padding:32px;border-radius:16px}
+.rev .stars{color:var(--caramel);margin-bottom:12px}
+.rev p{font-size:.92rem;line-height:1.7;color:var(--olive);margin-bottom:16px;font-style:italic}
+.rev-name{font-weight:700;font-size:.85rem}
+
+.newsletter{padding:80px 0;background:var(--caramel);text-align:center;color:#fff}
+.newsletter h2{font-size:2rem;margin-bottom:12px}
+.newsletter p{opacity:.85;margin-bottom:28px}
+.nl-form{display:flex;gap:12px;max-width:440px;margin:0 auto}
+.nl-form input{flex:1;padding:14px 20px;border:none;border-radius:50px;font-family:inherit;font-size:.95rem}
+.nl-form button{background:var(--charcoal);color:#fff;border:none;padding:14px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-family:inherit}
+
+footer{padding:40px 0;text-align:center;color:var(--olive);font-size:.85rem;border-top:1px solid rgba(0,0,0,.06)}
+@media(max-width:768px){
+  .hero,.look-grid{grid-template-columns:1fr}
+  .cat-grid,.prod-grid,.rev-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.2rem}
+  nav ul{display:none}
+  .nl-form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">Hearth & Home</div>
+  <ul><li><a href="#categories">Shop</a></li><li><a href="#featured">Featured</a></li><li><a href="#reviews">Reviews</a></li></ul>
+  <a href="#" class="nav-cta">Shop Now</a>
+</div></nav>
+
+<section class="hero"><div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center">
+  <div>
+    <h1>Make Your House Feel Like Home</h1>
+    <p>Curated home goods that bring warmth, comfort, and character to every room. Thoughtfully sourced, beautifully designed.</p>
+    <a href="#categories" class="btn btn-caramel">Explore Collection</a>
+  </div>
+  <div class="hero-img">🛋️</div>
+</div></section>
+
+<section class="categories" id="categories"><div class="container">
+  <h2>Shop by Room</h2>
+  <div class="cat-grid">
+    <div class="cat-card"><div class="cat-icon">🛋️</div><h3>Living Room</h3><p>42 items</p></div>
+    <div class="cat-card"><div class="cat-icon">🛏️</div><h3>Bedroom</h3><p>38 items</p></div>
+    <div class="cat-card"><div class="cat-icon">🍽️</div><h3>Dining</h3><p>27 items</p></div>
+    <div class="cat-card"><div class="cat-icon">🛁</div><h3>Bathroom</h3><p>19 items</p></div>
+  </div>
+</div></section>
+
+<section class="featured" id="featured"><div class="container">
+  <h2>Customer Favourites</h2>
+  <div class="prod-grid">
+    <div class="prod"><div class="prod-img">🕯️</div><div class="prod-info"><h3>Artisan Soy Candle Set</h3><p class="prod-price">$34.00</p></div></div>
+    <div class="prod"><div class="prod-img">🌿</div><div class="prod-info"><h3>Woven Throw Blanket</h3><p class="prod-price">$68.00</p></div></div>
+    <div class="prod"><div class="prod-img">🏺</div><div class="prod-info"><h3>Ceramic Vase Collection</h3><p class="prod-price">$45.00</p></div></div>
+  </div>
+</div></section>
+
+<section class="shop-look"><div class="container">
+  <h2>Shop the Look</h2>
+  <div class="look-grid">
+    <div class="look-main">🏠</div>
+    <div class="look-side"><div class="look-item">🪑</div><div class="look-item">🖼️</div></div>
+  </div>
+</div></section>
+
+<section class="reviews" id="reviews"><div class="container">
+  <h2>Happy Homes</h2>
+  <div class="rev-grid">
+    <div class="rev"><div class="stars">★★★★★</div><p>"Everything arrived beautifully packaged. The quality is outstanding — our living room feels so much more inviting."</p><div class="rev-name">— Amanda R.</div></div>
+    <div class="rev"><div class="stars">★★★★★</div><p>"I love that every piece tells a story. The artisan candles are my absolute favorite."</p><div class="rev-name">— Tom S.</div></div>
+    <div class="rev"><div class="stars">★★★★★</div><p>"Finally found a shop that matches my aesthetic perfectly. Will be a repeat customer for sure."</p><div class="rev-name">— Priya M.</div></div>
+  </div>
+</div></section>
+
+<section class="newsletter"><div class="container">
+  <h2>Stay Cosy</h2>
+  <p>Subscribe for exclusive offers, styling tips, and new arrivals.</p>
+  <form class="nl-form"><input type="email" placeholder="Your email address"><button>Subscribe</button></form>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Hearth & Home. All rights reserved.</div></footer>
+</body>
+</html>

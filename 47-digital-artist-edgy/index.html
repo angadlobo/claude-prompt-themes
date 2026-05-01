@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PIXEL_ - Digital Art & Beyond</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#FF0099;--cyan:#00FFFF;--purple:#2D004B;--black:#0A0A0A;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Mono',monospace;color:var(--white);background:var(--black)}
+h1,h2,h3{font-family:'Orbitron',sans-serif}
+a{text-decoration:none;color:inherit}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{padding:20px 0;position:sticky;top:0;background:rgba(10,10,10,.95);z-index:100;border-bottom:1px solid rgba(255,0,153,.2)}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Orbitron',sans-serif;font-size:1.5rem;font-weight:900;color:var(--pink)}
+.logo span{color:var(--cyan)}
+nav ul{list-style:none;display:flex;gap:25px}
+nav ul a{font-size:.75rem;letter-spacing:1px;text-transform:uppercase;transition:color .3s}
+nav ul a:hover{color:var(--cyan)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;background:radial-gradient(ellipse at center,var(--purple) 0%,var(--black) 70%)}
+.hero-icon{font-size:4rem;margin-bottom:30px;filter:drop-shadow(0 0 20px var(--pink))}
+.glitch{font-size:3.5rem;font-weight:900;text-shadow:3px 3px var(--pink),-3px -3px var(--cyan);letter-spacing:3px}
+.hero p{margin-top:20px;color:rgba(255,255,255,.6);max-width:500px;font-size:.85rem;line-height:1.8}
+.hero-btn{display:inline-block;margin-top:30px;padding:14px 40px;border:2px solid var(--pink);color:var(--pink);font-family:'Orbitron',sans-serif;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;transition:all .3s}
+.hero-btn:hover{background:var(--pink);color:var(--black);box-shadow:0 0 30px rgba(255,0,153,.5)}
+.section{padding:80px 20px}
+.section-title{text-align:center;font-size:1.6rem;margin-bottom:10px;letter-spacing:3px}
+.section-sub{text-align:center;color:rgba(255,255,255,.4);margin-bottom:50px;font-size:.8rem}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.portfolio-item{aspect-ratio:1;background:var(--purple);display:flex;align-items:center;justify-content:center;font-size:3rem;border:2px solid transparent;transition:all .3s;position:relative;overflow:hidden}
+.portfolio-item:hover{border-color:var(--cyan);box-shadow:0 0 25px rgba(0,255,255,.3)}
+.portfolio-item span{position:absolute;bottom:10px;left:10px;font-size:.65rem;font-family:'Orbitron',sans-serif;letter-spacing:1px;opacity:0;transition:opacity .3s}
+.portfolio-item:hover span{opacity:1;color:var(--cyan)}
+.process{background:linear-gradient(135deg,var(--purple),var(--black))}
+.process-steps{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.step{background:rgba(255,255,255,.05);border:1px solid rgba(255,0,153,.3);padding:25px 30px;text-align:center;flex:1;min-width:140px}
+.step .num{font-family:'Orbitron',sans-serif;font-size:2rem;color:var(--pink);font-weight:700}
+.step p{font-size:.75rem;margin-top:8px;letter-spacing:1px;text-transform:uppercase}
+.arrow{font-size:1.5rem;color:var(--cyan)}
+.pricing-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.price-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);padding:40px 25px;text-align:center;transition:all .3s;position:relative}
+.price-card.featured{border-color:var(--pink);box-shadow:0 0 30px rgba(255,0,153,.15)}
+.price-card.featured::before{content:'POPULAR';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--pink);color:var(--black);font-family:'Orbitron',sans-serif;font-size:.6rem;padding:4px 15px;letter-spacing:2px}
+.price-card h3{font-size:1rem;letter-spacing:2px;margin-bottom:15px}
+.price-card .amount{font-size:2.5rem;font-weight:900;color:var(--cyan);font-family:'Orbitron',sans-serif}
+.price-card .period{font-size:.7rem;color:rgba(255,255,255,.4);margin-bottom:20px;display:block}
+.price-card ul{list-style:none;text-align:left;font-size:.75rem;line-height:2.2}
+.price-card ul li::before{content:'>';color:var(--pink);margin-right:8px}
+.price-card button{margin-top:25px;width:100%;padding:12px;background:transparent;border:1px solid var(--cyan);color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:.7rem;letter-spacing:2px;cursor:pointer;transition:all .3s}
+.price-card button:hover{background:var(--cyan);color:var(--black)}
+.nft{background:var(--purple)}
+.nft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.nft-item{background:rgba(0,0,0,.3);padding:20px;border:1px solid rgba(0,255,255,.15);transition:all .3s}
+.nft-item:hover{border-color:var(--pink);transform:translateY(-3px)}
+.nft-item .preview{font-size:3rem;text-align:center;padding:30px 0;background:rgba(255,255,255,.03);margin-bottom:15px}
+.nft-item h4{font-size:.8rem;letter-spacing:1px}
+.nft-item .nft-price{color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:.85rem;margin-top:8px}
+.contact-form{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:15px}
+.contact-form input,.contact-form textarea{padding:14px;background:rgba(255,255,255,.03);border:1px solid rgba(0,255,255,.2);color:var(--white);font-family:'Space Mono',monospace;font-size:.85rem;transition:border-color .3s}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--pink);box-shadow:0 0 10px rgba(255,0,153,.2)}
+.contact-form textarea{height:120px;resize:vertical}
+.contact-form button{padding:14px;background:var(--pink);color:var(--white);border:none;font-family:'Orbitron',sans-serif;font-size:.8rem;letter-spacing:3px;cursor:pointer;transition:all .3s}
+.contact-form button:hover{box-shadow:0 0 30px rgba(255,0,153,.5)}
+footer{text-align:center;padding:30px;font-size:.7rem;color:rgba(255,255,255,.3);border-top:1px solid rgba(255,0,153,.15);font-family:'Orbitron',sans-serif;letter-spacing:2px}
+@media(max-width:768px){
+nav ul{display:none}.glitch{font-size:2rem}.portfolio-grid{grid-template-columns:repeat(2,1fr)}.pricing-cards{grid-template-columns:1fr}
+.nft-grid{grid-template-columns:1fr 1fr}.process-steps{flex-direction:column}.arrow{transform:rotate(90deg)}
+}
+@media(max-width:480px){.portfolio-grid{grid-template-columns:1fr}.nft-grid{grid-template-columns:1fr}.glitch{font-size:1.5rem}.section{padding:50px 20px}}
+</style>
+</head>
+<body>
+<nav><div class="container"><div class="logo">PIXEL<span>_</span></div><ul><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#shop">Shop</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<section class="hero"><div class="hero-icon">🎨</div><h1 class="glitch">Digital Art &amp; Beyond</h1><p>Pushing pixels into new dimensions. Blending code, chaos, and creativity into digital experiences that break the mold.</p><a href="#work" class="hero-btn">View Portfolio</a></section>
+
+<section id="work" class="section"><div class="container"><h2 class="section-title">Selected Work</h2><p class="section-sub">// recent projects</p><div class="portfolio-grid">
+<div class="portfolio-item">🌌<span>COSMOS_01</span></div>
+<div class="portfolio-item">🔮<span>MYSTIC_02</span></div>
+<div class="portfolio-item">⚡<span>SURGE_03</span></div>
+<div class="portfolio-item">🌊<span>WAVE_04</span></div>
+<div class="portfolio-item">🔥<span>EMBER_05</span></div>
+<div class="portfolio-item">💎<span>CRYSTAL_06</span></div>
+</div></div></section>
+
+<section id="process" class="section process"><div class="container"><h2 class="section-title">Process</h2><p class="section-sub">// from concept to creation</p><div class="process-steps">
+<div class="step"><div class="num">01</div><p>Sketch</p></div><div class="arrow">&#x2192;</div>
+<div class="step"><div class="num">02</div><p>Render</p></div><div class="arrow">&#x2192;</div>
+<div class="step"><div class="num">03</div><p>Polish</p></div><div class="arrow">&#x2192;</div>
+<div class="step"><div class="num">04</div><p>Deliver</p></div>
+</div></div></section>
+
+<section id="pricing" class="section"><div class="container"><h2 class="section-title">Commissions</h2><p class="section-sub">// pricing tiers</p><div class="pricing-cards">
+<div class="price-card"><h3>Basic</h3><div class="amount">$299</div><span class="period">per piece</span><ul><li>Single artwork</li><li>2 revisions</li><li>72hr delivery</li><li>Web resolution</li></ul><button>Select</button></div>
+<div class="price-card featured"><h3>Pro</h3><div class="amount">$699</div><span class="period">per piece</span><ul><li>Complex artwork</li><li>5 revisions</li><li>48hr delivery</li><li>Print resolution</li><li>Source files</li></ul><button>Select</button></div>
+<div class="price-card"><h3>Premium</h3><div class="amount">$1499</div><span class="period">per project</span><ul><li>Full project scope</li><li>Unlimited revisions</li><li>Priority delivery</li><li>All formats</li><li>Commercial license</li></ul><button>Select</button></div>
+</div></div></section>
+
+<section id="shop" class="section nft"><div class="container"><h2 class="section-title">Digital Shop</h2><p class="section-sub">// limited editions &amp; NFTs</p><div class="nft-grid">
+<div class="nft-item"><div class="preview">🖼️</div><h4>Neon Dreams #001</h4><div class="nft-price">0.5 ETH</div></div>
+<div class="nft-item"><div class="preview">🎭</div><h4>Glitch Mask #014</h4><div class="nft-price">0.3 ETH</div></div>
+<div class="nft-item"><div class="preview">🌀</div><h4>Void Portal #007</h4><div class="nft-price">0.8 ETH</div></div>
+</div></div></section>
+
+<section id="contact" class="section"><div class="container"><h2 class="section-title">Get In Touch</h2><p class="section-sub">// let's create something</p><form class="contact-form"><input type="text" placeholder="Your Name"><input type="email" placeholder="Your Email"><input type="text" placeholder="Project Type"><textarea placeholder="Tell me about your project..."></textarea><button type="submit">TRANSMIT_</button></form></div></section>
+
+<footer>&copy; 2025 PIXEL_</footer>
+</body>
+</html>

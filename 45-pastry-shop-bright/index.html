@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>La Petite P&acirc;tisserie</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--coral:#FF7F7F;--yellow:#FFE066;--mint:#B2DFDB;--cream:#FFF8E1;--brown:#4E342E}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--brown);line-height:1.7}
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+/* Nav */
+nav{background:var(--brown);padding:16px 0;position:sticky;top:0;z-index:100}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+nav .logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--cream);font-weight:700}
+nav ul{list-style:none;display:flex;gap:25px}
+nav ul a{color:rgba(255,248,225,.8);font-size:.85rem;font-weight:400;transition:color .3s}
+nav ul a:hover{color:var(--yellow)}
+.nav-btn{display:none;background:none;border:none;color:var(--cream);font-size:1.4rem;cursor:pointer}
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--coral),#FF9E9E);text-align:center;padding:90px 20px;color:#fff}
+.hero .icon{font-size:4rem;margin-bottom:10px}
+.hero h1{font-size:3.5rem;margin-bottom:10px}
+.hero p{font-size:1.1rem;opacity:.9;max-width:500px;margin:0 auto 25px}
+.hero .cta{display:inline-block;background:#fff;color:var(--coral);padding:14px 35px;border-radius:30px;font-weight:700;font-size:.95rem;transition:transform .3s}
+.hero .cta:hover{transform:scale(1.05)}
+/* Menu */
+.menu{padding:80px 0}
+.menu h2{text-align:center;font-size:2.2rem;margin-bottom:15px}
+.menu .sub{text-align:center;color:#888;margin-bottom:40px}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.menu-card{border-radius:16px;padding:35px 20px;text-align:center;transition:transform .3s;cursor:pointer}
+.menu-card:hover{transform:translateY(-5px)}
+.menu-card.cakes{background:var(--coral)}
+.menu-card.pastries{background:var(--yellow)}
+.menu-card.macarons{background:var(--mint)}
+.menu-card.breads{background:#FFCCBC}
+.menu-card .emoji{font-size:3.5rem;margin-bottom:12px}
+.menu-card h3{font-size:1.2rem;margin-bottom:6px;color:var(--brown)}
+.menu-card p{font-size:.85rem;color:rgba(78,52,46,.7)}
+/* Daily Specials */
+.specials{background:var(--yellow);padding:30px 0;text-align:center}
+.specials .container{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
+.specials .tag{background:var(--coral);color:#fff;padding:6px 16px;border-radius:20px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.specials p{font-size:1.1rem;font-weight:600}
+.specials .price{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--coral);font-weight:700}
+/* Custom Orders */
+.custom{padding:80px 0}
+.custom h2{text-align:center;font-size:2.2rem;margin-bottom:15px}
+.custom .sub{text-align:center;color:#888;margin-bottom:40px}
+.custom-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.custom-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.custom-gallery .item{aspect-ratio:1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.custom-gallery .item:nth-child(1){background:var(--coral)}
+.custom-gallery .item:nth-child(2){background:var(--mint)}
+.custom-gallery .item:nth-child(3){background:var(--yellow)}
+.custom-gallery .item:nth-child(4){background:#FFCCBC}
+.custom-text h3{font-size:1.5rem;margin-bottom:15px}
+.custom-text p{color:#777;margin-bottom:15px;font-size:.95rem}
+.custom-text ul{list-style:none;margin-bottom:20px}
+.custom-text li{padding:6px 0;font-size:.9rem}
+.custom-text li::before{content:"🌸 "}
+.order-btn{display:inline-block;background:var(--coral);color:#fff;padding:12px 30px;border-radius:25px;font-weight:700;font-size:.9rem;transition:background .3s}
+.order-btn:hover{background:#FF6B6B}
+/* Baking Classes */
+.classes{padding:80px 0;background:var(--mint)}
+.classes h2{text-align:center;font-size:2.2rem;margin-bottom:50px;color:var(--brown)}
+.class-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.class-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.06)}
+.class-card .img{height:160px;display:flex;align-items:center;justify-content:center;font-size:4rem}
+.class-card .img:nth-of-type(1){background:var(--cream)}
+.class-card:nth-child(1) .img{background:var(--yellow)}
+.class-card:nth-child(2) .img{background:var(--coral)}
+.class-card:nth-child(3) .img{background:var(--cream)}
+.class-card .body{padding:22px}
+.class-card h3{font-size:1.05rem;margin-bottom:6px}
+.class-card p{font-size:.85rem;color:#777;margin-bottom:12px}
+.class-card .details{display:flex;justify-content:space-between;align-items:center}
+.class-card .price{font-weight:700;color:var(--coral);font-size:1.1rem}
+.class-card .duration{font-size:.8rem;color:#aaa}
+/* Catering */
+.catering{padding:80px 0}
+.catering h2{text-align:center;font-size:2.2rem;margin-bottom:15px}
+.catering .sub{text-align:center;color:#888;margin-bottom:40px}
+.catering-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.catering-card{background:#fff;border-radius:12px;padding:30px;text-align:center;border:2px solid #f0e8d8;transition:border-color .3s}
+.catering-card:hover{border-color:var(--coral)}
+.catering-card .emoji{font-size:2.5rem;margin-bottom:10px}
+.catering-card h3{font-size:1.05rem;margin-bottom:6px}
+.catering-card p{font-size:.85rem;color:#777}
+/* Location */
+.location{padding:80px 0;background:var(--brown);color:var(--cream)}
+.location h2{text-align:center;font-size:2.2rem;margin-bottom:50px}
+.location-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.storefront{background:rgba(255,255,255,.08);border-radius:16px;height:300px;display:flex;align-items:center;justify-content:center;font-size:6rem}
+.loc-info h3{font-size:1.3rem;margin-bottom:15px}
+.loc-info p{opacity:.7;margin-bottom:8px;font-size:.95rem}
+.loc-info .hours{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15)}
+.loc-info .hours h4{margin-bottom:10px;font-size:1rem;color:var(--yellow)}
+.loc-info .hours p{font-size:.9rem}
+/* Footer */
+footer{background:var(--coral);color:#fff;text-align:center;padding:30px 20px;font-size:.85rem}
+@media(max-width:900px){
+ .menu-grid{grid-template-columns:repeat(2,1fr)}
+ .custom-inner,.location-inner{grid-template-columns:1fr}
+ .class-grid,.catering-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .hero h1{font-size:2.2rem}
+ nav ul{display:none}
+ .nav-btn{display:block}
+ nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--brown);padding:20px;gap:12px}
+ .menu-grid,.class-grid,.catering-grid{grid-template-columns:1fr}
+ .specials .container{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav>
+ <div class="container">
+  <div class="logo">La Petite P&acirc;tisserie</div>
+  <button class="nav-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">&#9776;</button>
+  <ul>
+   <li><a href="#">Menu</a></li>
+   <li><a href="#">Custom Orders</a></li>
+   <li><a href="#">Classes</a></li>
+   <li><a href="#">Catering</a></li>
+   <li><a href="#">Visit</a></li>
+  </ul>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="container">
+  <div class="icon">🧁</div>
+  <h1>Baked With Love</h1>
+  <p>Handcrafted pastries, artisan breads, and delicate confections made fresh every morning.</p>
+  <a href="#" class="cta">View Our Menu</a>
+ </div>
+</section>
+
+<section class="menu">
+ <div class="container">
+  <h2>Our Menu</h2>
+  <p class="sub">Something sweet for every craving</p>
+  <div class="menu-grid">
+   <div class="menu-card cakes">
+    <div class="emoji">🎂</div>
+    <h3>Cakes</h3>
+    <p>Layer cakes, cheesecakes, and celebration masterpieces for every occasion.</p>
+   </div>
+   <div class="menu-card pastries">
+    <div class="emoji">🥐</div>
+    <h3>Pastries</h3>
+    <p>Flaky croissants, pain au chocolat, and buttery Danish delights.</p>
+   </div>
+   <div class="menu-card macarons">
+    <div class="emoji">🍪</div>
+    <h3>Macarons</h3>
+    <p>French macarons in 20+ flavors, from classic vanilla to lavender honey.</p>
+   </div>
+   <div class="menu-card breads">
+    <div class="emoji">🍞</div>
+    <h3>Breads</h3>
+    <p>Sourdough, baguettes, brioche, and seasonal artisan loaves.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="specials">
+ <div class="container">
+  <span class="tag">Today's Special</span>
+  <p>Strawberry Mille-Feuille with Chantilly Cream</p>
+  <span class="price">$8.50</span>
+ </div>
+</section>
+
+<section class="custom">
+ <div class="container">
+  <h2>Custom Orders</h2>
+  <p class="sub">Let us create something special just for you</p>
+  <div class="custom-inner">
+   <div class="custom-gallery">
+    <div class="item">🎂</div>
+    <div class="item">🧁</div>
+    <div class="item">🍰</div>
+    <div class="item">🎀</div>
+   </div>
+   <div class="custom-text">
+    <h3>Your Dream, Our Creation</h3>
+    <p>From wedding cakes to birthday extravaganzas, our pastry chefs bring your vision to life with artistry and precision.</p>
+    <ul>
+     <li>Wedding & celebration cakes</li>
+     <li>Custom macaron towers</li>
+     <li>Dessert tables & platters</li>
+     <li>Corporate event pastries</li>
+    </ul>
+    <a href="#" class="order-btn">Request a Quote</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="classes">
+ <div class="container">
+  <h2>Baking Classes</h2>
+  <div class="class-grid">
+   <div class="class-card">
+    <div class="img">🥐</div>
+    <div class="body">
+     <h3>French Croissant Masterclass</h3>
+     <p>Learn the art of laminated dough and create perfect, flaky croissants from scratch.</p>
+     <div class="details">
+      <span class="price">$85</span>
+      <span class="duration">3 hours</span>
+     </div>
+    </div>
+   </div>
+   <div class="class-card">
+    <div class="img">🎂</div>
+    <div class="body">
+     <h3>Cake Decorating Basics</h3>
+     <p>Master buttercream piping, fondant work, and elegant finishing techniques.</p>
+     <div class="details">
+      <span class="price">$75</span>
+      <span class="duration">2.5 hours</span>
+     </div>
+    </div>
+   </div>
+   <div class="class-card">
+    <div class="img">🍪</div>
+    <div class="body">
+     <h3>Macaron Workshop</h3>
+     <p>Crack the code to perfect macarons every time with our step-by-step method.</p>
+     <div class="details">
+      <span class="price">$70</span>
+      <span class="duration">2 hours</span>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="catering">
+ <div class="container">
+  <h2>Catering</h2>
+  <p class="sub">Sweet moments for your special events</p>
+  <div class="catering-grid">
+   <div class="catering-card">
+    <div class="emoji">💒</div>
+    <h3>Weddings</h3>
+    <p>Multi-tiered cakes, dessert bars, and elegant pastry displays for your big day.</p>
+   </div>
+   <div class="catering-card">
+    <div class="emoji">🏢</div>
+    <h3>Corporate Events</h3>
+    <p>Breakfast pastries, meeting treats, and branded confections for your team.</p>
+   </div>
+   <div class="catering-card">
+    <div class="emoji">🎉</div>
+    <h3>Parties & Celebrations</h3>
+    <p>Custom platters, cupcake towers, and themed sweets for any occasion.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="location">
+ <div class="container">
+  <h2>Visit Us</h2>
+  <div class="location-inner">
+   <div class="storefront">🏪</div>
+   <div class="loc-info">
+    <h3>Our Boutique</h3>
+    <p>📍 42 Rue de la Boulangerie, Arts District</p>
+    <p>📞 (555) 234-5678</p>
+    <p>📧 bonjour@lapetitepatisserie.com</p>
+    <div class="hours">
+     <h4>Hours</h4>
+     <p>Mon - Fri: 7:00 AM - 7:00 PM</p>
+     <p>Saturday: 8:00 AM - 6:00 PM</p>
+     <p>Sunday: 8:00 AM - 3:00 PM</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">&copy; 2025 La Petite P&acirc;tisserie</div>
+</footer>
+</body>
+</html>

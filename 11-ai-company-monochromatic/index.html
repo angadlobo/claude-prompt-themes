@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Grotesk',sans-serif;background:#000;color:#999;overflow-x:hidden}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(0,0,0,.9);backdrop-filter:blur(12px);border-bottom:1px solid #1a1a1a}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-size:1.4rem;font-weight:700;color:#fff;letter-spacing:4px}
+nav ul{list-style:none;display:flex;gap:28px}
+nav a{text-decoration:none;color:#666;font-size:.85rem}
+nav a:hover{color:#fff}
+.nav-cta{border:1px solid #fff;color:#fff;padding:8px 24px;font-size:.82rem}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:72px;position:relative;overflow:hidden}
+.grid-bg{position:absolute;inset:0;background-image:radial-gradient(circle,#333 1px,transparent 1px);background-size:40px 40px;opacity:.3}
+.hero-content{position:relative;z-index:2}
+.hero h1{font-size:4rem;font-weight:700;color:#fff;margin-bottom:16px;line-height:1.1}
+.hero h1 span{color:#999}
+.hero p{font-size:1.1rem;color:#666;max-width:520px;margin:0 auto 40px;line-height:1.7}
+.btn-w{display:inline-block;background:#fff;color:#000;padding:14px 40px;font-weight:600;text-decoration:none;transition:.3s;font-size:.9rem}
+.btn-w:hover{background:#ccc}
+.btn-o{display:inline-block;border:1px solid #666;color:#999;padding:14px 40px;margin-left:12px;text-decoration:none;font-size:.9rem;transition:.3s}
+.btn-o:hover{border-color:#fff;color:#fff}
+
+.section-w{padding:120px 0;background:#fff;color:#000}
+.section-b{padding:120px 0;background:#000}
+.section-g{padding:120px 0;background:#EEE;color:#000}
+.sec-title{text-align:center;margin-bottom:60px}
+.sec-title h2{font-size:2.2rem;font-weight:700;margin-bottom:12px}
+.sec-title p{color:#666;max-width:480px;margin:0 auto;font-size:.95rem}
+
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.feat{padding:36px;border:1px solid #ddd;border-radius:12px;transition:.3s}
+.feat:hover{border-color:#000;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.feat-icon{font-size:2rem;margin-bottom:16px}
+.feat h3{font-size:1.1rem;margin-bottom:8px}
+.feat p{color:#666;font-size:.88rem;line-height:1.7}
+
+.demo{text-align:center}
+.demo-box{max-width:700px;margin:0 auto;background:#111;border:1px solid #222;border-radius:16px;padding:60px;position:relative}
+.demo-box::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,#222 1px,transparent 1px);background-size:20px 20px;opacity:.5;border-radius:16px}
+.demo-box .content{position:relative;z-index:2}
+.demo-box h3{color:#fff;font-size:1.4rem;margin-bottom:12px}
+.demo-box p{margin-bottom:24px}
+.demo-input{display:flex;gap:8px;max-width:480px;margin:0 auto}
+.demo-input input{flex:1;background:#000;border:1px solid #333;color:#fff;padding:14px 16px;border-radius:8px;font-family:inherit}
+.demo-input button{background:#fff;color:#000;border:none;padding:14px 24px;font-weight:600;cursor:pointer;border-radius:8px;font-family:inherit}
+
+.clients .sec-title h2{color:#fff}
+.client-row{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;opacity:.4}
+.client{background:#1a1a1a;padding:16px 32px;border-radius:8px;color:#666;font-weight:500}
+
+.research{text-align:left}
+.paper{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid #ddd}
+.paper:first-child{border-top:1px solid #ddd}
+.paper h3{font-size:1rem;font-weight:500}
+.paper p{color:#666;font-size:.82rem;margin-top:4px}
+.paper-link{color:#000;font-weight:600;font-size:.85rem;text-decoration:none;border:1px solid #000;padding:8px 20px;border-radius:6px;white-space:nowrap}
+
+.cta-section{padding:120px 0;background:#fff;text-align:center;color:#000}
+.cta-section h2{font-size:2.4rem;margin-bottom:12px}
+.cta-section p{color:#666;margin-bottom:36px;max-width:440px;margin-left:auto;margin-right:auto}
+
+footer{padding:40px 0;border-top:1px solid #1a1a1a;text-align:center;font-size:.8rem}
+@media(max-width:768px){
+  .hero h1{font-size:2.4rem}
+  .feat-grid{grid-template-columns:1fr}
+  nav ul{display:none}
+  .demo-input{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">NEXUS AI</div>
+  <ul><li><a href="#features">Platform</a></li><li><a href="#research">Research</a></li><li><a href="#demo">Demo</a></li></ul>
+  <a href="#cta" class="nav-cta">Request Demo</a>
+</div></nav>
+
+<section class="hero"><div class="grid-bg"></div><div class="hero-content">
+  <h1>Intelligence <span>Redefined</span></h1>
+  <p>Enterprise AI platform that transforms unstructured data into actionable insights. Built for scale, designed for humans.</p>
+  <a href="#cta" class="btn-w">Request Demo</a>
+  <a href="#features" class="btn-o">Explore Platform</a>
+</div></section>
+
+<section class="section-w" id="features"><div class="container">
+  <div class="sec-title"><h2>Platform Capabilities</h2><p>Three core pillars powering the next generation of enterprise intelligence.</p></div>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-icon">🧠</div><h3>Neural Processing</h3><p>Proprietary transformer architecture that processes and understands complex documents in milliseconds.</p></div>
+    <div class="feat"><div class="feat-icon">📊</div><h3>Predictive Analytics</h3><p>Turn historical data into forward-looking intelligence with 94% accuracy on benchmark datasets.</p></div>
+    <div class="feat"><div class="feat-icon">🔗</div><h3>Seamless Integration</h3><p>Connect to your existing stack with pre-built connectors for 200+ enterprise tools.</p></div>
+  </div>
+</div></section>
+
+<section class="section-b" id="demo"><div class="container demo">
+  <div class="sec-title"><h2 style="color:#fff">Try It Now</h2><p>See Nexus AI in action. Enter any question about your data.</p></div>
+  <div class="demo-box"><div class="content">
+    <h3>Interactive Demo</h3>
+    <p>Ask a question and watch the AI surface insights in real time.</p>
+    <div class="demo-input"><input type="text" placeholder="e.g., What were Q3 revenue trends?"><button>Analyze</button></div>
+  </div></div>
+</div></section>
+
+<section class="section-g"><div class="container">
+  <div class="sec-title"><h2>Data Visualization</h2><p>Beautiful, actionable dashboards generated automatically from your data.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+    <div style="background:#ddd;border-radius:12px;padding:60px;text-align:center;font-size:2rem">📈</div>
+    <div style="background:#ccc;border-radius:12px;padding:60px;text-align:center;font-size:2rem">📊</div>
+    <div style="background:#ddd;border-radius:12px;padding:60px;text-align:center;font-size:2rem">🔬</div>
+  </div>
+</div></section>
+
+<section class="section-b clients"><div class="container">
+  <div class="sec-title"><h2>Trusted by Enterprise</h2></div>
+  <div class="client-row">
+    <div class="client">Fortune 100</div><div class="client">TechGiant</div><div class="client">DataCorp</div><div class="client">MegaBank</div><div class="client">HealthSys</div>
+  </div>
+</div></section>
+
+<section class="section-w research" id="research"><div class="container">
+  <div class="sec-title"><h2>Research</h2><p>Our team publishes cutting-edge AI research at top conferences.</p></div>
+  <div class="paper"><div><h3>Efficient Attention Mechanisms for Long-Context Understanding</h3><p>NeurIPS 2025 &middot; Chen, Rivera, Patel</p></div><a href="#" class="paper-link">Read Paper</a></div>
+  <div class="paper"><div><h3>Zero-Shot Reasoning in Enterprise Knowledge Graphs</h3><p>ICML 2025 &middot; Kim, Torres, Blake</p></div><a href="#" class="paper-link">Read Paper</a></div>
+  <div class="paper"><div><h3>Scalable Document Understanding with Multimodal Transformers</h3><p>ACL 2025 &middot; Rivera, Chen</p></div><a href="#" class="paper-link">Read Paper</a></div>
+</div></section>
+
+<section class="cta-section" id="cta"><div class="container">
+  <h2>Ready to Transform Your Data?</h2>
+  <p>Schedule a personalized demo with our team and see what Nexus AI can do for your organization.</p>
+  <a href="#" class="btn-w" style="background:#000;color:#fff">Request Demo</a>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Nexus AI. All rights reserved.</div></footer>
+</body>
+</html>

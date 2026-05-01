@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Crust Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--butter:#FFF3E0;--brown:#8B6B4A;--pink:#F4C2C2;--espresso:#3E2723;--vanilla:#FFFDF9;--warm:#D4A574}
+body{font-family:'Libre Baskerville',serif;background:var(--vanilla);color:var(--espresso)}
+h1,h2,.logo{font-family:'Pacifico',cursive;font-weight:400}
+.container{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{padding:20px 0;background:var(--vanilla);border-bottom:2px dashed var(--pink)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.8rem;color:var(--espresso)}
+nav ul{list-style:none;display:flex;gap:28px}
+nav a{text-decoration:none;color:var(--brown);font-size:.85rem}
+.nav-cta{background:var(--brown);color:#fff;padding:10px 24px;border-radius:50px;font-size:.82rem;font-family:'Libre Baskerville',serif}
+
+.hero{padding:80px 0;text-align:center;background:var(--butter);border-bottom:2px dashed var(--pink)}
+.hero-emoji{font-size:5rem;margin-bottom:20px}
+.hero h1{font-size:3rem;margin-bottom:12px;color:var(--espresso)}
+.hero p{color:var(--brown);font-size:1.05rem;line-height:1.8;max-width:520px;margin:0 auto 32px}
+.btn{display:inline-block;background:var(--brown);color:#fff;padding:14px 36px;border-radius:50px;text-decoration:none;font-size:.9rem;transition:.3s}
+.btn:hover{background:var(--espresso)}
+
+.menu{padding:80px 0}
+.menu h2{text-align:center;font-size:2.2rem;margin-bottom:48px;color:var(--espresso)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.menu-item{background:var(--butter);border-radius:20px;padding:32px;text-align:center;transition:.3s}
+.menu-item:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(62,39,35,.08)}
+.menu-icon{font-size:2.5rem;margin-bottom:12px}
+.menu-item h3{font-family:'Pacifico',cursive;font-size:1.1rem;margin-bottom:8px;font-weight:400}
+.menu-item p{color:var(--brown);font-size:.85rem;line-height:1.6}
+
+.story{padding:80px 0;background:var(--pink);border-radius:0}
+.story .container{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.story-img{background:var(--butter);border-radius:20px;height:320px;display:flex;align-items:center;justify-content:center;font-size:5rem}
+.story h2{font-size:2rem;margin-bottom:16px}
+.story p{color:var(--espresso);line-height:1.9;font-size:.95rem;opacity:.8}
+
+.specials{padding:80px 0}
+.specials h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.chalk{max-width:500px;margin:0 auto;background:var(--espresso);border-radius:16px;padding:40px;text-align:center;color:#fff;position:relative}
+.chalk::before{content:'';position:absolute;inset:8px;border:1px dashed rgba(255,255,255,.2);border-radius:12px}
+.chalk h3{font-family:'Pacifico',cursive;font-size:1.6rem;margin-bottom:16px;color:var(--pink);font-weight:400}
+.chalk p{font-size:.9rem;line-height:1.8;opacity:.8}
+.chalk .price{font-family:'Pacifico',cursive;font-size:1.4rem;color:var(--warm);margin-top:16px}
+
+.favorites{padding:80px 0;background:var(--butter)}
+.favorites h2{text-align:center;font-size:2.2rem;margin-bottom:48px}
+.fav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.fav{background:var(--vanilla);border-radius:16px;padding:24px;text-align:center;transition:.3s}
+.fav:hover{transform:translateY(-3px)}
+.fav-icon{font-size:2rem;margin-bottom:8px}
+.fav h3{font-family:'Pacifico',cursive;font-size:.95rem;margin-bottom:4px;font-weight:400}
+.fav .stars{color:var(--warm);font-size:.8rem}
+
+.order{padding:80px 0;text-align:center}
+.order h2{font-size:2.2rem;margin-bottom:12px}
+.order p{color:var(--brown);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto}
+
+.location{padding:60px 0;background:var(--espresso);color:#fff}
+.location .container{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;text-align:center}
+.loc-item h3{font-family:'Pacifico',cursive;font-size:1.2rem;margin-bottom:8px;color:var(--pink);font-weight:400}
+.loc-item p{font-size:.85rem;opacity:.7;line-height:1.7}
+
+footer{padding:32px 0;text-align:center;color:var(--brown);font-size:.82rem;border-top:2px dashed var(--pink)}
+@media(max-width:768px){
+  .hero h1{font-size:2rem}
+  .menu-grid,.fav-grid{grid-template-columns:1fr 1fr}
+  .story .container{grid-template-columns:1fr}
+  .location .container{grid-template-columns:1fr}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">Golden Crust</div>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#story">Our Story</a></li><li><a href="#order">Order</a></li></ul>
+  <a href="#order" class="nav-cta">Order Online</a>
+</div></nav>
+
+<section class="hero">
+  <div class="hero-emoji">🥐</div>
+  <h1>Baked with Love, Daily</h1>
+  <p>Artisan breads, pastries, and cakes made fresh every morning with locally sourced ingredients and traditional recipes.</p>
+  <a href="#menu" class="btn">View Our Menu</a>
+</section>
+
+<section class="menu" id="menu"><div class="container">
+  <h2>Our Menu</h2>
+  <div class="menu-grid">
+    <div class="menu-item"><div class="menu-icon">🍞</div><h3>Artisan Breads</h3><p>Sourdough, ciabatta, rye, and whole wheat baked in our stone oven.</p></div>
+    <div class="menu-item"><div class="menu-icon">🥐</div><h3>Pastries</h3><p>Flaky croissants, danishes, pain au chocolat, and seasonal specials.</p></div>
+    <div class="menu-item"><div class="menu-icon">🎂</div><h3>Cakes</h3><p>Custom celebration cakes and our signature layer cakes for any occasion.</p></div>
+    <div class="menu-item"><div class="menu-icon">🍪</div><h3>Cookies</h3><p>Chocolate chip, oatmeal raisin, snickerdoodle, and more favorites.</p></div>
+    <div class="menu-item"><div class="menu-icon">🧁</div><h3>Cupcakes</h3><p>Buttercream-topped cupcakes in rotating seasonal flavors.</p></div>
+    <div class="menu-item"><div class="menu-icon">☕</div><h3>Coffee & Tea</h3><p>Locally roasted coffee and premium loose-leaf teas.</p></div>
+  </div>
+</div></section>
+
+<section class="story" id="story"><div class="container">
+  <div class="story-img">👨‍🍳</div>
+  <div><h2>Our Story</h2><p>Three generations of bakers, one timeless mission: bring joy through honest, handmade baked goods. Founded in 1962 by Grandma Rose, Golden Crust has been a neighborhood staple ever since. We still use her original sourdough starter and believe that the best things in life are worth waiting for.</p></div>
+</div></section>
+
+<section class="specials"><div class="container">
+  <h2>Today's Specials</h2>
+  <div class="chalk">
+    <h3>Cinnamon Apple Galette</h3>
+    <p>Rustic free-form pastry with caramelized local apples, cinnamon, and a buttery flaky crust. Served warm with vanilla cream.</p>
+    <div class="price">$6.50</div>
+  </div>
+</div></section>
+
+<section class="favorites"><div class="container">
+  <h2>Customer Favorites</h2>
+  <div class="fav-grid">
+    <div class="fav"><div class="fav-icon">🥖</div><h3>Sourdough Loaf</h3><div class="stars">★★★★★</div></div>
+    <div class="fav"><div class="fav-icon">🥐</div><h3>Butter Croissant</h3><div class="stars">★★★★★</div></div>
+    <div class="fav"><div class="fav-icon">🍰</div><h3>Carrot Cake</h3><div class="stars">★★★★★</div></div>
+    <div class="fav"><div class="fav-icon">🍪</div><h3>Double Choc Cookie</h3><div class="stars">★★★★★</div></div>
+  </div>
+</div></section>
+
+<section class="order" id="order"><div class="container">
+  <h2>Order Online</h2>
+  <p>Pre-order for pickup or local delivery. Custom cake orders require 48 hours notice.</p>
+  <a href="#" class="btn">Start Your Order</a>
+</div></section>
+
+<section class="location"><div class="container">
+  <div class="loc-item"><h3>Visit Us</h3><p>142 Maple Street<br>Brookfield, CA 90210</p></div>
+  <div class="loc-item"><h3>Hours</h3><p>Mon-Fri: 6am - 6pm<br>Sat-Sun: 7am - 4pm</p></div>
+  <div class="loc-item"><h3>Contact</h3><p>(555) 234-5678<br>hello@goldencrust.com</p></div>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Golden Crust Bakery. Baked with love.</div></footer>
+</body>
+</html>

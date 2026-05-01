@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Greenfield Properties - Property Management You Can Trust</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#2E4600;--cream:#FFFDD0;--brick:#A0522D;--navy:#1B2838;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:var(--navy);background:var(--cream)}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{font-family:'PT Serif',serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;background:var(--green);position:sticky;top:0;z-index:100}
+.logo{font-family:'PT Serif',serif;font-size:1.5rem;font-weight:700;color:var(--cream)}
+nav ul{display:flex;list-style:none;gap:1.5rem}
+nav ul a{color:var(--cream);font-size:.9rem;font-weight:500;transition:color .3s}
+nav ul a:hover{color:var(--brick)}
+.hamburger{display:none;font-size:1.5rem;cursor:pointer;background:none;border:none;color:var(--cream)}
+.hero{background:linear-gradient(135deg,var(--green),#1a2900);color:var(--cream);text-align:center;padding:5rem 5%}
+.hero .icon{font-size:4rem;margin-bottom:1rem}
+.hero h1{font-size:2.6rem;margin-bottom:1rem}
+.hero p{font-size:1.1rem;max-width:600px;margin:0 auto 2rem;opacity:.85}
+.btn{display:inline-block;padding:.8rem 2rem;border-radius:4px;font-weight:600;cursor:pointer;transition:all .3s;border:none;font-family:inherit;font-size:1rem}
+.btn-brick{background:var(--brick);color:var(--white)}
+.btn-brick:hover{background:#8B4513}
+.btn-outline{border:2px solid var(--cream);color:var(--cream);background:transparent;margin-left:1rem}
+.btn-outline:hover{background:var(--cream);color:var(--green)}
+section{padding:4rem 5%}
+.section-title{text-align:center;font-size:2rem;margin-bottom:.5rem;color:var(--green)}
+.section-sub{text-align:center;color:#666;margin-bottom:3rem}
+.listings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1100px;margin:0 auto}
+.listing-card{background:var(--white);border-radius:8px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.08);transition:transform .3s}
+.listing-card:hover{transform:translateY(-5px)}
+.listing-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,#e8f5e9,#c8e6c9)}
+.listing-body{padding:1.5rem}
+.listing-body h3{color:var(--green);margin-bottom:.5rem}
+.listing-body .price{font-size:1.3rem;font-weight:700;color:var(--brick);margin-bottom:.5rem}
+.listing-body p{color:#666;font-size:.9rem;line-height:1.6}
+.listing-body .details{display:flex;gap:1rem;margin-top:.75rem;font-size:.85rem;color:#888}
+.services-section{background:var(--white)}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1100px;margin:0 auto}
+.svc-card{text-align:center;padding:2rem 1.5rem}
+.svc-card .emoji{font-size:2.5rem;margin-bottom:1rem}
+.svc-card h3{color:var(--green);margin-bottom:.5rem;font-size:1.1rem}
+.svc-card p{color:#666;font-size:.9rem;line-height:1.5}
+.portals{background:var(--green);color:var(--cream)}
+.portals .section-title{color:var(--cream)}
+.portals .section-sub{color:rgba(255,253,208,.7)}
+.portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:900px;margin:0 auto}
+.portal-card{background:rgba(255,255,255,.1);border-radius:8px;padding:2.5rem;text-align:center;border:1px solid rgba(255,253,208,.2)}
+.portal-card .emoji{font-size:3rem;margin-bottom:1rem}
+.portal-card h3{margin-bottom:.75rem;font-size:1.3rem}
+.portal-card p{opacity:.8;font-size:.95rem;line-height:1.6;margin-bottom:1.5rem}
+.portal-card .btn{background:var(--cream);color:var(--green);font-weight:700}
+.testimonials{background:var(--cream)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1100px;margin:0 auto}
+.test-card{background:var(--white);padding:2rem;border-radius:8px;border-left:4px solid var(--brick)}
+.test-card p{font-style:italic;color:#555;line-height:1.6;margin-bottom:1rem;font-size:.95rem}
+.test-card .author{font-weight:600;color:var(--green)}
+.test-card .role{font-size:.85rem;color:#888}
+.proposal-section{background:var(--navy);color:var(--white);text-align:center}
+.proposal-section .section-title{color:var(--white)}
+.proposal-section .section-sub{color:#aab}
+.proposal-form{max-width:600px;margin:0 auto;display:grid;gap:1rem}
+.proposal-form input,.proposal-form select,.proposal-form textarea{padding:.85rem 1rem;border:1px solid #3a4a5a;border-radius:4px;font-family:inherit;font-size:1rem;background:#243040;color:var(--white)}
+.proposal-form input::placeholder,.proposal-form textarea::placeholder{color:#7a8a9a}
+.proposal-form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.proposal-form textarea{height:100px;resize:vertical}
+.proposal-form .btn-brick{width:100%;padding:1rem}
+footer{background:var(--green);color:rgba(255,253,208,.7);text-align:center;padding:2rem 5%}
+footer a{color:var(--cream)}
+@media(max-width:900px){.listings-grid,.test-grid{grid-template-columns:1fr 1fr}.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.listings-grid,.test-grid,.portal-grid{grid-template-columns:1fr}.services-grid{grid-template-columns:1fr}.hero h1{font-size:2rem}nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--green);flex-direction:column;padding:1rem 5%}nav ul.active{display:flex}.hamburger{display:block}.proposal-form .row{grid-template-columns:1fr}.btn-outline{margin-left:0;margin-top:.5rem}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">Greenfield Properties</div>
+<button class="hamburger" onclick="document.querySelector('nav ul').classList.toggle('active')">&#9776;</button>
+<ul>
+<li><a href="#listings">Listings</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#portals">Portals</a></li>
+<li><a href="#testimonials">Testimonials</a></li>
+<li><a href="#proposal">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div class="icon">🏠</div>
+<h1>Property Management You Can Trust</h1>
+<p>Expert property management that maximizes your investment while providing exceptional tenant experiences for over 20 years.</p>
+<a href="#proposal" class="btn btn-brick">Request Proposal</a>
+<a href="#listings" class="btn btn-outline">View Properties</a>
+</section>
+
+<section id="listings">
+<h2 class="section-title">Featured Properties</h2>
+<p class="section-sub">Currently managed properties with availability</p>
+<div class="listings-grid">
+<div class="listing-card">
+<div class="listing-img">🏢</div>
+<div class="listing-body"><h3>Greenfield Tower</h3><div class="price">$2,400/mo</div><p>Modern downtown office space with panoramic city views and premium amenities.</p><div class="details"><span>📐 1,200 sqft</span><span>🅿️ 2 Spots</span><span>🏙️ Downtown</span></div></div>
+</div>
+<div class="listing-card">
+<div class="listing-img" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">🏡</div>
+<div class="listing-body"><h3>Oakwood Residence</h3><div class="price">$1,800/mo</div><p>Charming 3-bedroom home in a quiet suburban neighborhood with a spacious yard.</p><div class="details"><span>📐 1,800 sqft</span><span>🛏️ 3 Bed</span><span>🌳 Suburban</span></div></div>
+</div>
+<div class="listing-card">
+<div class="listing-img" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb)">🏘️</div>
+<div class="listing-body"><h3>Maple Court Complex</h3><div class="price">$1,200/mo</div><p>Well-maintained apartment units with community pool, gym, and on-site laundry.</p><div class="details"><span>📐 850 sqft</span><span>🛏️ 2 Bed</span><span>🏊 Pool</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="services" class="services-section">
+<h2 class="section-title">Our Services</h2>
+<p class="section-sub">Comprehensive property management solutions</p>
+<div class="services-grid">
+<div class="svc-card"><div class="emoji">🔍</div><h3>Tenant Screening</h3><p>Thorough background checks, credit reports, and reference verification for reliable tenants.</p></div>
+<div class="svc-card"><div class="emoji">🔧</div><h3>Maintenance</h3><p>24/7 emergency response and preventive maintenance programs to protect your investment.</p></div>
+<div class="svc-card"><div class="emoji">📊</div><h3>Accounting</h3><p>Detailed financial reporting, rent collection, and transparent monthly owner statements.</p></div>
+<div class="svc-card"><div class="emoji">📝</div><h3>Leasing</h3><p>Professional marketing, showings, lease preparation, and tenant move-in coordination.</p></div>
+</div>
+</section>
+
+<section id="portals" class="portals">
+<h2 class="section-title">Online Portals</h2>
+<p class="section-sub">Convenient access for owners and tenants</p>
+<div class="portal-grid">
+<div class="portal-card"><div class="emoji">👤</div><h3>Owner Portal</h3><p>Track your property performance, view financial statements, approve maintenance requests, and access tax documents anytime.</p><button class="btn">Owner Login</button></div>
+<div class="portal-card"><div class="emoji">🏠</div><h3>Tenant Portal</h3><p>Pay rent online, submit maintenance requests, view lease documents, and communicate directly with management.</p><button class="btn">Tenant Login</button></div>
+</div>
+</section>
+
+<section id="testimonials" class="testimonials">
+<h2 class="section-title">What Clients Say</h2>
+<p class="section-sub">Trusted by property owners across the region</p>
+<div class="test-grid">
+<div class="test-card"><p>"Greenfield Properties transformed my rental income. Their tenant screening is exceptional and I haven't had a vacancy in 3 years."</p><div class="author">Robert M.</div><div class="role">Property Owner, 12 Units</div></div>
+<div class="test-card"><p>"The online portal makes everything so easy. Maintenance requests are handled promptly and the monthly reports are thorough."</p><div class="author">Sandra L.</div><div class="role">Property Owner, 4 Units</div></div>
+<div class="test-card"><p>"Best property management company I've worked with. Professional, responsive, and they truly care about both owners and tenants."</p><div class="author">James K.</div><div class="role">Property Owner, 8 Units</div></div>
+</div>
+</section>
+
+<section id="proposal" class="proposal-section">
+<h2 class="section-title">Request a Proposal</h2>
+<p class="section-sub">Let us show you how we can maximize your property investment</p>
+<form class="proposal-form" onsubmit="event.preventDefault();alert('Proposal request submitted!')">
+<div class="row"><input type="text" placeholder="Full Name" required><input type="email" placeholder="Email Address" required></div>
+<div class="row"><input type="tel" placeholder="Phone Number"><select><option value="">Property Type</option><option>Single Family</option><option>Multi-Family</option><option>Commercial</option><option>Mixed Use</option></select></div>
+<div class="row"><input type="number" placeholder="Number of Units" min="1"><input type="text" placeholder="Property Location"></div>
+<textarea placeholder="Tell us about your property and management needs..."></textarea>
+<button type="submit" class="btn btn-brick">Submit Request</button>
+</form>
+</section>
+
+<footer>
+<p>&copy; 2025 Greenfield Properties</p>
+</footer>
+</body>
+</html>

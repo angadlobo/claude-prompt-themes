@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Words That Work - Content Writer</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--mint:#3EB489;--warm:#FFFDF7;--coral:#FF8A80;--lgray:#F0F0F0;--dark:#2D3436}
+body{font-family:'Inter',sans-serif;background:var(--warm);color:#666;font-weight:300}
+h1,h2,h3{font-family:'IBM Plex Serif',serif}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{padding:20px 0;border-bottom:1px solid #e6e4df}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'IBM Plex Serif',serif;font-size:1.3rem;font-weight:600;color:var(--dark)}
+nav ul{list-style:none;display:flex;gap:24px}
+nav a{text-decoration:none;color:#999;font-size:.82rem;text-transform:uppercase;letter-spacing:2px}
+.nav-cta{background:var(--mint);color:#fff!important;padding:8px 20px;border-radius:4px}
+.hero{padding:100px 0;text-align:center;background:linear-gradient(180deg,var(--warm),var(--lgray))}
+.hero-icon{font-size:5rem;margin-bottom:16px}
+.hero h1{font-size:3.4rem;color:var(--dark);font-weight:400;margin-bottom:8px}
+.hero p{color:var(--mint);letter-spacing:4px;text-transform:uppercase;font-size:.85rem;margin-bottom:32px}
+.btn{display:inline-block;background:var(--mint);color:#fff;padding:14px 36px;text-decoration:none;font-family:'IBM Plex Serif';font-weight:500;border-radius:4px;transition:.3s}
+.btn:hover{opacity:.85;transform:translateY(-2px)}
+.btn-outline{background:none;border:1px solid var(--mint);color:var(--mint)}
+.samples{padding:80px 0}
+.samples h2{text-align:center;font-size:2rem;color:var(--dark);margin-bottom:48px}
+.samples-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sample-card{background:#fff;border-radius:12px;padding:28px 20px;text-align:center;border:1px solid #e6e4df;transition:.3s}
+.sample-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.06);transform:translateY(-4px)}
+.sample-icon{font-size:2rem;margin-bottom:12px}
+.sample-card h3{font-size:1rem;color:var(--dark);margin-bottom:4px}
+.sample-card p{font-size:.8rem;color:#aaa;line-height:1.6;margin-bottom:12px}
+.sample-tag{display:inline-block;background:var(--lgray);color:var(--mint);font-size:.7rem;padding:4px 10px;border-radius:20px;font-weight:500}
+.clients{padding:48px 0;background:var(--lgray);text-align:center}
+.clients p{font-size:.78rem;text-transform:uppercase;letter-spacing:3px;color:#bbb;margin-bottom:20px}
+.client-logos{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;font-size:1.5rem}
+.client-logos span{opacity:.4}
+.process{padding:80px 0}
+.process h2{text-align:center;font-size:2rem;color:var(--dark);margin-bottom:48px}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.step{background:#fff;padding:28px 16px;border-radius:12px;border:1px solid #e6e4df;position:relative}
+.step-num{font-family:'IBM Plex Serif';font-size:2rem;color:var(--mint);font-weight:600;margin-bottom:8px}
+.step h3{font-size:.95rem;color:var(--dark);margin-bottom:4px}
+.step p{font-size:.78rem;color:#aaa;line-height:1.6}
+.step-arrow{position:absolute;right:-14px;top:50%;color:var(--coral);font-size:1.2rem;z-index:2}
+.testimonials{padding:80px 0;background:var(--mint);color:#fff;text-align:center}
+.testimonials h2{font-size:2rem;margin-bottom:48px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi{background:rgba(255,255,255,.12);padding:28px;border-radius:12px;text-align:left}
+.testi p{font-size:.88rem;line-height:1.7;margin-bottom:12px;font-style:italic}
+.testi-author{font-size:.78rem;font-weight:500;opacity:.8}
+.pricing{padding:80px 0}
+.pricing h2{text-align:center;font-size:2rem;color:var(--dark);margin-bottom:12px}
+.pricing>div>p{text-align:center;color:#aaa;margin-bottom:48px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.plan{background:#fff;border-radius:12px;padding:32px 24px;text-align:center;border:1px solid #e6e4df;transition:.3s}
+.plan:hover{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.plan.featured{border-color:var(--mint);position:relative}
+.plan.featured::before{content:'Popular';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font-size:.7rem;padding:4px 12px;border-radius:20px}
+.plan h3{font-size:1.1rem;color:var(--dark);margin-bottom:4px}
+.plan-price{font-family:'IBM Plex Serif';font-size:2.4rem;color:var(--mint);font-weight:600;margin:12px 0}
+.plan-price span{font-size:.85rem;font-weight:300;color:#aaa}
+.plan ul{list-style:none;margin:16px 0 24px;text-align:left}
+.plan li{font-size:.82rem;padding:6px 0;border-bottom:1px solid #f5f5f5;color:#777}
+.plan li::before{content:'✓';color:var(--mint);margin-right:8px;font-weight:600}
+.blog{padding:80px 0;background:var(--lgray)}
+.blog h2{text-align:center;font-size:2rem;color:var(--dark);margin-bottom:48px}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.blog-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e6e4df;transition:.3s}
+.blog-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.blog-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:2rem;background:var(--warm)}
+.blog-body{padding:16px}
+.blog-body span{font-size:.72rem;color:var(--coral);text-transform:uppercase;letter-spacing:1px}
+.blog-body h3{font-size:1rem;margin:6px 0 4px;color:var(--dark)}
+.blog-body p{font-size:.82rem;color:#aaa;line-height:1.6}
+footer{padding:32px 0;text-align:center;color:#bbb;font-size:.8rem;border-top:1px solid #e6e4df}
+@media(max-width:768px){.hero h1{font-size:2.2rem}.samples-grid{grid-template-columns:repeat(2,1fr)}.process-steps{grid-template-columns:1fr}.step-arrow{display:none}.testi-grid{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr}.blog-grid{grid-template-columns:1fr}nav ul{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="container"><div class="logo">WordCraft</div><ul><li><a href="#samples">Work</a></li><li><a href="#process">Process</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#blog">Blog</a></li></ul><a href="#pricing" class="nav-cta">Hire Me</a></div></nav>
+<section class="hero"><div class="container"><div class="hero-icon">✍️</div><h1>Words That Work</h1><p>Blog &middot; Copy &middot; Content</p><a href="#samples" class="btn">See My Work</a></div></section>
+<section class="samples" id="samples"><div class="container"><h2>Writing Samples</h2><div class="samples-grid">
+<div class="sample-card"><div class="sample-icon">📝</div><h3>Blog Posts</h3><p>Long-form articles that drive organic traffic and build authority.</p><span class="sample-tag">SEO</span></div>
+<div class="sample-card"><div class="sample-icon">📢</div><h3>Copywriting</h3><p>Headlines and landing pages that convert visitors into customers.</p><span class="sample-tag">Conversion</span></div>
+<div class="sample-card"><div class="sample-icon">📊</div><h3>Case Studies</h3><p>Data-driven stories that showcase client success and ROI.</p><span class="sample-tag">B2B</span></div>
+<div class="sample-card"><div class="sample-icon">📧</div><h3>Email Campaigns</h3><p>Sequences that nurture leads and boost open rates.</p><span class="sample-tag">Automation</span></div>
+</div></div></section>
+<section class="clients"><div class="container"><p>Trusted By</p><div class="client-logos"><span>🏢 Acme Co</span><span>🚀 LaunchPad</span><span>💎 Luxe</span><span>🌐 GlobalTech</span><span>🎯 TargetMedia</span></div></div></section>
+<section class="process" id="process"><div class="container"><h2>My Process</h2><div class="process-steps">
+<div class="step"><div class="step-num">01</div><h3>Research</h3><p>Deep dive into your audience, competitors, and keywords.</p><span class="step-arrow">→</span></div>
+<div class="step"><div class="step-num">02</div><h3>Draft</h3><p>Craft compelling copy aligned with your brand voice.</p><span class="step-arrow">→</span></div>
+<div class="step"><div class="step-num">03</div><h3>Edit</h3><p>Refine for clarity, flow, and SEO optimization.</p><span class="step-arrow">→</span></div>
+<div class="step"><div class="step-num">04</div><h3>Deliver</h3><p>Final review, revisions, and on-time delivery.</p></div>
+</div></div></section>
+<section class="testimonials"><div class="container"><h2>Client Love</h2><div class="testi-grid">
+<div class="testi"><p>"Our blog traffic increased 240% within three months. The content strategy was a game-changer."</p><div class="testi-author">— James R., Marketing Director</div></div>
+<div class="testi"><p>"Best copywriter we've worked with. She nails the brand voice every single time."</p><div class="testi-author">— Maria S., Founder @ Luxe</div></div>
+<div class="testi"><p>"The email sequences she built have a 38% open rate — well above industry average."</p><div class="testi-author">— Tom K., E-commerce Lead</div></div>
+</div></div></section>
+<section class="pricing" id="pricing"><div class="container"><h2>Pricing Packages</h2><p>Transparent pricing. No hidden fees.</p><div class="pricing-grid">
+<div class="plan"><h3>Starter</h3><div class="plan-price">$500<span>/mo</span></div><ul><li>4 blog posts (800 words)</li><li>Basic SEO optimization</li><li>1 round of revisions</li><li>Monthly content calendar</li></ul><a href="#" class="btn btn-outline">Get Started</a></div>
+<div class="plan featured"><h3>Growth</h3><div class="plan-price">$1,200<span>/mo</span></div><ul><li>8 blog posts (1200 words)</li><li>Advanced SEO & keywords</li><li>2 email campaigns</li><li>Social media snippets</li><li>Unlimited revisions</li></ul><a href="#" class="btn">Get Started</a></div>
+<div class="plan"><h3>Enterprise</h3><div class="plan-price">$2,500<span>/mo</span></div><ul><li>Unlimited content</li><li>Full content strategy</li><li>Case studies & whitepapers</li><li>Dedicated Slack channel</li><li>Priority turnaround</li></ul><a href="#" class="btn btn-outline">Get Started</a></div>
+</div></div></section>
+<section class="blog" id="blog"><div class="container"><h2>From the Blog</h2><div class="blog-grid">
+<div class="blog-card"><div class="blog-thumb">💡</div><div class="blog-body"><span>Content Strategy</span><h3>Why Long-Form Content Still Wins in 2025</h3><p>The data behind why 2000+ word articles outperform short-form content.</p></div></div>
+<div class="blog-card"><div class="blog-thumb">🔍</div><div class="blog-body"><span>SEO</span><h3>Keyword Research Without Expensive Tools</h3><p>Five free methods to find high-intent keywords for your niche.</p></div></div>
+<div class="blog-card"><div class="blog-thumb">📧</div><div class="blog-body"><span>Email</span><h3>The Welcome Sequence That Converts at 12%</h3><p>Breaking down a five-email onboarding flow that turns subscribers into buyers.</p></div></div>
+</div></div></section>
+<footer><div class="container">&copy; 2025 Content Writer. All rights reserved.</div></footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kaiseki - The Art of Japanese Cuisine</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1A1A1A;--warm:#F5F2EC;--red:#D03A2C;--wood:#C4A882;--sage:#7D8C6C}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:var(--black);background:var(--warm)}
+h1,h2,h3{font-family:'Noto Sans JP',sans-serif;font-weight:300}
+a{text-decoration:none;color:inherit}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{padding:20px 0;border-bottom:1px solid rgba(26,26,26,.1);position:sticky;top:0;background:var(--warm);z-index:100}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Noto Sans JP',sans-serif;font-size:1.4rem;letter-spacing:12px;font-weight:700}
+nav ul{list-style:none;display:flex;gap:30px}
+nav ul a{font-size:.85rem;letter-spacing:2px;text-transform:uppercase;transition:color .3s}
+nav ul a:hover{color:var(--red)}
+.hero{text-align:center;padding:100px 20px;min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero-icon{font-size:4rem;margin-bottom:30px}
+.hero h1{font-size:3rem;letter-spacing:4px;margin-bottom:15px}
+.hero p{font-size:1.1rem;color:var(--sage);max-width:500px;line-height:1.8}
+.section{padding:80px 20px}
+.section-title{text-align:center;font-size:1.8rem;margin-bottom:10px;letter-spacing:3px}
+.section-sub{text-align:center;color:var(--sage);margin-bottom:50px;font-size:.9rem;letter-spacing:1px}
+.menu-cards{display:flex;gap:20px;overflow-x:auto;padding-bottom:10px}
+.menu-card{min-width:200px;flex:1;background:#fff;padding:30px 20px;text-align:center;border-radius:2px;border:1px solid rgba(26,26,26,.06);transition:transform .3s}
+.menu-card:hover{transform:translateY(-4px)}
+.menu-card .icon{font-size:2rem;margin-bottom:12px}
+.menu-card h3{font-size:1rem;letter-spacing:2px;margin-bottom:8px;text-transform:uppercase}
+.menu-card p{font-size:.8rem;color:#888;line-height:1.6}
+.menu-card .price{margin-top:12px;color:var(--red);font-weight:600}
+.reservation{background:var(--black);color:var(--warm);padding:80px 20px}
+.reservation .section-title,.reservation .section-sub{color:var(--warm)}
+.res-form{max-width:500px;margin:0 auto;display:flex;flex-direction:column;gap:15px}
+.res-form input,.res-form select{padding:14px;border:1px solid rgba(245,242,236,.15);background:transparent;color:var(--warm);font-family:'Inter',sans-serif;font-size:.9rem}
+.res-form input::placeholder{color:rgba(245,242,236,.4)}
+.res-form .row{display:flex;gap:15px}
+.res-form .row>*{flex:1}
+.res-form button{padding:14px;background:var(--red);color:#fff;border:none;font-family:'Inter',sans-serif;letter-spacing:3px;text-transform:uppercase;font-size:.85rem;cursor:pointer;transition:background .3s}
+.res-form button:hover{background:#b8301f}
+.chef{display:flex;align-items:center;gap:50px;max-width:800px;margin:0 auto}
+.chef-avatar{font-size:6rem;background:#fff;width:180px;height:180px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex-shrink:0}
+.chef h3{font-size:1.4rem;margin-bottom:5px}
+.chef .title{color:var(--red);font-size:.85rem;letter-spacing:2px;margin-bottom:15px;text-transform:uppercase}
+.chef p{font-size:.9rem;line-height:1.8;color:#666}
+.drinks{background:#fff}
+.drink-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:800px;margin:0 auto}
+.drink-item{text-align:center;padding:25px;border:1px solid rgba(26,26,26,.06)}
+.drink-item .icon{font-size:1.8rem;margin-bottom:8px}
+.drink-item h4{font-size:.9rem;letter-spacing:1px;margin-bottom:5px}
+.drink-item p{font-size:.8rem;color:#999}
+.drink-item .price{color:var(--red);font-weight:600;margin-top:8px;font-size:.85rem}
+.location{text-align:center}
+.location .info{display:flex;justify-content:center;gap:60px;margin-top:30px;flex-wrap:wrap}
+.location .info div{font-size:.9rem;line-height:1.8}
+.location .info span{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--sage);margin-bottom:5px}
+footer{text-align:center;padding:30px;font-size:.8rem;color:var(--sage);border-top:1px solid rgba(26,26,26,.08)}
+@media(max-width:768px){
+nav ul{display:none}.hero h1{font-size:2rem}.menu-cards{flex-direction:column}.chef{flex-direction:column;text-align:center}
+.drink-grid{grid-template-columns:1fr 1fr}.location .info{flex-direction:column;gap:20px}.res-form .row{flex-direction:column}
+}
+@media(max-width:480px){.hero{padding:60px 20px}.hero h1{font-size:1.6rem}.drink-grid{grid-template-columns:1fr}.section{padding:50px 20px}}
+</style>
+</head>
+<body>
+<nav><div class="container"><div class="logo">KAISEKI</div><ul><li><a href="#menu">Menu</a></li><li><a href="#reserve">Reserve</a></li><li><a href="#chef">Chef</a></li><li><a href="#drinks">Drinks</a></li><li><a href="#location">Visit</a></li></ul></div></nav>
+
+<section class="hero"><div class="hero-icon">🍣</div><h1>The Art of Japanese Cuisine</h1><p>A multi-course dining experience rooted in tradition, seasonality, and the beauty of simplicity.</p></section>
+
+<section id="menu" class="section"><div class="container"><h2 class="section-title">Our Menu</h2><p class="section-sub">A journey through five courses</p><div class="menu-cards">
+<div class="menu-card"><div class="icon">🥢</div><h3>Appetizer</h3><p>Edamame with sea salt, miso soup, seasonal pickles</p><div class="price">$18</div></div>
+<div class="menu-card"><div class="icon">🐟</div><h3>Sashimi</h3><p>Chef's selection of five premium cuts, freshly sliced</p><div class="price">$32</div></div>
+<div class="menu-card"><div class="icon">🍱</div><h3>Sushi</h3><p>Eight-piece omakase nigiri with wasabi and ginger</p><div class="price">$38</div></div>
+<div class="menu-card"><div class="icon">🍜</div><h3>Main</h3><p>Wagyu tataki or miso-glazed black cod with seasonal vegetables</p><div class="price">$45</div></div>
+<div class="menu-card"><div class="icon">🍵</div><h3>Dessert</h3><p>Matcha panna cotta, yuzu sorbet, mochi assortment</p><div class="price">$16</div></div>
+</div></div></section>
+
+<section id="reserve" class="reservation"><div class="container"><h2 class="section-title">Reservations</h2><p class="section-sub">Secure your table for an unforgettable evening</p><form class="res-form"><input type="text" placeholder="Full Name"><input type="email" placeholder="Email"><div class="row"><input type="date"><select><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5+ Guests</option></select></div><div class="row"><select><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select><select><option>Counter Seating</option><option>Private Room</option><option>Garden View</option></select></div><button type="submit">Reserve Now</button></form></div></section>
+
+<section id="chef" class="section"><div class="container"><div class="chef"><div class="chef-avatar">👨‍🍳</div><div><h3>Chef Takeshi Yamamoto</h3><div class="title">Executive Chef</div><p>With over 25 years of mastering the art of kaiseki, Chef Yamamoto trained in Kyoto's finest kitchens before bringing his vision of modern Japanese cuisine to life. His philosophy centers on respecting each ingredient's natural essence while embracing contemporary techniques.</p></div></div></div></section>
+
+<section id="drinks" class="section drinks"><div class="container"><h2 class="section-title">Sake &amp; Drinks</h2><p class="section-sub">Curated pairings for your meal</p><div class="drink-grid">
+<div class="drink-item"><div class="icon">🍶</div><h4>Junmai Daiginjo</h4><p>Floral, smooth, premium</p><div class="price">$24</div></div>
+<div class="drink-item"><div class="icon">🍶</div><h4>Nigori Sake</h4><p>Creamy, unfiltered, sweet</p><div class="price">$18</div></div>
+<div class="drink-item"><div class="icon">🍷</div><h4>Plum Wine</h4><p>Fruity, aromatic, refreshing</p><div class="price">$14</div></div>
+<div class="drink-item"><div class="icon">🍺</div><h4>Asahi Draft</h4><p>Crisp, clean, light</p><div class="price">$9</div></div>
+<div class="drink-item"><div class="icon">🍵</div><h4>Matcha Latte</h4><p>Ceremonial grade, oat milk</p><div class="price">$8</div></div>
+<div class="drink-item"><div class="icon">🥃</div><h4>Japanese Whisky</h4><p>Yamazaki 12yr, neat</p><div class="price">$28</div></div>
+</div></div></section>
+
+<section id="location" class="section location"><div class="container"><h2 class="section-title">Visit Us</h2><p class="section-sub">We look forward to welcoming you</p><div class="info"><div><span>Address</span>142 Sakura Lane<br>New York, NY 10013</div><div><span>Hours</span>Tue - Sun<br>5:30 PM - 10:30 PM</div><div><span>Contact</span>(212) 555-0188<br>hello@kaiseki.com</div></div></div></section>
+
+<footer>&copy; 2025 Kaiseki</footer>
+</body>
+</html>

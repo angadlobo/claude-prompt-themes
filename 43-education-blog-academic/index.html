@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>EduPulse - Education Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1A237E;--white:#FAFAFA;--amber:#FFB74D;--lblue:#E3F2FD;--charcoal:#37474F}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--charcoal);line-height:1.7}
+h1,h2,h3,h4{font-family:'Libre Baskerville',serif}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+/* Nav */
+nav{background:var(--navy);padding:16px 0;position:sticky;top:0;z-index:100}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+nav .logo{font-family:'Libre Baskerville',serif;font-size:1.4rem;color:#fff;font-weight:700}
+nav .logo span{color:var(--amber)}
+nav ul{list-style:none;display:flex;gap:25px}
+nav ul a{color:rgba(255,255,255,.8);font-size:.85rem;font-weight:400;transition:color .3s}
+nav ul a:hover{color:var(--amber)}
+.mbtn{display:none;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer}
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--navy),#283593);color:#fff;padding:90px 20px;text-align:center}
+.hero .icon{font-size:3.5rem;margin-bottom:15px}
+.hero h1{font-size:3rem;margin-bottom:15px}
+.hero h1 span{color:var(--amber)}
+.hero p{opacity:.8;margin-bottom:30px;font-size:1rem}
+.search-bar{max-width:550px;margin:0 auto;display:flex;gap:0}
+.search-bar input{flex:1;padding:14px 20px;border:none;border-radius:8px 0 0 8px;font-family:'Inter',sans-serif;font-size:.95rem}
+.search-bar button{padding:14px 25px;background:var(--amber);border:none;border-radius:0 8px 8px 0;cursor:pointer;font-size:1.1rem;color:var(--navy);font-weight:700}
+/* Articles */
+.articles{padding:80px 0}
+.articles h2{text-align:center;font-size:2rem;margin-bottom:15px;color:var(--navy)}
+.articles .sub{text-align:center;color:#888;margin-bottom:40px}
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.article-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 15px rgba(0,0,0,.06);border:1px solid #eee;transition:transform .3s,box-shadow .3s}
+.article-card:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(0,0,0,.1)}
+.article-card .thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.article-card .thumb.math{background:var(--lblue)}
+.article-card .thumb.sci{background:#E8F5E9}
+.article-card .thumb.lit{background:#FFF3E0}
+.article-card .thumb.hist{background:#F3E5F5}
+.article-card .thumb.tech{background:#E0F7FA}
+.article-card .thumb.art{background:#FCE4EC}
+.article-card .body{padding:20px}
+.article-card .tag{display:inline-block;background:var(--navy);color:#fff;padding:3px 10px;border-radius:4px;font-size:.7rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.article-card h3{font-size:1.05rem;margin-bottom:6px;line-height:1.4}
+.article-card p{font-size:.85rem;color:#777}
+.article-card .meta{margin-top:12px;font-size:.75rem;color:#aaa;display:flex;justify-content:space-between}
+/* Featured Research */
+.research{padding:80px 0;background:var(--navy);color:#fff}
+.research h2{text-align:center;font-size:2rem;margin-bottom:50px}
+.research-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.research-icon{text-align:center;font-size:8rem;background:rgba(255,255,255,.05);border-radius:16px;padding:60px;display:flex;align-items:center;justify-content:center}
+.research-text .label{color:var(--amber);text-transform:uppercase;letter-spacing:2px;font-size:.75rem;margin-bottom:10px}
+.research-text h3{font-size:1.8rem;margin-bottom:15px;line-height:1.3}
+.research-text p{opacity:.75;margin-bottom:20px;font-size:.95rem}
+.btn-amber{display:inline-block;background:var(--amber);color:var(--navy);padding:12px 28px;border-radius:8px;font-weight:600;font-size:.9rem;transition:background .3s}
+.btn-amber:hover{background:#FFA726}
+/* Authors */
+.authors{padding:80px 0}
+.authors h2{text-align:center;font-size:2rem;margin-bottom:50px;color:var(--navy)}
+.author-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.author-card{text-align:center;background:#fff;border-radius:12px;padding:35px 25px;box-shadow:0 2px 15px rgba(0,0,0,.06)}
+.author-card .avatar{width:90px;height:90px;border-radius:50%;background:var(--lblue);display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 15px}
+.author-card h3{font-size:1.1rem;margin-bottom:4px}
+.author-card .title{color:var(--amber);font-size:.8rem;font-weight:600;margin-bottom:10px}
+.author-card p{font-size:.85rem;color:#777}
+.author-card .credentials{margin-top:12px;font-size:.75rem;color:var(--navy);font-weight:600}
+/* Resources */
+.resources{padding:80px 0;background:var(--lblue)}
+.resources h2{text-align:center;font-size:2rem;margin-bottom:50px;color:var(--navy)}
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.resource-card{background:#fff;border-radius:10px;padding:30px;text-align:center;border:2px solid transparent;transition:border-color .3s}
+.resource-card:hover{border-color:var(--amber)}
+.resource-card .icon{font-size:2.5rem;margin-bottom:12px}
+.resource-card h3{font-size:1rem;margin-bottom:8px;color:var(--navy)}
+.resource-card p{font-size:.85rem;color:#777;margin-bottom:15px}
+.resource-card .dl-btn{display:inline-block;background:var(--navy);color:#fff;padding:8px 20px;border-radius:6px;font-size:.8rem;font-weight:500;transition:background .3s}
+.resource-card .dl-btn:hover{background:#283593}
+/* Newsletter */
+.newsletter{padding:80px 0;text-align:center;background:var(--amber)}
+.newsletter h2{font-size:2.2rem;color:var(--navy);margin-bottom:10px}
+.newsletter p{color:var(--charcoal);margin-bottom:30px}
+.newsletter form{display:flex;max-width:480px;margin:0 auto;gap:10px}
+.newsletter input[type="email"]{flex:1;padding:14px 18px;border:2px solid var(--navy);border-radius:8px;font-family:'Inter',sans-serif;font-size:.9rem;background:#fff}
+.newsletter button{padding:14px 28px;background:var(--navy);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem}
+/* Footer */
+footer{background:var(--navy);color:rgba(255,255,255,.6);text-align:center;padding:30px 20px;font-size:.85rem}
+@media(max-width:900px){
+ .article-grid,.author-grid,.resource-grid{grid-template-columns:1fr 1fr}
+ .research-inner{grid-template-columns:1fr}
+ .research-icon{font-size:5rem;padding:40px}
+}
+@media(max-width:600px){
+ .hero h1{font-size:2rem}
+ .article-grid,.author-grid,.resource-grid{grid-template-columns:1fr}
+ nav ul{display:none}
+ .mbtn{display:block}
+ nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--navy);padding:20px;gap:12px}
+ .search-bar{flex-direction:column;gap:10px}
+ .search-bar input,.search-bar button{border-radius:8px}
+ .newsletter form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav>
+ <div class="container">
+  <div class="logo">Edu<span>Pulse</span></div>
+  <button class="mbtn" onclick="this.parentElement.parentElement.classList.toggle('open')">&#9776;</button>
+  <ul>
+   <li><a href="#">Articles</a></li>
+   <li><a href="#">Research</a></li>
+   <li><a href="#">Resources</a></li>
+   <li><a href="#">Contributors</a></li>
+   <li><a href="#">About</a></li>
+  </ul>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="container">
+  <div class="icon">📚</div>
+  <h1>Learn. Discover. <span>Grow.</span></h1>
+  <p>Evidence-based insights for educators, students, and lifelong learners.</p>
+  <div class="search-bar">
+   <input type="text" placeholder="Search articles, topics, or authors...">
+   <button type="button">🔍</button>
+  </div>
+ </div>
+</section>
+
+<section class="articles">
+ <div class="container">
+  <h2>Latest Articles</h2>
+  <p class="sub">Organized by subject for easy exploration</p>
+  <div class="article-grid">
+   <div class="article-card">
+    <div class="thumb math">🔢</div>
+    <div class="body">
+     <span class="tag">Mathematics</span>
+     <h3>Making Abstract Algebra Accessible</h3>
+     <p>How visual approaches are transforming the way students engage with complex mathematical concepts.</p>
+     <div class="meta"><span>Dr. Sarah Lin</span><span>8 min read</span></div>
+    </div>
+   </div>
+   <div class="article-card">
+    <div class="thumb sci">🔬</div>
+    <div class="body">
+     <span class="tag">Science</span>
+     <h3>Lab-Based Learning in the Digital Age</h3>
+     <p>Virtual labs are bridging the gap for schools without traditional laboratory access.</p>
+     <div class="meta"><span>Prof. James Wu</span><span>6 min read</span></div>
+    </div>
+   </div>
+   <div class="article-card">
+    <div class="thumb lit">📖</div>
+    <div class="body">
+     <span class="tag">Literature</span>
+     <h3>Why Students Should Read More Fiction</h3>
+     <p>Research shows literary fiction builds empathy and critical thinking skills.</p>
+     <div class="meta"><span>Dr. Emily Rose</span><span>5 min read</span></div>
+    </div>
+   </div>
+   <div class="article-card">
+    <div class="thumb hist">🏛️</div>
+    <div class="body">
+     <span class="tag">History</span>
+     <h3>Teaching History Through Primary Sources</h3>
+     <p>Moving beyond textbooks to engage students with authentic historical documents.</p>
+     <div class="meta"><span>Dr. Marcus Hall</span><span>7 min read</span></div>
+    </div>
+   </div>
+   <div class="article-card">
+    <div class="thumb tech">💻</div>
+    <div class="body">
+     <span class="tag">Technology</span>
+     <h3>AI Tutoring: Promise and Pitfalls</h3>
+     <p>How artificial intelligence is reshaping personalized learning and what educators need to know.</p>
+     <div class="meta"><span>Prof. Ada Chen</span><span>10 min read</span></div>
+    </div>
+   </div>
+   <div class="article-card">
+    <div class="thumb art">🎨</div>
+    <div class="body">
+     <span class="tag">Arts</span>
+     <h3>The Case for Arts Integration</h3>
+     <p>Weaving creativity across the curriculum improves engagement and retention.</p>
+     <div class="meta"><span>Dr. Nina Brooks</span><span>6 min read</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="research">
+ <div class="container">
+  <h2>Featured Research</h2>
+  <div class="research-inner">
+   <div class="research-icon">🧠</div>
+   <div class="research-text">
+    <div class="label">Spotlight &bull; Peer Reviewed</div>
+    <h3>The Neuroscience of Effective Study Habits</h3>
+    <p>A comprehensive meta-analysis of 200+ studies reveals the most effective learning strategies backed by cognitive science. Spaced repetition, retrieval practice, and interleaving consistently outperform re-reading and highlighting.</p>
+    <a href="#" class="btn-amber">Read the Full Paper</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="authors">
+ <div class="container">
+  <h2>Our Contributors</h2>
+  <div class="author-grid">
+   <div class="author-card">
+    <div class="avatar">👩‍🏫</div>
+    <h3>Dr. Sarah Lin</h3>
+    <div class="title">Mathematics Education</div>
+    <p>Specializes in innovative pedagogical approaches for STEM education at MIT.</p>
+    <div class="credentials">Ph.D. Mathematics Education, MIT</div>
+   </div>
+   <div class="author-card">
+    <div class="avatar">👨‍🔬</div>
+    <h3>Prof. James Wu</h3>
+    <div class="title">Science & Technology</div>
+    <p>Researching the intersection of technology and laboratory-based science learning.</p>
+    <div class="credentials">Ph.D. Ed Tech, Stanford</div>
+   </div>
+   <div class="author-card">
+    <div class="avatar">👩‍💼</div>
+    <h3>Dr. Emily Rose</h3>
+    <div class="title">Literacy & Language Arts</div>
+    <p>Exploring how reading fiction shapes cognitive development and empathy in learners.</p>
+    <div class="credentials">Ph.D. English Education, Columbia</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="resources">
+ <div class="container">
+  <h2>Resource Library</h2>
+  <div class="resource-grid">
+   <div class="resource-card">
+    <div class="icon">📄</div>
+    <h3>Study Skills Workbook</h3>
+    <p>A practical guide for students to build effective learning habits.</p>
+    <a href="#" class="dl-btn">Download PDF</a>
+   </div>
+   <div class="resource-card">
+    <div class="icon">📊</div>
+    <h3>Assessment Rubrics Pack</h3>
+    <p>Ready-to-use rubrics for project-based and formative assessments.</p>
+    <a href="#" class="dl-btn">Download PDF</a>
+   </div>
+   <div class="resource-card">
+    <div class="icon">📋</div>
+    <h3>Curriculum Planning Template</h3>
+    <p>Align learning objectives, activities, and assessments effectively.</p>
+    <a href="#" class="dl-btn">Download PDF</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="newsletter">
+ <div class="container">
+  <h2>Stay Informed</h2>
+  <p>Join 50,000+ educators receiving weekly research-backed insights.</p>
+  <form onsubmit="return false">
+   <input type="email" placeholder="Your email address">
+   <button type="submit">Subscribe</button>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="container">&copy; 2025 EduPulse</div>
+</footer>
+</body>
+</html>

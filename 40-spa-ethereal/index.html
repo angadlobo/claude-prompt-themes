@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Serenite Spa - Your Tranquil Escape</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--white:#F8F6F2;--blue:#D4E5F7;--gold:#E8D5B0;--sage:#B5C4B1;--teal:#1A4645}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;color:#3a3a3a;background:var(--white)}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{font-family:'Playfair Display',serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;background:var(--white);border-bottom:1px solid #e8e4de;position:sticky;top:0;z-index:100}
+.logo{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--teal);letter-spacing:1px}
+.logo span{font-weight:400;font-style:italic}
+nav ul{display:flex;list-style:none;gap:1.5rem}
+nav ul a{font-size:.9rem;font-weight:400;letter-spacing:.5px;transition:color .3s}
+nav ul a:hover{color:var(--teal)}
+.hamburger{display:none;font-size:1.5rem;cursor:pointer;background:none;border:none;color:var(--teal)}
+.hero{background:linear-gradient(135deg,var(--blue),var(--gold),var(--sage));text-align:center;padding:6rem 5%;position:relative}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(transparent,var(--white))}
+.hero .icon{font-size:4rem;margin-bottom:1.5rem}
+.hero h1{font-size:3rem;color:var(--teal);margin-bottom:1rem;font-weight:600}
+.hero p{font-size:1.15rem;max-width:550px;margin:0 auto 2rem;color:#4a4a4a;font-weight:300;line-height:1.7}
+.btn{display:inline-block;padding:.85rem 2.5rem;border-radius:2px;font-weight:700;cursor:pointer;transition:all .3s;border:none;font-family:inherit;font-size:.95rem;letter-spacing:1px;text-transform:uppercase}
+.btn-teal{background:var(--teal);color:var(--white)}
+.btn-teal:hover{background:#143635;transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--teal);color:var(--teal);background:transparent;margin-left:1rem}
+.btn-outline:hover{background:var(--teal);color:var(--white)}
+section{padding:5rem 5%}
+.section-title{text-align:center;font-size:2.2rem;color:var(--teal);margin-bottom:.5rem;font-weight:600}
+.section-sub{text-align:center;color:#888;margin-bottom:3rem;font-weight:300;font-size:1.05rem}
+.divider{width:60px;height:2px;background:var(--gold);margin:1rem auto 3rem}
+.treatments{background:var(--white)}
+.treat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1100px;margin:0 auto}
+.treat-card{background:#fff;border-radius:6px;padding:2.5rem 1.5rem;text-align:center;border:1px solid #e8e4de;transition:all .3s}
+.treat-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(26,70,69,.08)}
+.treat-card .emoji{font-size:2.8rem;margin-bottom:1rem}
+.treat-card h3{color:var(--teal);margin-bottom:.75rem;font-size:1.2rem}
+.treat-card p{color:#888;font-size:.9rem;line-height:1.6;margin-bottom:1rem}
+.treat-card .price{color:var(--teal);font-weight:700;font-size:1.1rem}
+.packages{background:linear-gradient(180deg,var(--blue),var(--white))}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1000px;margin:0 auto}
+.pkg-card{background:#fff;border-radius:6px;padding:2.5rem;text-align:center;border:1px solid #e8e4de;transition:all .3s}
+.pkg-card:hover{box-shadow:0 10px 30px rgba(26,70,69,.08)}
+.pkg-card.featured{border-color:var(--teal);position:relative}
+.pkg-card.featured::before{content:'Most Popular';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--teal);color:var(--white);font-size:.75rem;padding:.3rem 1rem;border-radius:2px;letter-spacing:1px;text-transform:uppercase}
+.pkg-card h3{color:var(--teal);font-size:1.3rem;margin-bottom:.5rem}
+.pkg-card .duration{color:#aaa;font-size:.85rem;margin-bottom:1rem}
+.pkg-card .price{font-size:2.2rem;font-weight:700;color:var(--teal);margin-bottom:1.5rem;font-family:'Playfair Display',serif}
+.pkg-card ul{list-style:none;text-align:left;margin-bottom:2rem}
+.pkg-card li{padding:.4rem 0;font-size:.9rem;color:#666;border-bottom:1px solid #f0ece6}
+.pkg-card li::before{content:'~ ';color:var(--sage)}
+.shop{background:var(--white)}
+.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1000px;margin:0 auto}
+.shop-item{background:#fff;border-radius:6px;text-align:center;border:1px solid #e8e4de;overflow:hidden;transition:transform .3s}
+.shop-item:hover{transform:translateY(-3px)}
+.shop-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:linear-gradient(135deg,var(--blue),var(--sage))}
+.shop-body{padding:1.2rem}
+.shop-body h3{font-size:1rem;color:var(--teal);margin-bottom:.25rem}
+.shop-body .price{color:#888;font-weight:700}
+.gift{background:linear-gradient(135deg,var(--gold),var(--sage));text-align:center;padding:5rem 5%}
+.gift h2{color:var(--teal);font-size:2.2rem;margin-bottom:1rem}
+.gift p{color:#4a4a4a;max-width:500px;margin:0 auto 2rem;font-weight:300;line-height:1.7}
+.gift .amounts{display:flex;justify-content:center;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+.gift .amount{background:rgba(255,255,255,.7);padding:.75rem 1.5rem;border-radius:4px;font-weight:700;color:var(--teal);cursor:pointer;transition:all .3s;border:2px solid transparent}
+.gift .amount:hover,.gift .amount.active{border-color:var(--teal);background:#fff}
+.contact{background:var(--white)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1000px;margin:0 auto;align-items:start}
+.contact-info h2{font-size:1.8rem;color:var(--teal);margin-bottom:1.5rem}
+.contact-info p{color:#666;line-height:1.8;margin-bottom:1rem;font-weight:300}
+.contact-info .detail{display:flex;gap:.75rem;margin-bottom:1rem;align-items:center}
+.contact-info .detail .emoji{font-size:1.3rem}
+.contact-form{display:grid;gap:1rem}
+.contact-form input,.contact-form select,.contact-form textarea{padding:.85rem 1rem;border:1px solid #ddd;border-radius:4px;font-family:inherit;font-size:1rem;background:#fff;transition:border-color .3s}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--teal)}
+.contact-form textarea{height:100px;resize:vertical}
+.contact-form .btn-teal{width:100%;padding:1rem}
+footer{background:var(--teal);color:rgba(248,246,242,.6);text-align:center;padding:2rem 5%}
+footer a{color:var(--gold)}
+@media(max-width:900px){.treat-grid,.shop-grid{grid-template-columns:repeat(2,1fr)}.pkg-grid{grid-template-columns:1fr}.contact-wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.treat-grid,.shop-grid{grid-template-columns:1fr}.hero h1{font-size:2.2rem}nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--white);flex-direction:column;padding:1rem 5%;border-bottom:1px solid #e8e4de}nav ul.active{display:flex}.hamburger{display:block}.btn-outline{margin-left:0;margin-top:.5rem}.gift .amounts{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">Serenit<span>e</span></div>
+<button class="hamburger" onclick="document.querySelector('nav ul').classList.toggle('active')">&#9776;</button>
+<ul>
+<li><a href="#treatments">Treatments</a></li>
+<li><a href="#packages">Packages</a></li>
+<li><a href="#shop">Shop</a></li>
+<li><a href="#gift">Gift Cards</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div class="icon">🕯️</div>
+<h1>Your Tranquil Escape</h1>
+<p>Surrender to serenity. Our artisan treatments blend ancient healing traditions with modern luxury for a transformative experience.</p>
+<a href="#treatments" class="btn btn-teal">Explore Treatments</a>
+<a href="#contact" class="btn btn-outline">Book Now</a>
+</section>
+
+<section id="treatments" class="treatments">
+<h2 class="section-title">Treatment Menu</h2>
+<div class="divider"></div>
+<div class="treat-grid">
+<div class="treat-card"><div class="emoji">💆</div><h3>Massage</h3><p>Swedish, deep tissue, hot stone, and aromatherapy massage tailored to your needs.</p><div class="price">From $95</div></div>
+<div class="treat-card"><div class="emoji">✨</div><h3>Facial</h3><p>Custom facials using organic botanicals to restore radiance and youthful vitality.</p><div class="price">From $85</div></div>
+<div class="treat-card"><div class="emoji">🛁</div><h3>Body</h3><p>Exfoliating scrubs, nourishing wraps, and hydrotherapy rituals for total renewal.</p><div class="price">From $110</div></div>
+<div class="treat-card"><div class="emoji">🎁</div><h3>Packages</h3><p>Curated multi-treatment journeys for the ultimate spa day experience.</p><div class="price">From $195</div></div>
+</div>
+</section>
+
+<section id="packages" class="packages">
+<h2 class="section-title">Wellness Journeys</h2>
+<div class="divider"></div>
+<div class="pkg-grid">
+<div class="pkg-card">
+<h3>Tranquil</h3><div class="duration">2 Hours</div><div class="price">$195</div>
+<ul><li>60-min Swedish Massage</li><li>30-min Express Facial</li><li>Herbal tea service</li><li>Access to relaxation lounge</li></ul>
+<a href="#contact" class="btn btn-teal" style="width:100%">Book</a>
+</div>
+<div class="pkg-card featured">
+<h3>Radiance</h3><div class="duration">3.5 Hours</div><div class="price">$345</div>
+<ul><li>90-min Hot Stone Massage</li><li>60-min Custom Facial</li><li>Body exfoliation</li><li>Champagne & light bites</li><li>Full day lounge access</li></ul>
+<a href="#contact" class="btn btn-teal" style="width:100%">Book</a>
+</div>
+<div class="pkg-card">
+<h3>Ethereal</h3><div class="duration">5 Hours</div><div class="price">$525</div>
+<ul><li>120-min Signature Massage</li><li>75-min Luxe Facial</li><li>Body wrap & scrub</li><li>Manicure & pedicure</li><li>Full day lounge & meals</li></ul>
+<a href="#contact" class="btn btn-teal" style="width:100%">Book</a>
+</div>
+</div>
+</section>
+
+<section id="shop" class="shop">
+<h2 class="section-title">Spa Boutique</h2>
+<div class="divider"></div>
+<div class="shop-grid">
+<div class="shop-item"><div class="shop-img">🧴</div><div class="shop-body"><h3>Body Lotion</h3><div class="price">$42</div></div></div>
+<div class="shop-item"><div class="shop-img" style="background:linear-gradient(135deg,var(--gold),var(--blue))">🧼</div><div class="shop-body"><h3>Artisan Soap</h3><div class="price">$18</div></div></div>
+<div class="shop-item"><div class="shop-img" style="background:linear-gradient(135deg,var(--sage),var(--gold))">🌿</div><div class="shop-body"><h3>Essential Oils</h3><div class="price">$36</div></div></div>
+<div class="shop-item"><div class="shop-img" style="background:linear-gradient(135deg,var(--blue),var(--sage))">🕯️</div><div class="shop-body"><h3>Soy Candle</h3><div class="price">$28</div></div></div>
+</div>
+</section>
+
+<section id="gift" class="gift">
+<h2>Gift the Gift of Serenity</h2>
+<p>Our beautifully presented gift cards are the perfect way to share tranquility with someone special.</p>
+<div class="amounts">
+<div class="amount">$50</div>
+<div class="amount active">$100</div>
+<div class="amount">$200</div>
+<div class="amount">$500</div>
+<div class="amount">Custom</div>
+</div>
+<a href="#contact" class="btn btn-teal">Purchase Gift Card</a>
+</section>
+
+<section id="contact" class="contact">
+<div class="contact-wrap">
+<div class="contact-info">
+<h2>Visit Our Sanctuary</h2>
+<p>Step into a world of calm. We welcome you to experience the Serenite difference.</p>
+<div class="detail"><span class="emoji">📍</span><span>248 Willow Lane, Serenity Hills, CA 90210</span></div>
+<div class="detail"><span class="emoji">📞</span><span>(555) 234-5678</span></div>
+<div class="detail"><span class="emoji">✉️</span><span>hello@serenite-spa.com</span></div>
+<div class="detail"><span class="emoji">🕐</span><span>Mon-Sat: 9AM - 8PM | Sun: 10AM - 6PM</span></div>
+</div>
+<form class="contact-form" onsubmit="event.preventDefault();alert('Booking request submitted!')">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Email Address" required>
+<input type="tel" placeholder="Phone Number">
+<select><option value="">Select Treatment</option><option>Massage</option><option>Facial</option><option>Body Treatment</option><option>Tranquil Package</option><option>Radiance Package</option><option>Ethereal Package</option></select>
+<textarea placeholder="Preferred date, time, or special requests..."></textarea>
+<button type="submit" class="btn btn-teal">Request Booking</button>
+</form>
+</div>
+</section>
+
+<footer>
+<p>&copy; 2025 Serenite Spa</p>
+</footer>
+</body>
+</html>

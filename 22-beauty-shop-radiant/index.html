@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLAM - Beauty Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--plum:#4A1942;--rosegold:#E8B4B8;--white:#FFFFFF;--gray:#F0F0F0;--gold:#D4A853}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:#333}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{padding:16px 0;background:var(--plum);color:#fff}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;color:#fff;letter-spacing:4px}
+nav ul{list-style:none;display:flex;gap:24px}
+nav a{text-decoration:none;color:rgba(255,255,255,.75);font-size:.82rem;text-transform:uppercase;letter-spacing:1px}
+.nav-cta{background:var(--gold);color:var(--plum);padding:10px 24px;border-radius:50px;font-size:.8rem;font-weight:600}
+
+.hero{padding:100px 0;background:linear-gradient(135deg,var(--plum),#2a0f28);color:#fff;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,var(--rosegold),transparent);top:-100px;right:-100px;opacity:.15}
+.hero-icon{font-size:5rem;margin-bottom:20px}
+.hero h1{font-size:3.5rem;margin-bottom:12px}
+.hero p{color:var(--rosegold);font-size:1rem;max-width:440px;margin:0 auto 36px;line-height:1.8}
+.btn-gold{display:inline-block;background:var(--gold);color:var(--plum);padding:16px 44px;border-radius:50px;text-decoration:none;font-weight:600;font-size:.9rem;transition:.3s}
+.btn-gold:hover{background:#c49843;transform:translateY(-2px)}
+
+.categories{padding:80px 0}
+.categories h2{text-align:center;font-size:2rem;margin-bottom:48px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat{border-radius:20px;padding:32px;text-align:center;transition:.3s;cursor:pointer;position:relative;overflow:hidden;background:var(--gray)}
+.cat:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(74,25,66,.1)}
+.cat-icon{font-size:2.2rem;margin-bottom:12px}
+.cat h3{font-size:.95rem;margin-bottom:4px}
+.cat p{font-size:.8rem;color:#888}
+
+.bestsellers{padding:80px 0;background:var(--gray)}
+.bestsellers h2{text-align:center;font-size:2rem;margin-bottom:48px}
+.best-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.best{background:var(--white);border-radius:16px;padding:16px;text-align:center;transition:.3s}
+.best:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.best-img{height:160px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:var(--rosegold);opacity:.5;margin-bottom:12px}
+.best h3{font-size:.9rem;margin-bottom:4px}
+.best .stars{color:var(--gold);font-size:.8rem;margin-bottom:4px}
+.best-price{font-weight:700;color:var(--plum)}
+
+.blog{padding:80px 0}
+.blog h2{text-align:center;font-size:2rem;margin-bottom:48px}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.blog-card{border-radius:16px;overflow:hidden;background:var(--white);border:1px solid #eee;transition:.3s}
+.blog-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.blog-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.blog-card:nth-child(1) .blog-img{background:var(--plum);opacity:.3}
+.blog-card:nth-child(2) .blog-img{background:var(--rosegold);opacity:.4}
+.blog-card:nth-child(3) .blog-img{background:var(--gold);opacity:.3}
+.blog-body{padding:20px}
+.blog-body h3{font-size:.95rem;margin-bottom:4px}
+.blog-body p{color:#888;font-size:.82rem;line-height:1.6}
+
+.booking{padding:80px 0;background:var(--plum);color:#fff;text-align:center}
+.booking h2{font-size:2rem;margin-bottom:12px}
+.booking p{color:var(--rosegold);margin-bottom:28px;max-width:440px;margin-left:auto;margin-right:auto}
+
+.loyalty{padding:80px 0;text-align:center}
+.loyalty h2{font-size:2rem;margin-bottom:12px}
+.loyalty p{color:#888;margin-bottom:28px;max-width:440px;margin-left:auto;margin-right:auto}
+.loyalty-perks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:700px;margin:0 auto}
+.perk{background:var(--gray);border-radius:16px;padding:24px;text-align:center}
+.perk-icon{font-size:2rem;margin-bottom:8px}
+.perk h3{font-size:.9rem;margin-bottom:4px}
+.perk p{font-size:.78rem;color:#888}
+
+footer{padding:40px 0;background:var(--plum);color:rgba(255,255,255,.5);text-align:center;font-size:.82rem}
+@media(max-width:768px){
+  .hero h1{font-size:2.4rem}
+  .cat-grid,.best-grid{grid-template-columns:repeat(2,1fr)}
+  .blog-grid,.loyalty-perks{grid-template-columns:1fr}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">GLAM</div>
+  <ul><li><a href="#categories">Shop</a></li><li><a href="#bestsellers">Bestsellers</a></li><li><a href="#booking">Book</a></li></ul>
+  <a href="#loyalty" class="nav-cta">Join Rewards</a>
+</div></nav>
+
+<section class="hero">
+  <div class="hero-icon">💄</div>
+  <h1>Radiance Awaits</h1>
+  <p>Premium beauty products and expert services that let your inner glow shine through.</p>
+  <a href="#categories" class="btn-gold">Shop Now</a>
+</section>
+
+<section class="categories" id="categories"><div class="container">
+  <h2>Shop by Category</h2>
+  <div class="cat-grid">
+    <div class="cat"><div class="cat-icon">💋</div><h3>Lips</h3><p>92 products</p></div>
+    <div class="cat"><div class="cat-icon">👁️</div><h3>Eyes</h3><p>78 products</p></div>
+    <div class="cat"><div class="cat-icon">✨</div><h3>Face</h3><p>65 products</p></div>
+    <div class="cat"><div class="cat-icon">🧴</div><h3>Skincare</h3><p>54 products</p></div>
+  </div>
+</div></section>
+
+<section class="bestsellers" id="bestsellers"><div class="container">
+  <h2>Bestsellers</h2>
+  <div class="best-grid">
+    <div class="best"><div class="best-img">💄</div><h3>Velvet Lip Stain</h3><div class="stars">★★★★★</div><div class="best-price">$24</div></div>
+    <div class="best"><div class="best-img">🌟</div><h3>Glow Highlighter</h3><div class="stars">★★★★★</div><div class="best-price">$32</div></div>
+    <div class="best"><div class="best-img">🧴</div><h3>Hydra Serum</h3><div class="stars">★★★★☆</div><div class="best-price">$48</div></div>
+    <div class="best"><div class="best-img">👁️</div><h3>Drama Mascara</h3><div class="stars">★★★★★</div><div class="best-price">$22</div></div>
+  </div>
+</div></section>
+
+<section class="blog"><div class="container">
+  <h2>Beauty Tips</h2>
+  <div class="blog-grid">
+    <div class="blog-card"><div class="blog-img">💆</div><div class="blog-body"><h3>5-Minute Morning Routine</h3><p>Get ready fast without sacrificing your glow.</p></div></div>
+    <div class="blog-card"><div class="blog-img">🎨</div><div class="blog-body"><h3>Color Matching 101</h3><p>Find your perfect foundation shade every time.</p></div></div>
+    <div class="blog-card"><div class="blog-img">🌙</div><div class="blog-body"><h3>Nighttime Skincare</h3><p>The routine that transforms your skin while you sleep.</p></div></div>
+  </div>
+</div></section>
+
+<section class="booking" id="booking"><div class="container">
+  <h2>Book a Service</h2>
+  <p>Professional makeup, skincare consultations, and beauty treatments by certified experts.</p>
+  <a href="#" class="btn-gold">Book Appointment</a>
+</div></section>
+
+<section class="loyalty" id="loyalty"><div class="container">
+  <h2>GLAM Rewards</h2>
+  <p>Join our loyalty program and earn points on every purchase.</p>
+  <div class="loyalty-perks">
+    <div class="perk"><div class="perk-icon">⭐</div><h3>Earn Points</h3><p>1 point per $1 spent</p></div>
+    <div class="perk"><div class="perk-icon">🎁</div><h3>Birthday Gift</h3><p>Free gift on your birthday</p></div>
+    <div class="perk"><div class="perk-icon">🥇</div><h3>VIP Access</h3><p>Early access to new launches</p></div>
+  </div>
+</div></section>
+
+<footer><div class="container">&copy; 2025 GLAM Beauty. Glow with confidence.</div></footer>
+</body>
+</html>

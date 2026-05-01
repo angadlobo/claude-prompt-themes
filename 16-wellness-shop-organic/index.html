@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verdana Wellness</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--sage:#A8B89C;--lavender:#D4C5E2;--white:#FAFAF5;--wood:#B08968;--charcoal:#2D2D2D;--soft:#F0EDE5}
+body{font-family:'Quicksand',sans-serif;background:var(--white);color:var(--charcoal)}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+nav{padding:20px 0;border-bottom:1px solid #e0ddd5}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.5rem;font-weight:700;color:var(--charcoal)}
+.logo span{color:var(--sage)}
+nav ul{list-style:none;display:flex;gap:28px}
+nav a{text-decoration:none;color:var(--charcoal);font-size:.88rem;font-weight:500}
+.nav-cta{background:var(--sage);color:#fff;padding:10px 24px;border-radius:50px;font-size:.82rem;font-weight:600}
+
+.hero{padding:80px 0;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:2.8rem;line-height:1.2;margin-bottom:16px;font-weight:700}
+.hero h1 span{color:var(--sage)}
+.hero p{color:#777;font-size:1rem;line-height:1.8;margin-bottom:28px}
+.btn{display:inline-block;padding:14px 36px;border-radius:50px;font-weight:600;text-decoration:none;transition:.3s}
+.btn-sage{background:var(--sage);color:#fff}.btn-sage:hover{background:#96a88a}
+.hero-img{background:var(--soft);border-radius:20px;height:400px;display:flex;align-items:center;justify-content:center;font-size:5rem}
+
+.categories{padding:80px 0}
+.categories h2{text-align:center;font-size:2rem;margin-bottom:48px;font-weight:700}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.cat-circle{width:120px;height:120px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.cat:nth-child(1) .cat-circle{background:var(--sage);opacity:.6}
+.cat:nth-child(2) .cat-circle{background:var(--lavender);opacity:.6}
+.cat:nth-child(3) .cat-circle{background:var(--wood);opacity:.4}
+.cat:nth-child(4) .cat-circle{background:#D4DBCA;opacity:.6}
+.cat h3{font-size:.95rem;font-weight:600;margin-bottom:4px}
+.cat p{color:#888;font-size:.8rem}
+
+.transparency{padding:80px 0;background:var(--soft)}
+.transparency h2{text-align:center;font-size:2rem;margin-bottom:48px;font-weight:700}
+.trans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.trans-card{background:var(--white);border-radius:16px;padding:32px;text-align:center}
+.trans-icon{font-size:2rem;margin-bottom:12px}
+.trans-card h3{font-size:1rem;margin-bottom:8px;font-weight:600}
+.trans-card p{color:#777;font-size:.85rem;line-height:1.7}
+.trans-bar{height:6px;background:#e0ddd5;border-radius:3px;margin-top:16px;overflow:hidden}
+.trans-fill{height:100%;border-radius:3px}
+.fill-sage{background:var(--sage)}
+.fill-lav{background:var(--lavender)}
+.fill-wood{background:var(--wood)}
+
+.blog{padding:80px 0}
+.blog h2{text-align:center;font-size:2rem;margin-bottom:48px;font-weight:700}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.blog-card{border-radius:16px;overflow:hidden;background:var(--white);border:1px solid #e0ddd5;transition:.3s}
+.blog-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.blog-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.blog-card:nth-child(1) .blog-img{background:var(--sage);opacity:.3}
+.blog-card:nth-child(2) .blog-img{background:var(--lavender);opacity:.3}
+.blog-card:nth-child(3) .blog-img{background:var(--wood);opacity:.3}
+.blog-body{padding:20px}
+.blog-body h3{font-size:.95rem;margin-bottom:4px;font-weight:600}
+.blog-body p{color:#888;font-size:.82rem;line-height:1.6}
+
+.trust{padding:60px 0;background:var(--sage);text-align:center}
+.trust-badges{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.2);padding:16px 28px;border-radius:50px;color:#fff;font-weight:600;font-size:.85rem}
+
+.subscribe{padding:80px 0;text-align:center}
+.subscribe h2{font-size:2rem;margin-bottom:12px;font-weight:700}
+.subscribe p{color:#777;margin-bottom:28px}
+.sub-form{display:flex;gap:8px;max-width:420px;margin:0 auto}
+.sub-form input{flex:1;padding:14px 20px;border:1px solid #ddd;border-radius:50px;font-family:inherit;font-size:.9rem}
+.sub-form input:focus{outline:none;border-color:var(--sage)}
+.sub-form button{padding:14px 28px;background:var(--sage);color:#fff;border:none;border-radius:50px;font-weight:600;cursor:pointer;font-family:inherit}
+
+footer{padding:40px 0;text-align:center;color:#888;font-size:.82rem;border-top:1px solid #e0ddd5}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr}
+  .cat-grid,.trans-grid,.blog-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2rem}
+  nav ul{display:none}
+  .sub-form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">Verdana <span>Wellness</span></div>
+  <ul><li><a href="#categories">Shop</a></li><li><a href="#transparency">Ingredients</a></li><li><a href="#blog">Journal</a></li></ul>
+  <a href="#" class="nav-cta">Shop Now</a>
+</div></nav>
+
+<section class="hero"><div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center">
+  <div>
+    <h1>Wellness, <span>Naturally</span></h1>
+    <p>Clean, organic products for mind, body, and soul. Every ingredient transparent, every formula intentional.</p>
+    <a href="#categories" class="btn btn-sage">Shop Collection</a>
+  </div>
+  <div class="hero-img">🌿</div>
+</div></section>
+
+<section class="categories" id="categories"><div class="container">
+  <h2>Shop by Category</h2>
+  <div class="cat-grid">
+    <div class="cat"><div class="cat-circle">🧴</div><h3>Skincare</h3><p>24 products</p></div>
+    <div class="cat"><div class="cat-circle">💆</div><h3>Aromatherapy</h3><p>18 products</p></div>
+    <div class="cat"><div class="cat-circle">🍵</div><h3>Supplements</h3><p>15 products</p></div>
+    <div class="cat"><div class="cat-circle">🛁</div><h3>Bath & Body</h3><p>20 products</p></div>
+  </div>
+</div></section>
+
+<section class="transparency" id="transparency"><div class="container">
+  <h2>Ingredient Transparency</h2>
+  <div class="trans-grid">
+    <div class="trans-card"><div class="trans-icon">🌱</div><h3>Organic Sourced</h3><p>95% of our ingredients come from certified organic farms.</p><div class="trans-bar"><div class="trans-fill fill-sage" style="width:95%"></div></div></div>
+    <div class="trans-card"><div class="trans-icon">🧪</div><h3>Clean Formula</h3><p>Free from parabens, sulfates, phthalates, and synthetic fragrances.</p><div class="trans-bar"><div class="trans-fill fill-lav" style="width:100%"></div></div></div>
+    <div class="trans-card"><div class="trans-icon">♻️</div><h3>Eco Packaging</h3><p>100% recyclable or compostable packaging across all products.</p><div class="trans-bar"><div class="trans-fill fill-wood" style="width:100%"></div></div></div>
+  </div>
+</div></section>
+
+<section class="blog" id="blog"><div class="container">
+  <h2>Wellness Journal</h2>
+  <div class="blog-grid">
+    <div class="blog-card"><div class="blog-img">🧘</div><div class="blog-body"><h3>Morning Rituals for Inner Peace</h3><p>Simple practices to start your day with intention and calm.</p></div></div>
+    <div class="blog-card"><div class="blog-img">🌸</div><div class="blog-body"><h3>Understanding Adaptogens</h3><p>A guide to nature's stress-busting botanicals.</p></div></div>
+    <div class="blog-card"><div class="blog-img">🥗</div><div class="blog-body"><h3>Eating for Your Skin</h3><p>How nutrition impacts your complexion from the inside out.</p></div></div>
+  </div>
+</div></section>
+
+<section class="trust">
+  <div class="trust-badges">
+    <div class="badge">🌿 Certified Organic</div>
+    <div class="badge">🐰 Cruelty Free</div>
+    <div class="badge">🌱 Vegan</div>
+    <div class="badge">♻️ Sustainable</div>
+  </div>
+</section>
+
+<section class="subscribe"><div class="container">
+  <h2>Join the Journey</h2>
+  <p>Wellness tips, new arrivals, and exclusive offers.</p>
+  <form class="sub-form"><input type="email" placeholder="Your email"><button>Subscribe</button></form>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Verdana Wellness. Naturally better.</div></footer>
+</body>
+</html>

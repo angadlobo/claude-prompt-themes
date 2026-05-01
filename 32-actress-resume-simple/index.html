@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sophia Laurent - Actress</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#1C1C1C;--white:#FAFAFA;--blush:#F0DDD5;--gold:#C7A97D}
+body{font-family:'Inter',sans-serif;background:var(--white);color:#555;font-weight:300}
+h1,h2,h3{font-family:'Cormorant',serif}
+.container{max-width:1000px;margin:0 auto;padding:0 24px}
+nav{padding:20px 0;border-bottom:1px solid #e8e4e0}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Cormorant',serif;font-size:1.4rem;font-weight:600;color:var(--black)}
+nav ul{list-style:none;display:flex;gap:24px}
+nav a{text-decoration:none;color:#999;font-size:.8rem;text-transform:uppercase;letter-spacing:2px}
+.hero{padding:80px 0;text-align:center;background:var(--blush)}
+.hero-icon{font-size:5rem;margin-bottom:16px}
+.hero h1{font-size:3.2rem;font-weight:300;color:var(--black);margin-bottom:4px}
+.hero p{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:.82rem;margin-bottom:24px}
+.hero-stats{display:flex;justify-content:center;gap:32px;font-size:.78rem;color:#888}
+.hero-stats span{border-left:1px solid #ccc;padding-left:16px}
+.hero-stats span:first-child{border:none;padding:0}
+.showreel{padding:60px 0;text-align:center}
+.showreel h2{font-size:1.8rem;color:var(--black);margin-bottom:24px}
+.reel-box{background:var(--black);border-radius:12px;height:280px;display:flex;align-items:center;justify-content:center;font-size:3rem;max-width:640px;margin:0 auto}
+.credits{padding:80px 0;background:#fff}
+.credits h2{text-align:center;font-size:1.8rem;color:var(--black);margin-bottom:48px}
+.credit-table{width:100%;border-collapse:collapse;margin-bottom:24px}
+.credit-table th{text-align:left;font-family:'Cormorant';font-size:1rem;font-weight:600;color:var(--black);padding:10px 0;border-bottom:2px solid var(--gold)}
+.credit-table td{padding:10px 0;border-bottom:1px solid #eee;font-size:.85rem}
+.credit-table td:nth-child(1){font-weight:500;color:var(--black)}
+.credit-table td:nth-child(3){color:var(--gold)}
+.training{padding:80px 0;background:var(--blush)}
+.training h2{text-align:center;font-size:1.8rem;color:var(--black);margin-bottom:48px}
+.training-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:700px;margin:0 auto}
+.train-col h3{font-size:1rem;color:var(--black);margin-bottom:12px;font-weight:600}
+.train-item{margin-bottom:8px;font-size:.85rem;color:#666;line-height:1.7}
+.gallery{padding:80px 0}
+.gallery h2{text-align:center;font-size:1.8rem;color:var(--black);margin-bottom:48px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery-item{aspect-ratio:3/4;background:var(--blush);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:2rem;transition:.3s}
+.gallery-item:hover{opacity:.8;transform:scale(1.02)}
+.rep{padding:60px 0;background:#fff;text-align:center}
+.rep h2{font-size:1.8rem;color:var(--black);margin-bottom:24px}
+.rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:500px;margin:0 auto}
+.rep-card{background:var(--white);padding:24px;border-radius:8px;border:1px solid #e8e4e0}
+.rep-card h3{font-size:.95rem;color:var(--black);margin-bottom:4px}
+.rep-card p{font-size:.82rem;color:#999;line-height:1.6}
+.contact{padding:80px 0;background:var(--blush);text-align:center}
+.contact h2{font-size:1.8rem;color:var(--black);margin-bottom:12px}
+.contact>div>p{color:#999;margin-bottom:28px;font-size:.88rem}
+.contact form{max-width:440px;margin:0 auto;text-align:left}
+.contact input,.contact textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:4px;font-family:inherit;font-size:.85rem;margin-bottom:12px;background:var(--white)}
+.contact textarea{height:100px;resize:vertical}
+.contact button{width:100%;padding:14px;background:var(--black);color:#fff;border:none;font-family:'Cormorant';font-size:1rem;font-weight:600;letter-spacing:1px;cursor:pointer;border-radius:4px}
+footer{padding:32px 0;text-align:center;color:#bbb;font-size:.8rem;border-top:1px solid #e8e4e0}
+@media(max-width:768px){.hero h1{font-size:2.2rem}.gallery-grid{grid-template-columns:repeat(2,1fr)}.training-grid{grid-template-columns:1fr}.rep-grid{grid-template-columns:1fr}.hero-stats{flex-direction:column;gap:8px}.hero-stats span{border:none;padding:0}nav ul{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="container"><div class="logo">Sophia Laurent</div><ul><li><a href="#showreel">Reel</a></li><li><a href="#credits">Credits</a></li><li><a href="#training">Training</a></li><li><a href="#gallery">Photos</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+<section class="hero"><div class="container"><div class="hero-icon">👩</div><h1>Sophia Laurent</h1><p>Actress &middot; Los Angeles</p><div class="hero-stats"><span>SAG-AFTRA</span><span>Height 5'7"</span><span>Mezzo-Soprano</span><span>French / English</span></div></div></section>
+<section class="showreel" id="showreel"><div class="container"><h2>Showreel</h2><div class="reel-box">🎬</div></div></section>
+<section class="credits" id="credits"><div class="container"><h2>Credits</h2>
+<table class="credit-table"><tr><th>Title</th><th>Role</th><th>Production</th></tr>
+<tr><td>The Last Room</td><td>Clara (Lead)</td><td>A24 Films</td></tr>
+<tr><td>Vanishing Point</td><td>Marie</td><td>Netflix Original</td></tr>
+<tr><td>Nightfall</td><td>Detective Shaw</td><td>HBO Series</td></tr>
+<tr><td>Glass Garden</td><td>Iris (Lead)</td><td>Searchlight Pictures</td></tr>
+</table>
+<table class="credit-table"><tr><th>Title</th><th>Role</th><th>Production</th></tr>
+<tr><td>Three Sisters</td><td>Masha</td><td>The Old Vic, London</td></tr>
+<tr><td>A Doll's House</td><td>Nora</td><td>Geffen Playhouse</td></tr>
+<tr><td>Lexus - "Drive"</td><td>Principal</td><td>Commercial</td></tr>
+<tr><td>Chanel No. 5</td><td>Lead</td><td>Commercial</td></tr>
+</table>
+</div></section>
+<section class="training" id="training"><div class="container"><h2>Training &amp; Skills</h2><div class="training-grid">
+<div class="train-col"><h3>Training</h3><div class="train-item">MFA Acting — Yale School of Drama</div><div class="train-item">Stella Adler Studio, NYC</div><div class="train-item">LAMDA Summer Intensive, London</div><div class="train-item">Upright Citizens Brigade — Improv</div></div>
+<div class="train-col"><h3>Skills</h3><div class="train-item">Dialects: French, British RP, Southern</div><div class="train-item">Stage Combat (certified)</div><div class="train-item">Contemporary & Jazz Dance</div><div class="train-item">Piano, Guitar (intermediate)</div><div class="train-item">Horseback Riding, Swimming</div></div>
+</div></div></section>
+<section class="gallery" id="gallery"><div class="container"><h2>Photo Gallery</h2><div class="gallery-grid">
+<div class="gallery-item">📸</div><div class="gallery-item">📸</div><div class="gallery-item">📸</div><div class="gallery-item">📸</div>
+<div class="gallery-item">📸</div><div class="gallery-item">📸</div><div class="gallery-item">📸</div><div class="gallery-item">📸</div>
+</div></div></section>
+<section class="rep"><div class="container"><h2>Representation</h2><div class="rep-grid">
+<div class="rep-card"><h3>Theatrical Agent</h3><p>William Morris Endeavor<br>Sarah Kim<br>sarah.kim@wme.com</p></div>
+<div class="rep-card"><h3>Commercial Agent</h3><p>Innovative Artists<br>David Chen<br>d.chen@innovative.com</p></div>
+</div></div></section>
+<section class="contact" id="contact"><div class="container"><h2>Get in Touch</h2><p>For inquiries, auditions, and collaborations.</p><form><input type="text" placeholder="Name"><input type="email" placeholder="Email"><input type="text" placeholder="Subject"><textarea placeholder="Message"></textarea><button>Send Message</button></form></div></section>
+<footer><div class="container">&copy; 2025 Sophia Laurent. All rights reserved.</div></footer>
+</body>
+</html>

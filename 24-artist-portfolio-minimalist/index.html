@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuki Tanaka - Artist</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'EB Garamond',serif;background:#fff;color:#000}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{padding:32px 0;display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:32px 24px}
+.logo{font-size:1.1rem;letter-spacing:3px;text-transform:uppercase}
+.menu-btn{font-size:1.5rem;cursor:pointer;background:none;border:none;color:#000}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{text-decoration:none;color:#888;font-size:.85rem;letter-spacing:1px}
+
+.artwork-hero{width:100%;height:85vh;background:#F0F0F0;display:flex;align-items:center;justify-content:center;font-size:8rem;position:relative}
+.artwork-nav{position:absolute;top:50%;display:flex;justify-content:space-between;width:100%;padding:0 24px;transform:translateY(-50%)}
+.artwork-nav button{background:none;border:1px solid #ccc;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:1.2rem;transition:.3s}
+.artwork-nav button:hover{background:#000;color:#fff;border-color:#000}
+
+.gallery{padding:80px 0}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.gal-item{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:2.5rem;transition:.3s;cursor:pointer}
+.gal-item:nth-child(1){background:#F0F0F0}
+.gal-item:nth-child(2){background:#E8DFD0}
+.gal-item:nth-child(3){background:#E0E0E0}
+.gal-item:nth-child(4){background:#E8E0D0}
+.gal-item:nth-child(5){background:#F0E8E0}
+.gal-item:nth-child(6){background:#E0E8E0}
+.gal-item:nth-child(7){background:#E8E8E8}
+.gal-item:nth-child(8){background:#F0E8D8}
+.gal-item:nth-child(9){background:#E0DFD8}
+.gal-item:hover{opacity:.7}
+
+.statement{padding:100px 0;max-width:640px;margin:0 auto;text-align:center}
+.statement p{font-size:1.2rem;line-height:2;font-style:italic;color:#555}
+
+.exhibitions{padding:80px 0;border-top:1px solid #eee}
+.exhibitions h2{font-size:1rem;text-transform:uppercase;letter-spacing:4px;margin-bottom:40px;color:#888;text-align:center}
+.exh-list{max-width:640px;margin:0 auto}
+.exh{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #eee}
+.exh-title{font-size:.95rem}
+.exh-details{color:#888;font-size:.85rem;text-align:right}
+
+.cv{padding:80px 0;border-top:1px solid #eee}
+.cv h2{font-size:1rem;text-transform:uppercase;letter-spacing:4px;margin-bottom:40px;color:#888;text-align:center}
+.cv-section{max-width:640px;margin:0 auto 32px}
+.cv-section h3{font-size:.85rem;text-transform:uppercase;letter-spacing:2px;color:#888;margin-bottom:12px}
+.cv-item{padding:8px 0;font-size:.9rem;display:flex;justify-content:space-between}
+.cv-item span{color:#888}
+
+.contact{padding:80px 0;text-align:center;border-top:1px solid #eee}
+.contact h2{font-size:1rem;text-transform:uppercase;letter-spacing:4px;margin-bottom:24px;color:#888}
+.contact-form{max-width:400px;margin:0 auto}
+.contact-form input,.contact-form textarea{width:100%;padding:12px 0;border:none;border-bottom:1px solid #ddd;font-family:inherit;font-size:.9rem;margin-bottom:20px;background:transparent}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:#000}
+.contact-form textarea{height:80px;resize:none}
+.contact-form button{background:#000;color:#fff;border:none;padding:14px 48px;font-family:inherit;font-size:.85rem;letter-spacing:2px;cursor:pointer}
+
+footer{padding:40px 0;text-align:center;color:#ccc;font-size:.8rem}
+@media(max-width:768px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .artwork-hero{height:50vh;font-size:5rem}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Yuki Tanaka</div>
+  <ul class="nav-links"><li><a href="#gallery">Work</a></li><li><a href="#exhibitions">Exhibitions</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
+<section class="artwork-hero">
+  🎨
+  <div class="artwork-nav"><button>&larr;</button><button>&rarr;</button></div>
+</section>
+
+<section class="gallery" id="gallery"><div class="container">
+  <div class="gallery-grid">
+    <div class="gal-item">🖼️</div><div class="gal-item">🎨</div><div class="gal-item">🖌️</div>
+    <div class="gal-item">🎭</div><div class="gal-item">🏔️</div><div class="gal-item">🌊</div>
+    <div class="gal-item">🌙</div><div class="gal-item">🔵</div><div class="gal-item">⬛</div>
+  </div>
+</div></section>
+
+<section class="statement"><div class="container">
+  <p>My work explores the threshold between presence and absence — the spaces where form dissolves into atmosphere. Through layered pigments and controlled erasure, I seek to capture moments of transition that exist beyond language.</p>
+</div></section>
+
+<section class="exhibitions" id="exhibitions"><div class="container">
+  <h2>Exhibitions</h2>
+  <div class="exh-list">
+    <div class="exh"><div class="exh-title">Liminal Spaces</div><div class="exh-details">Pace Gallery, NYC — 2025</div></div>
+    <div class="exh"><div class="exh-title">Between Breath</div><div class="exh-details">White Cube, London — 2024</div></div>
+    <div class="exh"><div class="exh-title">Dissolving Boundaries</div><div class="exh-details">MOCA, Tokyo — 2024</div></div>
+    <div class="exh"><div class="exh-title">Surface Tension</div><div class="exh-details">Gagosian, LA — 2023</div></div>
+  </div>
+</div></section>
+
+<section class="cv"><div class="container">
+  <h2>Selected CV</h2>
+  <div class="cv-section">
+    <h3>Education</h3>
+    <div class="cv-item">MFA Painting, Yale School of Art <span>2018</span></div>
+    <div class="cv-item">BFA, Tokyo University of the Arts <span>2015</span></div>
+  </div>
+  <div class="cv-section">
+    <h3>Press</h3>
+    <div class="cv-item">ArtForum — "New Voices in Abstraction" <span>2025</span></div>
+    <div class="cv-item">Frieze — "10 Artists to Watch" <span>2024</span></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="container">
+  <h2>Contact</h2>
+  <form class="contact-form">
+    <input type="text" placeholder="Name">
+    <input type="email" placeholder="Email">
+    <textarea placeholder="Message"></textarea>
+    <button>Send</button>
+  </form>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Yuki Tanaka. All rights reserved.</div></footer>
+</body>
+</html>

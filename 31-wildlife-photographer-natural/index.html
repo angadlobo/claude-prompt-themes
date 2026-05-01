@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Into the Wild - Wildlife Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--jungle:#1B4332;--golden:#D4A72C;--brown:#6B4226;--sky:#87CEEB;--warm:#FAF8F5}
+body{font-family:'Inter',sans-serif;background:var(--warm);color:#555;font-weight:300}
+h1,h2,h3{font-family:'Vollkorn',serif}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+nav{padding:20px 0;border-bottom:1px solid #ddd}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Vollkorn',serif;font-size:1.3rem;font-weight:600;color:var(--jungle)}
+nav ul{list-style:none;display:flex;gap:24px}
+nav a{text-decoration:none;color:var(--brown);font-size:.82rem;text-transform:uppercase;letter-spacing:2px}
+.hero{height:90vh;background:linear-gradient(180deg,var(--jungle),#0d2618);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.hero-icon{font-size:6rem;margin-bottom:20px}
+.hero h1{font-size:3.5rem;font-weight:400;margin-bottom:8px}
+.hero p{color:var(--golden);letter-spacing:4px;text-transform:uppercase;font-size:.85rem;margin-bottom:32px}
+.btn{display:inline-block;background:var(--golden);color:#fff;padding:14px 36px;text-decoration:none;font-family:'Vollkorn';font-weight:600;letter-spacing:1px;border-radius:4px;transition:.3s}
+.btn:hover{opacity:.85;transform:translateY(-2px)}
+.species{padding:80px 0}
+.species h2{text-align:center;font-size:2rem;margin-bottom:48px;color:var(--jungle)}
+.species-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.species-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e8e4de;transition:.3s;cursor:pointer}
+.species-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-4px)}
+.species-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.species-card:nth-child(1) .species-img{background:var(--jungle);opacity:.7}
+.species-card:nth-child(2) .species-img{background:var(--sky);opacity:.6}
+.species-card:nth-child(3) .species-img{background:#2a6fa0;opacity:.5}
+.species-card:nth-child(4) .species-img{background:var(--golden);opacity:.5}
+.species-body{padding:16px;text-align:center}
+.species-body h3{font-size:1rem;color:var(--jungle);margin-bottom:4px}
+.species-body p{font-size:.8rem;color:#999}
+.journal{padding:80px 0;background:#fff}
+.journal h2{text-align:center;font-size:2rem;margin-bottom:48px;color:var(--jungle)}
+.journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.journal-card{border:1px solid #e8e4de;border-radius:12px;overflow:hidden;transition:.3s}
+.journal-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.journal-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:var(--warm)}
+.journal-body{padding:16px}
+.journal-body span{font-size:.72rem;color:var(--golden);text-transform:uppercase;letter-spacing:1px}
+.journal-body h3{font-size:1rem;margin:6px 0 4px;color:var(--jungle)}
+.journal-body p{font-size:.82rem;color:#999;line-height:1.6}
+.conservation{padding:80px 0;background:var(--jungle);color:#fff;text-align:center}
+.conservation h2{font-size:2rem;margin-bottom:12px}
+.conservation>div>p{color:rgba(255,255,255,.7);max-width:520px;margin:0 auto 32px;line-height:1.7;font-size:.9rem}
+.cause-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:800px;margin:0 auto}
+.cause{background:rgba(255,255,255,.08);padding:24px;border-radius:8px;border:1px solid rgba(255,255,255,.1)}
+.cause-icon{font-size:2rem;margin-bottom:8px}
+.cause h3{font-size:.95rem;margin-bottom:4px}
+.cause p{font-size:.78rem;color:rgba(255,255,255,.6);line-height:1.6}
+.prints{padding:80px 0;text-align:center}
+.prints h2{font-size:2rem;margin-bottom:12px;color:var(--jungle)}
+.prints>div>p{color:#999;margin-bottom:32px;max-width:440px;margin-left:auto;margin-right:auto}
+.print-sizes{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.size-opt{background:#fff;padding:20px 28px;border-radius:8px;border:1px solid #e8e4de;text-align:center}
+.size-opt h3{font-size:.95rem;color:var(--jungle);margin-bottom:2px}
+.size-opt p{font-size:.78rem;color:var(--golden);font-weight:500}
+.workshops{padding:80px 0;background:#fff}
+.workshops h2{text-align:center;font-size:2rem;margin-bottom:48px;color:var(--jungle)}
+.ws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ws{background:var(--warm);border-radius:12px;padding:28px;text-align:center;border:1px solid #e8e4de;transition:.3s}
+.ws:hover{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.ws-icon{font-size:2rem;margin-bottom:12px}
+.ws h3{font-size:1rem;margin-bottom:4px;color:var(--jungle)}
+.ws p{color:#888;font-size:.82rem;line-height:1.6;margin-bottom:8px}
+.ws-price{color:var(--golden);font-weight:600}
+footer{padding:32px 0;text-align:center;color:#aaa;font-size:.8rem;border-top:1px solid #ddd}
+@media(max-width:768px){.hero h1{font-size:2.2rem}.species-grid{grid-template-columns:repeat(2,1fr)}.journal-grid{grid-template-columns:1fr}.ws-grid{grid-template-columns:1fr}.cause-grid{grid-template-columns:1fr}nav ul{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="container"><div class="logo">Wild Lens</div><ul><li><a href="#species">Gallery</a></li><li><a href="#journal">Journal</a></li><li><a href="#conservation">Conservation</a></li><li><a href="#prints">Prints</a></li><li><a href="#workshops">Workshops</a></li></ul></div></nav>
+<section class="hero"><div><div class="hero-icon">🦁</div><h1>Into the Wild</h1><p>Wildlife &middot; Nature &middot; Conservation</p><a href="#species" class="btn">Explore Gallery</a></div></section>
+<section class="species" id="species"><div class="container"><h2>Species Gallery</h2><div class="species-grid">
+<div class="species-card"><div class="species-img">🐘</div><div class="species-body"><h3>Mammals</h3><p>Lions, elephants, gorillas & more</p></div></div>
+<div class="species-card"><div class="species-img">🦅</div><div class="species-body"><h3>Birds</h3><p>Raptors, songbirds, shorebirds</p></div></div>
+<div class="species-card"><div class="species-img">🐬</div><div class="species-body"><h3>Marine</h3><p>Whales, dolphins, sea turtles</p></div></div>
+<div class="species-card"><div class="species-img">🦋</div><div class="species-body"><h3>Insects</h3><p>Butterflies, beetles, dragonflies</p></div></div>
+</div></div></section>
+<section class="journal" id="journal"><div class="container"><h2>Field Journal</h2><div class="journal-grid">
+<div class="journal-card"><div class="journal-thumb">🌍</div><div class="journal-body"><span>Serengeti &bull; May 2025</span><h3>The Great Migration</h3><p>Tracking two million wildebeest across the Mara River during peak crossing season.</p></div></div>
+<div class="journal-card"><div class="journal-thumb">🐻</div><div class="journal-body"><span>Alaska &bull; March 2025</span><h3>Bears of Katmai</h3><p>Documenting brown bears emerging from winter hibernation at Brooks Falls.</p></div></div>
+<div class="journal-card"><div class="journal-thumb">🐧</div><div class="journal-body"><span>Antarctica &bull; Jan 2025</span><h3>Emperor Penguin Colonies</h3><p>Spending three weeks with the southernmost breeding colonies on Earth.</p></div></div>
+</div></div></section>
+<section class="conservation" id="conservation"><div class="container"><h2>Conservation Spotlight</h2><p>A portion of every print sale goes directly to wildlife conservation projects around the world.</p><div class="cause-grid">
+<div class="cause"><div class="cause-icon">🐘</div><h3>Anti-Poaching Patrols</h3><p>Funding rangers protecting elephants and rhinos in East Africa.</p></div>
+<div class="cause"><div class="cause-icon">🌊</div><h3>Ocean Cleanup</h3><p>Supporting coral reef restoration and marine debris removal.</p></div>
+<div class="cause"><div class="cause-icon">🌳</div><h3>Habitat Restoration</h3><p>Rewilding deforested areas to rebuild critical ecosystems.</p></div>
+</div></div></section>
+<section class="prints" id="prints"><div class="container"><h2>Order Prints</h2><p>Gallery-quality giclée prints on archival paper. Each signed and numbered.</p><div class="print-sizes">
+<div class="size-opt"><h3>12×18"</h3><p>From $150</p></div>
+<div class="size-opt"><h3>20×30"</h3><p>From $295</p></div>
+<div class="size-opt"><h3>30×45"</h3><p>From $495</p></div>
+<div class="size-opt"><h3>40×60"</h3><p>From $750</p></div>
+</div></div></section>
+<section class="workshops" id="workshops"><div class="container"><h2>Expedition Workshops</h2><div class="ws-grid">
+<div class="ws"><div class="ws-icon">🦁</div><h3>Kenya Safari</h3><p>10 days photographing the Big Five across Maasai Mara and Amboseli.</p><div class="ws-price">$4,800</div></div>
+<div class="ws"><div class="ws-icon">🐻</div><h3>Arctic Polar Bears</h3><p>7 days in Churchill, Manitoba during peak polar bear season.</p><div class="ws-price">$3,600</div></div>
+<div class="ws"><div class="ws-icon">🦜</div><h3>Costa Rica Birding</h3><p>5 days of tropical birding in cloud forests and mangroves.</p><div class="ws-price">$2,200</div></div>
+</div></div></section>
+<footer><div class="container">&copy; 2025 Wildlife Photography. All rights reserved.</div></footer>
+</body>
+</html>

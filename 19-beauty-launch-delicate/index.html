@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière - Beauty Launch</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--rosegold:#E8C4B8;--pink:#FDE8E8;--pearl:#F8F5F2;--gold:#C9B57D;--charcoal:#333}
+body{font-family:'Lato',sans-serif;background:var(--pearl);color:var(--charcoal);font-weight:300}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:300}
+.container{max-width:1000px;margin:0 auto;padding:0 24px}
+nav{padding:24px 0;background:var(--pearl)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:400;letter-spacing:3px;color:var(--charcoal)}
+nav ul{list-style:none;display:flex;gap:28px}
+nav a{text-decoration:none;color:#888;font-size:.82rem;letter-spacing:1px;text-transform:uppercase}
+.nav-cta{background:var(--rosegold);color:#fff;padding:10px 24px;border-radius:50px;font-size:.8rem;letter-spacing:1px}
+
+.hero{padding:100px 0;text-align:center;background:linear-gradient(180deg,var(--pearl),var(--pink),var(--pearl))}
+.hero-product{font-size:6rem;margin-bottom:24px}
+.hero h1{font-size:3.2rem;letter-spacing:2px;margin-bottom:12px}
+.hero .subtitle{color:var(--gold);font-size:1rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:32px}
+.hero p{color:#888;max-width:480px;margin:0 auto 40px;line-height:1.9}
+.btn-rose{display:inline-block;background:var(--rosegold);color:#fff;padding:16px 48px;border-radius:50px;text-decoration:none;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;transition:.3s}
+.btn-rose:hover{background:#d4a99c;transform:translateY(-2px)}
+
+.ingredients{padding:80px 0}
+.ingredients h2{text-align:center;font-size:2rem;margin-bottom:48px;letter-spacing:2px}
+.ingr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ingr{text-align:center;padding:32px;background:var(--pink);border-radius:20px}
+.ingr-icon{font-size:2rem;margin-bottom:12px}
+.ingr h3{font-size:1rem;margin-bottom:8px;font-weight:400;letter-spacing:1px}
+.ingr p{color:#888;font-size:.85rem;line-height:1.7}
+
+.before-after{padding:80px 0;background:var(--pink)}
+.before-after h2{text-align:center;font-size:2rem;margin-bottom:48px;letter-spacing:2px}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:600px;margin:0 auto}
+.ba{background:var(--pearl);border-radius:20px;padding:40px;text-align:center}
+.ba-label{color:var(--gold);font-size:.8rem;text-transform:uppercase;letter-spacing:3px;margin-bottom:12px}
+.ba-icon{font-size:3rem;margin-bottom:8px;opacity:.6}
+.ba p{color:#888;font-size:.85rem}
+
+.testimonials{padding:80px 0}
+.testimonials h2{text-align:center;font-size:2rem;margin-bottom:48px;letter-spacing:2px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi{background:var(--pink);border-radius:20px;padding:28px;text-align:center}
+.testi-photo{width:60px;height:60px;background:var(--rosegold);border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#fff}
+.testi p{font-style:italic;color:#666;font-size:.88rem;line-height:1.7;margin-bottom:12px}
+.testi-name{color:var(--gold);font-size:.8rem;letter-spacing:1px}
+
+.countdown{padding:80px 0;background:linear-gradient(135deg,var(--charcoal),#1a1a1a);color:#fff;text-align:center}
+.countdown h2{font-size:2rem;letter-spacing:2px;margin-bottom:12px}
+.countdown p{color:var(--rosegold);letter-spacing:2px;margin-bottom:32px}
+.timer{display:flex;justify-content:center;gap:24px;margin-bottom:40px}
+.timer-unit{background:rgba(255,255,255,.08);padding:20px 24px;border-radius:12px;min-width:80px}
+.timer-num{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--rosegold)}
+.timer-label{font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:#888;margin-top:4px}
+
+.preorder{padding:80px 0;text-align:center}
+.preorder h2{font-size:2rem;letter-spacing:2px;margin-bottom:12px}
+.preorder>p{color:#888;margin-bottom:32px}
+.po-form{max-width:400px;margin:0 auto}
+.po-form input{width:100%;padding:16px;border:1px solid var(--rosegold);border-radius:50px;margin-bottom:12px;font-family:inherit;font-size:.9rem;text-align:center;background:transparent}
+.po-form input:focus{outline:none;border-color:var(--gold)}
+.po-form button{width:100%;padding:16px;background:var(--rosegold);color:#fff;border:none;border-radius:50px;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:inherit}
+
+footer{padding:40px 0;text-align:center;color:#aaa;font-size:.8rem;border-top:1px solid #eee}
+@media(max-width:768px){
+  .hero h1{font-size:2.2rem}
+  .ingr-grid,.testi-grid{grid-template-columns:1fr}
+  .ba-grid{grid-template-columns:1fr}
+  .timer{gap:12px}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">Lumière</div>
+  <ul><li><a href="#ingredients">Ingredients</a></li><li><a href="#results">Results</a></li><li><a href="#preorder">Pre-Order</a></li></ul>
+  <a href="#preorder" class="nav-cta">Pre-Order</a>
+</div></nav>
+
+<section class="hero">
+  <div class="hero-product">✨</div>
+  <h1>Radiance Redefined</h1>
+  <div class="subtitle">The Luminous Serum</div>
+  <p>A breakthrough formula combining 24K gold particles with botanical stem cells for skin that glows from within. Limited first edition.</p>
+  <a href="#preorder" class="btn-rose">Pre-Order Now</a>
+</section>
+
+<section class="ingredients" id="ingredients"><div class="container">
+  <h2>The Science of Glow</h2>
+  <div class="ingr-grid">
+    <div class="ingr"><div class="ingr-icon">🌹</div><h3>Rose Hip Extract</h3><p>Rich in vitamin C and retinoids for cell renewal and brightening.</p></div>
+    <div class="ingr"><div class="ingr-icon">✨</div><h3>24K Gold Particles</h3><p>Micro-fine gold reflects light for an instant luminous finish.</p></div>
+    <div class="ingr"><div class="ingr-icon">🌿</div><h3>Botanical Stem Cells</h3><p>Plant-derived stem cells that support collagen production.</p></div>
+  </div>
+</div></section>
+
+<section class="before-after" id="results"><div class="container">
+  <h2>Visible Results</h2>
+  <div class="ba-grid">
+    <div class="ba"><div class="ba-label">Before</div><div class="ba-icon">😐</div><p>Dull, uneven texture</p></div>
+    <div class="ba"><div class="ba-label">After 4 Weeks</div><div class="ba-icon">😊</div><p>Radiant, smooth, luminous</p></div>
+  </div>
+</div></section>
+
+<section class="testimonials"><div class="container">
+  <h2>First Impressions</h2>
+  <div class="testi-grid">
+    <div class="testi"><div class="testi-photo">👩</div><p>"I've never had so many compliments on my skin. The glow is unreal."</p><div class="testi-name">@skincarejess</div></div>
+    <div class="testi"><div class="testi-photo">👩</div><p>"Finally a serum that delivers. My skin looks lit from within."</p><div class="testi-name">@beautybyamira</div></div>
+    <div class="testi"><div class="testi-photo">👩</div><p>"The texture is like liquid silk. My new holy grail product."</p><div class="testi-name">@glowwithkim</div></div>
+  </div>
+</div></section>
+
+<section class="countdown">
+  <h2>Launching Soon</h2>
+  <p>First edition limited to 500 bottles</p>
+  <div class="timer">
+    <div class="timer-unit"><div class="timer-num">12</div><div class="timer-label">Days</div></div>
+    <div class="timer-unit"><div class="timer-num">08</div><div class="timer-label">Hours</div></div>
+    <div class="timer-unit"><div class="timer-num">42</div><div class="timer-label">Minutes</div></div>
+    <div class="timer-unit"><div class="timer-num">15</div><div class="timer-label">Seconds</div></div>
+  </div>
+  <a href="#preorder" class="btn-rose">Secure Yours</a>
+</section>
+
+<section class="preorder" id="preorder"><div class="container">
+  <h2>Pre-Order</h2>
+  <p>Be the first to experience Lumière. Ships within 2 weeks of launch.</p>
+  <form class="po-form">
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email Address">
+    <button>Pre-Order — $128</button>
+  </form>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Lumière Beauty. All rights reserved.</div></footer>
+</body>
+</html>

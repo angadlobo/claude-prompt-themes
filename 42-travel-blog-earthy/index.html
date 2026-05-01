@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Wanderlust Diaries - Travel Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sienna:#A0522D;--olive:#6B7B3C;--sand:#D4C4A8;--ocean:#2E6B8A;--cream:#FFF5E6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:#333;line-height:1.7}
+h1,h2,h3,h4{font-family:'Zilla Slab',serif}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+/* Nav */
+nav{background:var(--sienna);padding:16px 0;position:sticky;top:0;z-index:100}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+nav .logo{font-family:'Zilla Slab',serif;font-size:1.5rem;color:#fff;font-weight:700}
+nav ul{list-style:none;display:flex;gap:25px}
+nav ul a{color:rgba(255,255,255,.85);font-size:.85rem;font-weight:400;transition:color .3s}
+nav ul a:hover{color:#fff}
+.menu-btn{display:none;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer}
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--sienna),var(--ocean));color:#fff;text-align:center;padding:100px 20px}
+.hero .icon{font-size:4rem;margin-bottom:15px}
+.hero h1{font-size:3.5rem;margin-bottom:10px}
+.hero p{font-size:1.1rem;opacity:.85;max-width:600px;margin:0 auto}
+/* Adventures */
+.adventures{padding:80px 0}
+.adventures h2{text-align:center;font-size:2.2rem;margin-bottom:50px;color:var(--sienna)}
+.adventure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.adventure-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);transition:transform .3s}
+.adventure-card:hover{transform:translateY(-5px)}
+.adventure-card .thumb{height:220px;display:flex;align-items:center;justify-content:center;font-size:5rem}
+.adventure-card .thumb.mountains{background:linear-gradient(135deg,#8BC6A3,var(--olive))}
+.adventure-card .thumb.sunset{background:linear-gradient(135deg,#F4A460,var(--sienna))}
+.adventure-card .thumb.beach{background:linear-gradient(135deg,var(--ocean),#7EC8E3)}
+.adventure-card .body{padding:25px}
+.adventure-card .meta{font-size:.75rem;color:var(--olive);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.adventure-card h3{font-size:1.3rem;margin-bottom:8px}
+.adventure-card p{font-size:.9rem;color:#666}
+/* Destination Filter */
+.destinations{padding:60px 0;background:var(--sand)}
+.destinations h2{text-align:center;font-size:2rem;margin-bottom:30px;color:var(--sienna)}
+.filter-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:30px}
+.filter-tags span{padding:10px 24px;border-radius:25px;background:#fff;font-size:.85rem;cursor:pointer;transition:all .3s;font-weight:500}
+.filter-tags span:hover,.filter-tags span.active{background:var(--sienna);color:#fff}
+.dest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.dest-item{aspect-ratio:1;background:var(--ocean);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:3rem;color:#fff;position:relative;overflow:hidden}
+.dest-item span{position:absolute;bottom:10px;font-size:.8rem;font-weight:500;background:rgba(0,0,0,.5);padding:4px 12px;border-radius:12px}
+/* Travel Guide */
+.travel-guide{padding:80px 0}
+.travel-guide h2{text-align:center;font-size:2.2rem;margin-bottom:50px;color:var(--sienna)}
+.guide-content{display:grid;grid-template-columns:2fr 1fr;gap:40px}
+.guide-main .guide-item{background:#fff;border-radius:10px;padding:30px;margin-bottom:20px;border-left:4px solid var(--olive)}
+.guide-item h3{margin-bottom:8px;color:var(--ocean)}
+.guide-item p{font-size:.9rem;color:#666}
+/* Packing Tips Sidebar */
+.packing-sidebar{background:var(--olive);color:#fff;border-radius:10px;padding:30px;height:fit-content;position:sticky;top:80px}
+.packing-sidebar h3{font-size:1.3rem;margin-bottom:20px;border-bottom:2px solid rgba(255,255,255,.3);padding-bottom:10px}
+.packing-sidebar ul{list-style:none}
+.packing-sidebar li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:.9rem}
+.packing-sidebar li::before{content:"✓ ";font-weight:700}
+/* Photo Gallery */
+.photo-gallery{padding:80px 0;background:#fff}
+.photo-gallery h2{text-align:center;font-size:2.2rem;margin-bottom:15px;color:var(--sienna)}
+.photo-gallery .sub{text-align:center;color:#888;margin-bottom:40px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.photo-grid .photo{aspect-ratio:4/3;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative}
+.photo-grid .photo:nth-child(1){background:linear-gradient(135deg,#E8D5B7,var(--sand))}
+.photo-grid .photo:nth-child(2){background:linear-gradient(135deg,var(--ocean),#5BA3C9)}
+.photo-grid .photo:nth-child(3){background:linear-gradient(135deg,var(--olive),#95A85C)}
+.photo-grid .photo:nth-child(4){background:linear-gradient(135deg,var(--sienna),#C97A50)}
+.photo-grid .photo:nth-child(5){background:linear-gradient(135deg,#DEB887,var(--sand))}
+.photo-grid .photo:nth-child(6){background:linear-gradient(135deg,#7EC8E3,var(--ocean))}
+.photo .label{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.6);color:#fff;padding:4px 12px;border-radius:15px;font-size:.75rem}
+/* Signup */
+.signup{padding:80px 0;background:var(--ocean);color:#fff;text-align:center}
+.signup h2{font-size:2.5rem;margin-bottom:10px}
+.signup p{margin-bottom:30px;opacity:.85}
+.signup form{display:flex;max-width:480px;margin:0 auto;gap:10px}
+.signup input[type="email"]{flex:1;padding:14px 18px;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:.9rem}
+.signup button{padding:14px 28px;background:var(--sienna);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;font-size:.9rem;transition:background .3s}
+.signup button:hover{background:#8B4513}
+/* Footer */
+footer{background:var(--sienna);color:rgba(255,255,255,.7);text-align:center;padding:30px 20px;font-size:.85rem}
+@media(max-width:900px){
+ .adventure-grid{grid-template-columns:1fr}
+ .dest-grid{grid-template-columns:repeat(2,1fr)}
+ .guide-content{grid-template-columns:1fr}
+ .packing-sidebar{position:static}
+ .photo-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .hero h1{font-size:2.2rem}
+ nav ul{display:none}
+ .menu-btn{display:block}
+ nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--sienna);padding:20px;gap:12px}
+ .dest-grid{grid-template-columns:1fr 1fr}
+ .photo-grid{grid-template-columns:1fr}
+ .signup form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav>
+ <div class="container">
+  <div class="logo">Wanderlust Diaries</div>
+  <button class="menu-btn" onclick="this.parentElement.parentElement.classList.toggle('open')">&#9776;</button>
+  <ul>
+   <li><a href="#">Adventures</a></li>
+   <li><a href="#">Destinations</a></li>
+   <li><a href="#">Guides</a></li>
+   <li><a href="#">Gallery</a></li>
+   <li><a href="#">About</a></li>
+  </ul>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="container">
+  <div class="icon">🌍</div>
+  <h1>Stories From the Road</h1>
+  <p>Real adventures, honest guides, and the stories that happen between destinations.</p>
+ </div>
+</section>
+
+<section class="adventures">
+ <div class="container">
+  <h2>Latest Adventures</h2>
+  <div class="adventure-grid">
+   <div class="adventure-card">
+    <div class="thumb mountains">🏔️</div>
+    <div class="body">
+     <div class="meta">Nepal &bull; 12 min read</div>
+     <h3>Trekking the Annapurna Circuit</h3>
+     <p>21 days through the Himalayas taught me more about patience than any book ever could.</p>
+    </div>
+   </div>
+   <div class="adventure-card">
+    <div class="thumb sunset">🌅</div>
+    <div class="body">
+     <div class="meta">Morocco &bull; 8 min read</div>
+     <h3>Sunsets Over the Sahara</h3>
+     <p>A camel trek into the desert with nothing but the stars and silence for company.</p>
+    </div>
+   </div>
+   <div class="adventure-card">
+    <div class="thumb beach">🏝️</div>
+    <div class="body">
+     <div class="meta">Philippines &bull; 10 min read</div>
+     <h3>Island Hopping in Palawan</h3>
+     <p>Crystal lagoons, hidden beaches, and the friendliest locals on earth.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="destinations">
+ <div class="container">
+  <h2>Explore by Destination</h2>
+  <div class="filter-tags">
+   <span class="active">All</span>
+   <span>Asia</span>
+   <span>Europe</span>
+   <span>Africa</span>
+   <span>Americas</span>
+   <span>Oceania</span>
+  </div>
+  <div class="dest-grid">
+   <div class="dest-item" style="background:linear-gradient(135deg,#C97A50,var(--sienna))">🇯🇵<span>Japan</span></div>
+   <div class="dest-item" style="background:linear-gradient(135deg,var(--olive),#4A5A2A)">🇮🇹<span>Italy</span></div>
+   <div class="dest-item" style="background:linear-gradient(135deg,var(--ocean),#1A4F6A)">🇬🇷<span>Greece</span></div>
+   <div class="dest-item" style="background:linear-gradient(135deg,#DEB887,var(--sienna))">🇪🇬<span>Egypt</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="travel-guide">
+ <div class="container">
+  <h2>Travel Guides</h2>
+  <div class="guide-content">
+   <div class="guide-main">
+    <div class="guide-item">
+     <h3>🗺️ Planning Your First Solo Trip</h3>
+     <p>Everything you need to know before venturing out on your own, from choosing a destination to staying safe and making friends on the road.</p>
+    </div>
+    <div class="guide-item">
+     <h3>💰 Budget Travel in Southeast Asia</h3>
+     <p>How to explore Thailand, Vietnam, and Cambodia for under $30 a day without sacrificing comfort or experience.</p>
+    </div>
+    <div class="guide-item">
+     <h3>📸 Travel Photography Tips</h3>
+     <p>Capture stunning photos with just your smartphone. Composition, lighting, and editing tricks from a professional travel photographer.</p>
+    </div>
+    <div class="guide-item">
+     <h3>🍜 Eating Your Way Through Asia</h3>
+     <p>A food lover's guide to street food markets, hidden gems, and must-try dishes across the continent.</p>
+    </div>
+   </div>
+   <div class="packing-sidebar">
+    <h3>🎒 Packing Essentials</h3>
+    <ul>
+     <li>Quick-dry travel towel</li>
+     <li>Universal power adapter</li>
+     <li>Packing cubes (set of 4)</li>
+     <li>Reusable water bottle</li>
+     <li>Dry bag for electronics</li>
+     <li>First aid kit</li>
+     <li>Headlamp or flashlight</li>
+     <li>Copies of documents</li>
+     <li>Portable charger</li>
+     <li>Sarong (multi-use!)</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="photo-gallery">
+ <div class="container">
+  <h2>Photo Gallery</h2>
+  <p class="sub">Moments captured across continents</p>
+  <div class="photo-grid">
+   <div class="photo">🏛️<span class="label">Rome, Italy</span></div>
+   <div class="photo">🌊<span class="label">Bali, Indonesia</span></div>
+   <div class="photo">🌿<span class="label">Costa Rica</span></div>
+   <div class="photo">🐪<span class="label">Sahara, Morocco</span></div>
+   <div class="photo">⛩️<span class="label">Kyoto, Japan</span></div>
+   <div class="photo">🏖️<span class="label">Maldives</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="signup">
+ <div class="container">
+  <h2>Join the Journey</h2>
+  <p>Get travel stories, guides, and tips delivered straight to your inbox.</p>
+  <form onsubmit="return false">
+   <input type="email" placeholder="Your email address">
+   <button type="submit">Subscribe</button>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="container">&copy; 2025 Wanderlust Diaries</div>
+</footer>
+</body>
+</html>

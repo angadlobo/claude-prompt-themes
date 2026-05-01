@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sterling & Associates | Attorneys at Law</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy: #0B1D3A;
+  --burgundy: #722F37;
+  --gold: #B8942E;
+  --white: #FFFFFF;
+  --warm-gray: #F2F0ED;
+}
+body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--navy); line-height: 1.7; }
+h1, h2, h3, h4 { font-family: 'Noto Serif', serif; line-height: 1.3; }
+a { text-decoration: none; color: inherit; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* Nav */
+nav { background: var(--navy); padding: 0; position: sticky; top: 0; z-index: 100; border-bottom: 3px solid var(--gold); }
+nav .container { display: flex; justify-content: space-between; align-items: center; }
+.nav-logo { font-family: 'Noto Serif', serif; color: var(--gold); font-size: 1.5rem; font-weight: 700; padding: 18px 0; }
+.nav-logo span { color: var(--white); font-weight: 400; font-size: 0.85rem; display: block; letter-spacing: 3px; text-transform: uppercase; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.85); font-size: 0.9rem; padding: 24px 0; display: block; transition: color 0.3s; letter-spacing: 0.5px; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta { background: var(--burgundy); color: var(--white) !important; padding: 10px 22px !important; border-radius: 3px; font-weight: 600; }
+.nav-cta:hover { background: #8a3843 !important; }
+.menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+/* Hero */
+.hero { background: linear-gradient(135deg, var(--navy) 0%, #162d54 100%); color: var(--white); padding: 100px 0 80px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; right: -50px; top: -50px; width: 400px; height: 400px; border: 1px solid rgba(184,148,46,0.15); border-radius: 50%; }
+.hero::after { content: ''; position: absolute; right: 100px; bottom: -100px; width: 300px; height: 300px; border: 1px solid rgba(184,148,46,0.1); border-radius: 50%; }
+.hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.hero-badge { display: inline-block; background: rgba(184,148,46,0.15); border: 1px solid var(--gold); color: var(--gold); padding: 6px 18px; border-radius: 2px; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; }
+.hero h1 { font-size: 3.2rem; margin-bottom: 20px; }
+.hero h1 em { color: var(--gold); font-style: normal; }
+.hero p { font-size: 1.15rem; color: rgba(255,255,255,0.75); margin-bottom: 32px; max-width: 500px; }
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary { background: var(--burgundy); color: var(--white); padding: 14px 32px; border: none; border-radius: 3px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+.btn-primary:hover { background: #8a3843; }
+.btn-outline { background: transparent; color: var(--white); padding: 14px 32px; border: 1px solid var(--gold); border-radius: 3px; font-size: 1rem; cursor: pointer; transition: all 0.3s; }
+.btn-outline:hover { background: var(--gold); color: var(--navy); }
+.hero-visual { background: rgba(255,255,255,0.05); border: 1px solid rgba(184,148,46,0.2); border-radius: 6px; padding: 50px; text-align: center; font-size: 5rem; position: relative; }
+.hero-visual::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold); border-radius: 6px 6px 0 0; }
+.hero-stats { display: flex; gap: 40px; margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); }
+.hero-stats div { text-align: center; }
+.hero-stats strong { font-family: 'Noto Serif', serif; font-size: 2rem; color: var(--gold); display: block; }
+.hero-stats span { font-size: 0.8rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; }
+
+/* Practice Areas */
+.practice-areas { padding: 90px 0; background: var(--warm-gray); }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-header h2 { font-size: 2.4rem; color: var(--navy); margin-bottom: 12px; }
+.section-header .gold-line { width: 60px; height: 3px; background: var(--gold); margin: 16px auto; }
+.section-header p { color: #666; max-width: 600px; margin: 0 auto; }
+.practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.practice-card { background: var(--white); padding: 40px 30px; border-radius: 4px; border-bottom: 3px solid transparent; transition: all 0.3s; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+.practice-card:hover { border-bottom-color: var(--gold); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+.practice-card .icon { font-size: 2.5rem; margin-bottom: 18px; }
+.practice-card h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 10px; }
+.practice-card p { font-size: 0.9rem; color: #666; margin-bottom: 16px; }
+.practice-card a { color: var(--burgundy); font-size: 0.85rem; font-weight: 600; }
+
+/* Attorneys */
+.attorneys { padding: 90px 0; background: var(--white); }
+.attorney-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+.attorney-card { text-align: center; }
+.attorney-photo { width: 100%; aspect-ratio: 3/4; background: linear-gradient(135deg, var(--navy), #1a3a6b); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 4rem; margin-bottom: 20px; position: relative; }
+.attorney-photo::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: var(--gold); }
+.attorney-card h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 4px; }
+.attorney-card .title { color: var(--burgundy); font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+.attorney-card .credentials { font-size: 0.8rem; color: #888; }
+
+/* Case Results */
+.case-results { padding: 90px 0; background: var(--navy); color: var(--white); }
+.case-results .section-header h2 { color: var(--white); }
+.case-results .section-header p { color: rgba(255,255,255,0.6); }
+.results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.result-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(184,148,46,0.2); padding: 35px; border-radius: 4px; text-align: center; }
+.result-amount { font-family: 'Noto Serif', serif; font-size: 2.5rem; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+.result-type { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.5); margin-bottom: 12px; }
+.result-desc { font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+
+/* Testimonials */
+.testimonials { padding: 90px 0; background: var(--warm-gray); }
+.testimonial-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+.testimonial-card { background: var(--white); padding: 40px; border-radius: 4px; border-left: 4px solid var(--gold); box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+.testimonial-card .quote { font-family: 'Noto Serif', serif; font-style: italic; font-size: 1.05rem; color: #444; margin-bottom: 20px; line-height: 1.8; }
+.testimonial-card .quote::before { content: '\201C'; font-size: 3rem; color: var(--gold); line-height: 0; vertical-align: -16px; margin-right: 4px; }
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.testimonial-author .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--burgundy); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.testimonial-author strong { display: block; color: var(--navy); font-size: 0.95rem; }
+.testimonial-author span { font-size: 0.8rem; color: #888; }
+
+/* Blog */
+.blog { padding: 90px 0; background: var(--white); }
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.blog-card { border: 1px solid #e8e6e3; border-radius: 4px; overflow: hidden; transition: box-shadow 0.3s; }
+.blog-card:hover { box-shadow: 0 6px 25px rgba(0,0,0,0.1); }
+.blog-thumb { background: linear-gradient(135deg, var(--navy), var(--burgundy)); height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+.blog-body { padding: 24px; }
+.blog-body .date { font-size: 0.8rem; color: var(--burgundy); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.blog-body h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--navy); }
+.blog-body p { font-size: 0.9rem; color: #666; }
+
+/* Consultation Form */
+.consultation { padding: 90px 0; background: linear-gradient(135deg, var(--navy), #162d54); color: var(--white); }
+.consultation .container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.consultation h2 { font-size: 2.4rem; margin-bottom: 16px; }
+.consultation .gold-line { width: 60px; height: 3px; background: var(--gold); margin-bottom: 20px; }
+.consultation > .container > div:first-child p { color: rgba(255,255,255,0.7); font-size: 1.05rem; margin-bottom: 30px; }
+.contact-info { list-style: none; }
+.contact-info li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.95rem; }
+.contact-info li span { margin-right: 12px; }
+.consult-form { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 40px; border-radius: 6px; }
+.consult-form h3 { font-size: 1.3rem; margin-bottom: 24px; color: var(--gold); }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: rgba(255,255,255,0.7); }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 3px; color: var(--white); font-size: 0.95rem; font-family: inherit;
+}
+.form-group textarea { height: 100px; resize: vertical; }
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.4); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.submit-btn { width: 100%; background: var(--burgundy); color: var(--white); padding: 14px; border: none; border-radius: 3px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 8px; transition: background 0.3s; }
+.submit-btn:hover { background: #8a3843; }
+.form-disclaimer { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 12px; }
+
+/* Footer */
+footer { background: #060e1d; color: rgba(255,255,255,0.6); padding: 60px 0 0; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-brand { font-family: 'Noto Serif', serif; color: var(--gold); font-size: 1.3rem; font-weight: 700; margin-bottom: 14px; }
+footer p { font-size: 0.85rem; line-height: 1.7; }
+footer h4 { color: var(--white); font-size: 0.9rem; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+footer ul { list-style: none; }
+footer ul li { margin-bottom: 8px; }
+footer ul a { font-size: 0.85rem; color: rgba(255,255,255,0.5); transition: color 0.3s; }
+footer ul a:hover { color: var(--gold); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 0; text-align: center; font-size: 0.8rem; }
+
+@media (max-width: 968px) {
+  .hero .container { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .practice-grid, .attorney-grid, .results-grid { grid-template-columns: repeat(2, 1fr); }
+  .consultation .container { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .menu-toggle { display: block; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero-stats { flex-direction: column; gap: 20px; }
+  .practice-grid, .results-grid, .blog-grid { grid-template-columns: 1fr; }
+  .attorney-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonial-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-logo">Sterling & Associates<span>Attorneys at Law</span></div>
+    <button class="menu-toggle">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="#practice">Practice Areas</a></li>
+      <li><a href="#attorneys">Attorneys</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#consultation" class="nav-cta">Free Consultation</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <div class="hero-badge">Established 1987</div>
+      <h1>Proven Legal Counsel for <em>Complex Matters</em></h1>
+      <p>For over three decades, our attorneys have secured favorable outcomes for individuals and businesses facing their most challenging legal situations.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">Free Consultation</button>
+        <button class="btn-outline">Our Practice Areas</button>
+      </div>
+      <div class="hero-stats">
+        <div><strong>$850M+</strong><span>Recovered</span></div>
+        <div><strong>5,000+</strong><span>Cases Won</span></div>
+        <div><strong>35+</strong><span>Years Experience</span></div>
+        <div><strong>98%</strong><span>Success Rate</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">🏛️</div>
+  </div>
+</section>
+
+<section class="practice-areas" id="practice">
+  <div class="container">
+    <div class="section-header">
+      <h2>Practice Areas</h2>
+      <div class="gold-line"></div>
+      <p>Comprehensive legal representation across a wide range of practice areas, tailored to protect your interests.</p>
+    </div>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <div class="icon">⚖️</div>
+        <h3>Personal Injury</h3>
+        <p>Aggressive representation for accident victims. We fight for the maximum compensation you deserve.</p>
+        <a href="#">Learn More &rarr;</a>
+      </div>
+      <div class="practice-card">
+        <div class="icon">🏢</div>
+        <h3>Corporate Law</h3>
+        <p>Strategic counsel for businesses of all sizes, from formation through complex mergers and acquisitions.</p>
+        <a href="#">Learn More &rarr;</a>
+      </div>
+      <div class="practice-card">
+        <div class="icon">👨‍👩‍👧‍👦</div>
+        <h3>Family Law</h3>
+        <p>Compassionate guidance through divorce, custody, support, and adoption proceedings.</p>
+        <a href="#">Learn More &rarr;</a>
+      </div>
+      <div class="practice-card">
+        <div class="icon">🏠</div>
+        <h3>Real Estate</h3>
+        <p>Expert handling of property transactions, disputes, zoning issues, and development projects.</p>
+        <a href="#">Learn More &rarr;</a>
+      </div>
+      <div class="practice-card">
+        <div class="icon">📜</div>
+        <h3>Estate Planning</h3>
+        <p>Protecting your legacy with wills, trusts, probate administration, and asset protection strategies.</p>
+        <a href="#">Learn More &rarr;</a>
+      </div>
+      <div class="practice-card">
+        <div class="icon">🛡️</div>
+        <h3>Criminal Defense</h3>
+        <p>Vigorous defense of your rights against misdemeanor and felony charges at every stage.</p>
+        <a href="#">Learn More &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="attorneys" id="attorneys">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Attorneys</h2>
+      <div class="gold-line"></div>
+      <p>Experienced advocates dedicated to achieving the best possible outcomes for our clients.</p>
+    </div>
+    <div class="attorney-grid">
+      <div class="attorney-card">
+        <div class="attorney-photo">👨‍💼</div>
+        <h3>James Sterling</h3>
+        <div class="title">Managing Partner</div>
+        <div class="credentials">J.D. Harvard Law | Bar: NY, CA</div>
+      </div>
+      <div class="attorney-card">
+        <div class="attorney-photo">👩‍💼</div>
+        <h3>Victoria Chen</h3>
+        <div class="title">Senior Partner</div>
+        <div class="credentials">J.D. Yale Law | Bar: NY, IL</div>
+      </div>
+      <div class="attorney-card">
+        <div class="attorney-photo">👨‍💼</div>
+        <h3>Robert Hayes</h3>
+        <div class="title">Partner, Litigation</div>
+        <div class="credentials">J.D. Columbia Law | Bar: NY</div>
+      </div>
+      <div class="attorney-card">
+        <div class="attorney-photo">👩‍💼</div>
+        <h3>Sarah Mitchell</h3>
+        <div class="title">Partner, Family Law</div>
+        <div class="credentials">J.D. Georgetown | Bar: NY, DC</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-results" id="results">
+  <div class="container">
+    <div class="section-header">
+      <h2>Notable Case Results</h2>
+      <div class="gold-line"></div>
+      <p>A proven track record of substantial verdicts and settlements for our clients.</p>
+    </div>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-amount">$12.5M</div>
+        <div class="result-type">Verdict</div>
+        <div class="result-desc">Medical malpractice resulting in permanent injury during surgical procedure.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$8.2M</div>
+        <div class="result-type">Settlement</div>
+        <div class="result-desc">Commercial trucking accident causing catastrophic injuries to multiple victims.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$6.7M</div>
+        <div class="result-type">Verdict</div>
+        <div class="result-desc">Product liability class action against a major pharmaceutical manufacturer.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$4.1M</div>
+        <div class="result-type">Settlement</div>
+        <div class="result-desc">Wrongful termination and workplace discrimination involving senior executive.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$3.8M</div>
+        <div class="result-type">Verdict</div>
+        <div class="result-desc">Construction site negligence resulting in traumatic brain injury.</div>
+      </div>
+      <div class="result-card">
+        <div class="result-amount">$2.9M</div>
+        <div class="result-type">Settlement</div>
+        <div class="result-desc">Premises liability case involving a commercial property owner's negligence.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <h2>Client Testimonials</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="quote">Sterling & Associates handled my case with the utmost professionalism. They secured a settlement that far exceeded my expectations and kept me informed every step of the way.</div>
+        <div class="testimonial-author">
+          <div class="avatar">👤</div>
+          <div><strong>Michael Torres</strong><span>Personal Injury Client</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote">During the most difficult period of my life, the family law team provided compassionate yet aggressive representation. I felt truly supported throughout the entire process.</div>
+        <div class="testimonial-author">
+          <div class="avatar">👤</div>
+          <div><strong>Jennifer Adams</strong><span>Family Law Client</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote">Their corporate team guided our company through a complex acquisition seamlessly. Their attention to detail and strategic thinking saved us significant time and resources.</div>
+        <div class="testimonial-author">
+          <div class="avatar">👤</div>
+          <div><strong>David Park</strong><span>Corporate Client, CEO</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote">I was facing serious criminal charges and felt hopeless. The defense team fought tirelessly for me and achieved a complete dismissal. I cannot thank them enough.</div>
+        <div class="testimonial-author">
+          <div class="avatar">👤</div>
+          <div><strong>Robert Williams</strong><span>Criminal Defense Client</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blog" id="blog">
+  <div class="container">
+    <div class="section-header">
+      <h2>Legal Insights</h2>
+      <div class="gold-line"></div>
+      <p>Stay informed with the latest legal developments and insights from our attorneys.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-thumb">📰</div>
+        <div class="blog-body">
+          <div class="date">April 15, 2026</div>
+          <h3>Understanding Your Rights After a Workplace Injury</h3>
+          <p>A comprehensive guide to workers' compensation claims and when you may have grounds for additional legal action.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">📋</div>
+        <div class="blog-body">
+          <div class="date">April 8, 2026</div>
+          <h3>5 Critical Steps in Estate Planning for Business Owners</h3>
+          <p>Protecting both personal and business assets requires a coordinated approach. Here is what you need to know.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">🔍</div>
+        <div class="blog-body">
+          <div class="date">March 28, 2026</div>
+          <h3>Recent Changes in Family Law: What Parents Should Know</h3>
+          <p>New legislation affecting custody arrangements and child support calculations took effect this year.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="consultation" id="consultation">
+  <div class="container">
+    <div>
+      <h2>Free Consultation</h2>
+      <div class="gold-line"></div>
+      <p>Take the first step toward resolving your legal matter. Contact us today for a confidential, no-obligation consultation with one of our experienced attorneys.</p>
+      <ul class="contact-info">
+        <li><span>📍</span> 500 Park Avenue, Suite 2400, New York, NY 10022</li>
+        <li><span>📞</span> (212) 555-0199</li>
+        <li><span>📧</span> intake@sterlinglaw.com</li>
+        <li><span>🕐</span> Mon-Fri: 8:00 AM - 6:00 PM | Sat: By Appointment</li>
+      </ul>
+    </div>
+    <div class="consult-form">
+      <h3>Request Your Free Consultation</h3>
+      <form>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="(555) 000-0000"></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="john@example.com"></div>
+        </div>
+        <div class="form-group">
+          <label>Area of Need</label>
+          <select>
+            <option>Select Practice Area</option>
+            <option>Personal Injury</option>
+            <option>Corporate Law</option>
+            <option>Family Law</option>
+            <option>Real Estate</option>
+            <option>Estate Planning</option>
+            <option>Criminal Defense</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Brief Description of Your Case</label><textarea placeholder="Please describe your legal matter..."></textarea></div>
+        <button type="submit" class="submit-btn">Schedule Consultation</button>
+        <div class="form-disclaimer">Your information is confidential and protected by attorney-client privilege. By submitting, you agree to our privacy policy.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Sterling & Associates</div>
+        <p>Providing distinguished legal representation since 1987. Our commitment to excellence and client advocacy remains the foundation of our practice.</p>
+      </div>
+      <div>
+        <h4>Practice Areas</h4>
+        <ul>
+          <li><a href="#">Personal Injury</a></li>
+          <li><a href="#">Corporate Law</a></li>
+          <li><a href="#">Family Law</a></li>
+          <li><a href="#">Real Estate</a></li>
+          <li><a href="#">Estate Planning</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Firm</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Attorneys</a></li>
+          <li><a href="#">Case Results</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Pro Bono</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Legal Blog</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Client Portal</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Sterling & Associates. All rights reserved. Attorney advertising. Prior results do not guarantee future outcomes.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

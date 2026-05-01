@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chromatic - Art Supplies</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#E63946;--blue:#1D3557;--ochre:#E9C46A;--green:#2A9D8F;--white:#FFFFFF;--light:#F8F9FA}
+body{font-family:'Inter',sans-serif;background:var(--white);color:#333;overflow-x:hidden}
+h1,h2,h3{font-family:'Archivo Black',sans-serif}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+nav{padding:16px 0;background:var(--blue);color:#fff}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Archivo Black';font-size:1.4rem;color:#fff}
+.logo span{color:var(--ochre)}
+nav ul{list-style:none;display:flex;gap:24px}
+nav a{text-decoration:none;color:rgba(255,255,255,.8);font-size:.85rem;font-weight:500}
+.nav-cta{background:var(--red);color:#fff;padding:10px 24px;border-radius:6px;font-size:.82rem;font-weight:600}
+
+.hero{padding:80px 0;background:linear-gradient(135deg,var(--blue),#264573);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:300px;height:300px;background:var(--red);border-radius:50%;top:-80px;right:-80px;opacity:.2}
+.hero::after{content:'';position:absolute;width:200px;height:200px;background:var(--ochre);border-radius:50%;bottom:-60px;left:10%;opacity:.15}
+.hero .container{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:3rem;line-height:1.15;margin-bottom:16px}
+.hero p{opacity:.8;font-size:1rem;line-height:1.8;margin-bottom:28px}
+.btn{display:inline-block;padding:14px 32px;border-radius:8px;font-weight:600;text-decoration:none;transition:.3s;font-size:.9rem}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#d32f3f}
+.btn-ochre{background:var(--ochre);color:var(--blue);margin-left:12px}.btn-ochre:hover{background:#ddb85a}
+.hero-img{background:rgba(255,255,255,.1);border-radius:20px;height:360px;display:flex;align-items:center;justify-content:center;font-size:5rem}
+
+.categories{padding:80px 0}
+.categories h2{text-align:center;font-size:2rem;margin-bottom:48px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat{border-radius:16px;padding:28px;text-align:center;color:#fff;transition:.3s}
+.cat:hover{transform:translateY(-4px)}
+.cat:nth-child(1){background:var(--red)}
+.cat:nth-child(2){background:var(--blue)}
+.cat:nth-child(3){background:var(--green)}
+.cat:nth-child(4){background:var(--ochre);color:var(--blue)}
+.cat-icon{font-size:2rem;margin-bottom:12px}
+.cat h3{font-size:.95rem;margin-bottom:4px}
+.cat p{font-size:.8rem;opacity:.8}
+
+.featured{padding:80px 0;background:var(--light)}
+.featured h2{text-align:center;font-size:2rem;margin-bottom:48px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feat{background:var(--white);border-radius:16px;overflow:hidden;transition:.3s}
+.feat:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.feat-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.feat:nth-child(1) .feat-img{background:linear-gradient(135deg,var(--red),#ff6b6b)}
+.feat:nth-child(2) .feat-img{background:linear-gradient(135deg,var(--green),#4dc9b0)}
+.feat:nth-child(3) .feat-img{background:linear-gradient(135deg,var(--ochre),#f0d98a)}
+.feat-body{padding:20px}
+.feat-body h3{font-size:1rem;margin-bottom:4px}
+.feat-body p{color:#888;font-size:.82rem;margin-bottom:12px}
+.feat-price{color:var(--red);font-weight:700}
+
+.spotlight{padding:80px 0}
+.spotlight .container{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.spot-img{background:var(--green);border-radius:20px;height:320px;display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:.6}
+.spotlight h2{font-size:2rem;margin-bottom:16px}
+.spotlight p{color:#666;line-height:1.8;font-size:.95rem;margin-bottom:16px}
+.spotlight blockquote{border-left:4px solid var(--ochre);padding-left:16px;font-style:italic;color:#888}
+
+.workshops{padding:80px 0;background:var(--blue);color:#fff;text-align:center}
+.workshops h2{font-size:2rem;margin-bottom:12px}
+.workshops>div>p{opacity:.7;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto}
+.ws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:900px;margin:0 auto}
+.ws{background:rgba(255,255,255,.08);border-radius:16px;padding:28px;border:1px solid rgba(255,255,255,.1)}
+.ws-icon{font-size:2rem;margin-bottom:12px}
+.ws h3{font-size:.95rem;margin-bottom:4px}
+.ws p{font-size:.82rem;opacity:.7;margin-bottom:12px;line-height:1.6}
+.ws-price{color:var(--ochre);font-weight:700}
+
+.bulk{padding:80px 0;text-align:center}
+.bulk h2{font-size:2rem;margin-bottom:12px}
+.bulk p{color:#666;margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto}
+
+footer{padding:40px 0;background:var(--blue);color:rgba(255,255,255,.5);text-align:center;font-size:.82rem}
+@media(max-width:768px){
+  .hero .container,.spotlight .container{grid-template-columns:1fr}
+  .cat-grid,.feat-grid,.ws-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.2rem}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">CHRO<span>MATIC</span></div>
+  <ul><li><a href="#categories">Shop</a></li><li><a href="#spotlight">Artists</a></li><li><a href="#workshops">Classes</a></li></ul>
+  <a href="#" class="nav-cta">🛒 Cart</a>
+</div></nav>
+
+<section class="hero"><div class="container">
+  <div>
+    <h1>Fuel Your Creative Fire</h1>
+    <p>Professional-grade art supplies for every medium. From brushes to canvases, pigments to pastels — everything you need to create.</p>
+    <a href="#categories" class="btn btn-red">Shop All</a>
+    <a href="#workshops" class="btn btn-ochre">Classes</a>
+  </div>
+  <div class="hero-img">🎨</div>
+</div></section>
+
+<section class="categories" id="categories"><div class="container">
+  <h2>Shop by Medium</h2>
+  <div class="cat-grid">
+    <div class="cat"><div class="cat-icon">🖌️</div><h3>Painting</h3><p>Oils, acrylics, watercolors</p></div>
+    <div class="cat"><div class="cat-icon">✏️</div><h3>Drawing</h3><p>Pencils, charcoal, pastels</p></div>
+    <div class="cat"><div class="cat-icon">🖼️</div><h3>Canvas & Paper</h3><p>Surfaces for every medium</p></div>
+    <div class="cat"><div class="cat-icon">🧰</div><h3>Tools & Sets</h3><p>Brushes, easels, kits</p></div>
+  </div>
+</div></section>
+
+<section class="featured"><div class="container">
+  <h2>Staff Picks</h2>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-img">🖌️</div><div class="feat-body"><h3>Kolinsky Sable Brush Set</h3><p>Premium natural hair brushes for watercolor.</p><div class="feat-price">$89.00</div></div></div>
+    <div class="feat"><div class="feat-img">🎨</div><div class="feat-body"><h3>Artist Acrylic 24-Pack</h3><p>Rich pigment, smooth consistency, lightfast.</p><div class="feat-price">$54.00</div></div></div>
+    <div class="feat"><div class="feat-img">📐</div><div class="feat-body"><h3>Studio Easel Oak</h3><p>Adjustable solid oak easel for canvases up to 60".</p><div class="feat-price">$195.00</div></div></div>
+  </div>
+</div></section>
+
+<section class="spotlight" id="spotlight"><div class="container">
+  <div class="spot-img">👩‍🎨</div>
+  <div>
+    <h2>Artist Spotlight</h2>
+    <p>This month we feature Lina Torres, a mixed-media artist exploring the boundaries between paint and textile. She shares her favorite Chromatic supplies and creative process.</p>
+    <blockquote>"The quality of your materials directly impacts the quality of your expression. Chromatic gets that."</blockquote>
+  </div>
+</div></section>
+
+<section class="workshops" id="workshops"><div class="container">
+  <h2>Workshops & Classes</h2>
+  <p>Learn from professional artists in our in-store studio.</p>
+  <div class="ws-grid">
+    <div class="ws"><div class="ws-icon">🎨</div><h3>Watercolor Basics</h3><p>Master washes, gradients, and wet-on-wet techniques.</p><div class="ws-price">$65 / session</div></div>
+    <div class="ws"><div class="ws-icon">✏️</div><h3>Figure Drawing</h3><p>Live model sessions with guided instruction.</p><div class="ws-price">$45 / session</div></div>
+    <div class="ws"><div class="ws-icon">🖌️</div><h3>Oil Painting</h3><p>From color mixing to glazing. 4-week course.</p><div class="ws-price">$220 / course</div></div>
+  </div>
+</div></section>
+
+<section class="bulk"><div class="container">
+  <h2>Bulk & Institutional Orders</h2>
+  <p>Schools, studios, and organizations get wholesale pricing. Contact us for a custom quote.</p>
+  <a href="#" class="btn btn-red">Request Quote</a>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Chromatic Art Supplies. Create boldly.</div></footer>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MODISTE - Fashion Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#000000;--warm:#FFF9F5;--rose:#C9A3A3;--tan:#D2B48C;--charcoal:#333333}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--warm);color:var(--charcoal);line-height:1.6}
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+/* Nav */
+nav{background:var(--black);color:#fff;padding:18px 0;position:sticky;top:0;z-index:100}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+nav .logo{font-family:'Playfair Display',serif;font-size:1.8rem;letter-spacing:6px;font-weight:700}
+nav ul{list-style:none;display:flex;gap:28px}
+nav ul a{color:#fff;font-size:.85rem;text-transform:uppercase;letter-spacing:2px;font-weight:300}
+nav ul a:hover{color:var(--rose)}
+.menu-toggle{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
+/* Hero */
+.hero{background:var(--black);color:#fff;text-align:center;padding:100px 20px 120px}
+.hero h1{font-size:6rem;font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:20px}
+.hero h1 span{font-style:italic;color:var(--rose)}
+.hero p{font-size:1.1rem;font-weight:300;letter-spacing:3px;text-transform:uppercase;color:var(--tan)}
+/* Featured Article */
+.featured{padding:80px 0}
+.featured-inner{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.featured-img{background:var(--rose);height:500px;display:flex;align-items:center;justify-content:center;font-size:8rem}
+.featured-text h2{font-size:2.8rem;margin-bottom:15px;line-height:1.2}
+.featured-text .category{text-transform:uppercase;letter-spacing:3px;font-size:.75rem;color:var(--rose);margin-bottom:10px;display:block}
+.featured-text p.drop-cap::first-letter{font-family:'Playfair Display',serif;font-size:4rem;float:left;line-height:.8;margin-right:10px;color:var(--black);font-weight:700}
+.featured-text p{color:#555;margin-bottom:15px}
+.read-more{display:inline-block;border-bottom:2px solid var(--black);padding-bottom:3px;font-size:.85rem;text-transform:uppercase;letter-spacing:2px;font-weight:500;margin-top:10px}
+/* Article Grid */
+.articles{padding:60px 0;background:#fff}
+.articles h2{text-align:center;font-size:2.2rem;margin-bottom:50px}
+.article-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:25px}
+.article-card{background:var(--warm);overflow:hidden;transition:transform .3s}
+.article-card:hover{transform:translateY(-5px)}
+.article-card .thumb{height:220px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:var(--tan)}
+.article-card.large{grid-row:span 2}
+.article-card.large .thumb{height:100%;min-height:465px}
+.article-card .info{padding:25px}
+.article-card .info .tag{font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--rose)}
+.article-card .info h3{font-size:1.2rem;margin:8px 0}
+.article-card .info p{font-size:.85rem;color:#777}
+/* Street Style */
+.street-style{padding:80px 0}
+.street-style h2{text-align:center;font-size:2.2rem;margin-bottom:15px}
+.street-style .sub{text-align:center;color:#888;margin-bottom:40px;font-size:.9rem}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.gallery-item{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:4rem;background:var(--charcoal);color:#fff;position:relative;overflow:hidden;transition:transform .3s}
+.gallery-item:hover{transform:scale(1.03)}
+.gallery-item span{position:absolute;bottom:15px;left:15px;font-size:.75rem;text-transform:uppercase;letter-spacing:2px;font-family:'Inter',sans-serif}
+/* Editor's Picks */
+.editors-picks{padding:80px 0;background:var(--black);color:#fff}
+.editors-picks h2{text-align:center;font-size:2.2rem;margin-bottom:50px}
+.picks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.pick-card{border:1px solid #444;padding:30px;text-align:center;transition:border-color .3s}
+.pick-card:hover{border-color:var(--rose)}
+.pick-card .emoji{font-size:3rem;margin-bottom:15px}
+.pick-card h3{font-size:1.1rem;margin-bottom:8px}
+.pick-card p{font-size:.85rem;color:#999;margin-bottom:15px}
+.pick-card .price{font-size:1rem;color:var(--tan);font-weight:600}
+/* Newsletter */
+.newsletter{padding:80px 0;text-align:center;background:var(--rose);color:var(--black)}
+.newsletter h2{font-size:2.5rem;margin-bottom:10px}
+.newsletter p{margin-bottom:30px;font-size:.95rem}
+.newsletter form{display:flex;max-width:500px;margin:0 auto;gap:0}
+.newsletter input[type="email"]{flex:1;padding:14px 20px;border:2px solid var(--black);background:transparent;font-family:'Inter',sans-serif;font-size:.9rem}
+.newsletter input[type="email"]::placeholder{color:#555}
+.newsletter button{padding:14px 30px;background:var(--black);color:#fff;border:2px solid var(--black);cursor:pointer;font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:2px;font-size:.8rem;transition:background .3s}
+.newsletter button:hover{background:var(--charcoal)}
+/* Footer */
+footer{background:var(--black);color:#888;text-align:center;padding:40px 20px;font-size:.8rem;letter-spacing:2px}
+@media(max-width:900px){
+ .hero h1{font-size:3.5rem}
+ .featured-inner{grid-template-columns:1fr}
+ .featured-img{height:300px}
+ .article-grid{grid-template-columns:1fr}
+ .article-card.large{grid-row:span 1}
+ .article-card.large .thumb{min-height:220px}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .picks-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .hero h1{font-size:2.5rem}
+ nav ul{display:none}
+ .menu-toggle{display:block}
+ nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--black);padding:20px;gap:15px}
+ .newsletter form{flex-direction:column}
+ .newsletter input[type="email"],.newsletter button{width:100%}
+}
+</style>
+</head>
+<body>
+<nav>
+ <div class="container">
+  <div class="logo">MODISTE</div>
+  <button class="menu-toggle" onclick="this.parentElement.parentElement.classList.toggle('open')">&#9776;</button>
+  <ul>
+   <li><a href="#">Fashion</a></li>
+   <li><a href="#">Beauty</a></li>
+   <li><a href="#">Culture</a></li>
+   <li><a href="#">Street Style</a></li>
+   <li><a href="#">Shop</a></li>
+  </ul>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="container">
+  <p>Spring / Summer 2025 Editorial</p>
+  <h1>Style <span>Defined</span></h1>
+  <p>Where Fashion Meets Art</p>
+ </div>
+</section>
+
+<section class="featured">
+ <div class="container">
+  <div class="featured-inner">
+   <div class="featured-img">👗</div>
+   <div class="featured-text">
+    <span class="category">Editor's Feature</span>
+    <h2>The Return of Quiet Luxury</h2>
+    <p class="drop-cap">Minimalism has made its triumphant return to the runway, and this time it's here to stay. Designers across Milan, Paris, and New York are embracing clean lines, muted palettes, and impeccable tailoring that speaks louder than any logo ever could.</p>
+    <p>From Bottega Veneta's buttery leather to The Row's architectural silhouettes, the message is clear: true luxury whispers. We explore the movement reshaping modern wardrobes.</p>
+    <a href="#" class="read-more">Continue Reading</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="articles">
+ <div class="container">
+  <h2>Latest Stories</h2>
+  <div class="article-grid">
+   <div class="article-card large">
+    <div class="thumb">👠</div>
+    <div class="info">
+     <span class="tag">Runway</span>
+     <h3>Milan Fashion Week: Top 10 Moments</h3>
+     <p>The most unforgettable runway presentations from this season's showcase.</p>
+    </div>
+   </div>
+   <div class="article-card">
+    <div class="thumb" style="background:var(--rose)">👜</div>
+    <div class="info">
+     <span class="tag">Accessories</span>
+     <h3>The Bag of the Season</h3>
+     <p>Every It-bag worth investing in right now.</p>
+    </div>
+   </div>
+   <div class="article-card">
+    <div class="thumb" style="background:#e8ddd5">🕶️</div>
+    <div class="info">
+     <span class="tag">Trends</span>
+     <h3>Sunglasses: Bold vs. Classic</h3>
+     <p>Finding the perfect frame for your face shape.</p>
+    </div>
+   </div>
+   <div class="article-card">
+    <div class="thumb" style="background:var(--tan)">👗</div>
+    <div class="info">
+     <span class="tag">Style Guide</span>
+     <h3>5 Ways to Wear Linen This Summer</h3>
+     <p>Effortless elegance for warm-weather dressing.</p>
+    </div>
+   </div>
+   <div class="article-card">
+    <div class="thumb" style="background:var(--rose)">👠</div>
+    <div class="info">
+     <span class="tag">Beauty</span>
+     <h3>The No-Makeup Makeup Look</h3>
+     <p>Achieve that fresh-faced glow in five minutes.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="street-style">
+ <div class="container">
+  <h2>Street Style</h2>
+  <p class="sub">Captured on the streets of Paris, Milan, Tokyo & New York</p>
+  <div class="gallery">
+   <div class="gallery-item">👗<span>Paris</span></div>
+   <div class="gallery-item" style="background:var(--rose)">👠<span>Milan</span></div>
+   <div class="gallery-item" style="background:#555">👜<span>Tokyo</span></div>
+   <div class="gallery-item" style="background:var(--tan);color:var(--black)">🕶️<span>New York</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="editors-picks">
+ <div class="container">
+  <h2>Editor's Picks</h2>
+  <div class="picks-grid">
+   <div class="pick-card">
+    <div class="emoji">👗</div>
+    <h3>Silk Midi Dress</h3>
+    <p>The perfect day-to-night staple in champagne silk.</p>
+    <span class="price">$285</span>
+   </div>
+   <div class="pick-card">
+    <div class="emoji">👜</div>
+    <h3>Leather Crossbody</h3>
+    <p>Hand-stitched Italian leather in classic cognac.</p>
+    <span class="price">$420</span>
+   </div>
+   <div class="pick-card">
+    <div class="emoji">👠</div>
+    <h3>Pointed Mules</h3>
+    <p>Kitten heels crafted from sustainable suede.</p>
+    <span class="price">$195</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="newsletter">
+ <div class="container">
+  <h2>Stay in Style</h2>
+  <p>Get the latest fashion insights delivered to your inbox every week.</p>
+  <form onsubmit="return false">
+   <input type="email" placeholder="Your email address">
+   <button type="submit">Subscribe</button>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="container">&copy; 2025 Modiste Magazine</div>
+</footer>
+</body>
+</html>

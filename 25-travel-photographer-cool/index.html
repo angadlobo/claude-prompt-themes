@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marco Reyes - Travel Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ocean:#1A5276;--sunset:#E67E22;--gray:#7F8C8D;--navy:#0C2340;--white:#FFF}
+body{font-family:'Inter',sans-serif;background:#0C2340;color:#ccc;overflow-x:hidden}
+h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:2px}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(12,35,64,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.05)}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Oswald';font-size:1.4rem;color:#fff;letter-spacing:4px}
+nav ul{list-style:none;display:flex;gap:28px}
+nav a{text-decoration:none;color:var(--gray);font-size:.8rem;text-transform:uppercase;letter-spacing:2px}
+nav a:hover{color:var(--sunset)}
+.nav-cta{border:1px solid var(--sunset);color:var(--sunset);padding:8px 20px}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:72px;background:linear-gradient(180deg,var(--navy),var(--ocean))}
+.hero-icon{font-size:6rem;margin-bottom:24px}
+.hero h1{font-size:4rem;color:#fff;margin-bottom:12px;letter-spacing:6px}
+.hero p{color:var(--gray);font-size:1rem;letter-spacing:3px;margin-bottom:40px}
+.btn-sun{display:inline-block;background:var(--sunset);color:#fff;padding:14px 40px;text-decoration:none;font-family:'Oswald';text-transform:uppercase;letter-spacing:3px;transition:.3s}
+.btn-sun:hover{background:#d35400}
+
+.destinations{padding:100px 0}
+.destinations h2{color:#fff;font-size:2rem;margin-bottom:48px;text-align:center}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dest{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;cursor:pointer}
+.dest-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;transition:.3s}
+.dest:nth-child(1) .dest-bg{background:linear-gradient(135deg,#1a5276,#2980b9)}
+.dest:nth-child(2) .dest-bg{background:linear-gradient(135deg,#e67e22,#f39c12)}
+.dest:nth-child(3) .dest-bg{background:linear-gradient(135deg,#27ae60,#2ecc71)}
+.dest:nth-child(4) .dest-bg{background:linear-gradient(135deg,#8e44ad,#9b59b6)}
+.dest:nth-child(5) .dest-bg{background:linear-gradient(135deg,#c0392b,#e74c3c)}
+.dest:nth-child(6) .dest-bg{background:linear-gradient(135deg,#2c3e50,#34495e)}
+.dest:hover .dest-bg{transform:scale(1.05)}
+.dest-info{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.7));z-index:2}
+.dest-info h3{color:#fff;font-size:1rem}
+.dest-info p{font-size:.75rem;color:var(--sunset)}
+
+.stories{padding:100px 0;background:var(--white);color:#333}
+.stories h2{text-align:center;font-size:2rem;color:var(--navy);margin-bottom:48px}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.story{border-radius:12px;overflow:hidden;transition:.3s}
+.story:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.story-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.story:nth-child(1) .story-img{background:var(--ocean)}
+.story:nth-child(2) .story-img{background:var(--sunset);opacity:.6}
+.story:nth-child(3) .story-img{background:var(--gray);opacity:.4}
+.story-body{padding:20px}
+.story-body h3{font-family:'Oswald';font-size:.95rem;color:var(--navy);margin-bottom:4px;letter-spacing:1px}
+.story-body p{color:#888;font-size:.82rem;line-height:1.6}
+
+.prints{padding:100px 0;text-align:center}
+.prints h2{color:#fff;font-size:2rem;margin-bottom:12px}
+.prints p{color:var(--gray);margin-bottom:32px;max-width:440px;margin-left:auto;margin-right:auto}
+
+.hire{padding:100px 0;background:var(--ocean)}
+.hire .container{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hire h2{color:#fff;font-size:2rem;margin-bottom:16px}
+.hire>div:first-child p{color:var(--gray);line-height:1.8}
+.form-dark{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:32px}
+.form-dark input,.form-dark textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;padding:14px;border-radius:6px;margin-bottom:12px;font-family:inherit;font-size:.9rem}
+.form-dark input:focus,.form-dark textarea:focus{outline:none;border-color:var(--sunset)}
+.form-dark textarea{height:80px;resize:vertical}
+.form-dark button{width:100%;background:var(--sunset);color:#fff;border:none;padding:16px;font-family:'Oswald';font-size:.95rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;border-radius:6px}
+
+footer{padding:40px 0;border-top:1px solid rgba(255,255,255,.05);text-align:center;font-size:.8rem;color:var(--gray)}
+@media(max-width:768px){
+  .hero h1{font-size:2.4rem}
+  .dest-grid,.story-grid{grid-template-columns:1fr}
+  .hire .container{grid-template-columns:1fr}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">MARCO REYES</div>
+  <ul><li><a href="#destinations">Work</a></li><li><a href="#stories">Stories</a></li><li><a href="#hire">Hire</a></li></ul>
+  <a href="#prints" class="nav-cta">Prints</a>
+</div></nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-icon">📷</div>
+    <h1>Chasing Light</h1>
+    <p>Travel &middot; Documentary &middot; Adventure</p>
+    <a href="#destinations" class="btn-sun">Explore Work</a>
+  </div>
+</section>
+
+<section class="destinations" id="destinations"><div class="container">
+  <h2>Destinations</h2>
+  <div class="dest-grid">
+    <div class="dest"><div class="dest-bg">🏔️</div><div class="dest-info"><h3>Patagonia</h3><p>28 images</p></div></div>
+    <div class="dest"><div class="dest-bg">🏜️</div><div class="dest-info"><h3>Sahara</h3><p>34 images</p></div></div>
+    <div class="dest"><div class="dest-bg">🌴</div><div class="dest-info"><h3>Southeast Asia</h3><p>52 images</p></div></div>
+    <div class="dest"><div class="dest-bg">🗾</div><div class="dest-info"><h3>Japan</h3><p>41 images</p></div></div>
+    <div class="dest"><div class="dest-bg">🌋</div><div class="dest-info"><h3>Iceland</h3><p>38 images</p></div></div>
+    <div class="dest"><div class="dest-bg">🏙️</div><div class="dest-info"><h3>New York</h3><p>45 images</p></div></div>
+  </div>
+</div></section>
+
+<section class="stories" id="stories"><div class="container">
+  <h2>Behind the Lens</h2>
+  <div class="story-grid">
+    <div class="story"><div class="story-img">⛰️</div><div class="story-body"><h3>48 Hours in Patagonia</h3><p>Chasing sunrise at Torres del Paine in extreme wind.</p></div></div>
+    <div class="story"><div class="story-img">🌅</div><div class="story-body"><h3>Saharan Caravan</h3><p>Three days with nomadic traders crossing the Erg Chebbi.</p></div></div>
+    <div class="story"><div class="story-img">🎎</div><div class="story-body"><h3>Kyoto in Autumn</h3><p>Capturing the fleeting beauty of momiji season.</p></div></div>
+  </div>
+</div></section>
+
+<section class="prints" id="prints"><div class="container">
+  <h2>Fine Art Prints</h2>
+  <p>Limited edition prints on archival Hahnemuhle paper. Each signed and numbered.</p>
+  <a href="#" class="btn-sun">Browse Print Shop</a>
+</div></section>
+
+<section class="hire" id="hire"><div class="container">
+  <div><h2>Work With Me</h2><p>Available for editorial assignments, brand partnerships, and expedition photography. Based in Barcelona, working worldwide.</p></div>
+  <form class="form-dark">
+    <input type="text" placeholder="Name">
+    <input type="email" placeholder="Email">
+    <input type="text" placeholder="Project Type">
+    <textarea placeholder="Tell me about your project..."></textarea>
+    <button>Send Inquiry</button>
+  </form>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Marco Reyes Photography. All rights reserved.</div></footer>
+</body>
+</html>

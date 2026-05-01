@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAISON - Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--white:#FFFFFF;--offwhite:#F5F5F5;--gray:#E0E0E0;--charcoal:#2C2C2C;--black:#000000;--blush:#F0E0D6}
+body{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;color:var(--charcoal);background:var(--white)}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond',serif}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+nav{padding:24px 0;border-bottom:1px solid var(--gray)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.8rem;font-weight:600;letter-spacing:6px;text-transform:uppercase;color:var(--black)}
+nav ul{list-style:none;display:flex;gap:32px}
+nav a{text-decoration:none;color:var(--charcoal);font-size:.8rem;text-transform:uppercase;letter-spacing:2px}
+.nav-icons{display:flex;gap:20px;font-size:1.1rem}
+
+.hero{height:85vh;background:var(--offwhite);display:flex;align-items:center;justify-content:center;position:relative}
+.hero-content{text-align:center;z-index:2}
+.hero h1{font-size:4.5rem;font-weight:300;letter-spacing:4px;margin-bottom:16px;color:var(--black)}
+.hero p{font-size:1rem;letter-spacing:3px;text-transform:uppercase;color:#888;margin-bottom:40px}
+.btn-shop{display:inline-block;padding:16px 52px;border:1px solid var(--black);color:var(--black);text-decoration:none;text-transform:uppercase;letter-spacing:3px;font-size:.8rem;transition:.3s}
+.btn-shop:hover{background:var(--black);color:var(--white)}
+
+.products{padding:100px 0}
+.products h2{text-align:center;font-size:2rem;font-weight:300;letter-spacing:4px;text-transform:uppercase;margin-bottom:48px}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.prod-card{cursor:pointer;transition:.3s}
+.prod-card:hover{opacity:.85}
+.prod-img{aspect-ratio:3/4;background:var(--offwhite);display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin-bottom:16px}
+.prod-card:nth-child(2) .prod-img{background:var(--blush)}
+.prod-card:nth-child(3) .prod-img{background:var(--gray)}
+.prod-card:nth-child(4) .prod-img{background:#E8E0D8}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;margin-bottom:4px}
+.prod-price{color:#888;font-size:.85rem}
+
+.lookbook{padding:100px 0;background:var(--offwhite)}
+.lookbook h2{text-align:center;font-size:2rem;font-weight:300;letter-spacing:4px;text-transform:uppercase;margin-bottom:48px}
+.look-grid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:300px 300px;gap:16px}
+.look-item{background:var(--gray);display:flex;align-items:center;justify-content:center;font-size:2rem;transition:.3s}
+.look-item:hover{opacity:.8}
+.look-item:first-child{grid-row:span 2;background:var(--blush)}
+.look-item:nth-child(2){background:var(--charcoal);color:#fff}
+.look-item:nth-child(3){background:#D8CFC4}
+.look-item:nth-child(4){background:var(--offwhite);border:1px solid var(--gray)}
+
+.new-in{padding:100px 0}
+.new-in h2{text-align:center;font-size:2rem;font-weight:300;letter-spacing:4px;text-transform:uppercase;margin-bottom:48px}
+.new-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.new-item{text-align:center}
+.new-item-img{aspect-ratio:2/3;background:var(--offwhite);display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:16px}
+.new-item:nth-child(2) .new-item-img{background:var(--blush)}
+.new-item:nth-child(3) .new-item-img{background:#E0DDD8}
+.new-item h3{font-weight:300;font-size:1.1rem;letter-spacing:2px;margin-bottom:4px}
+.new-item p{color:#888;font-size:.85rem}
+
+.newsletter{padding:80px 0;text-align:center;border-top:1px solid var(--gray);border-bottom:1px solid var(--gray)}
+.newsletter h2{font-size:1.8rem;font-weight:300;letter-spacing:3px;margin-bottom:12px}
+.newsletter p{color:#888;font-size:.9rem;margin-bottom:28px}
+.nl-form{display:flex;gap:0;max-width:420px;margin:0 auto}
+.nl-form input{flex:1;padding:16px 20px;border:1px solid var(--gray);border-right:none;font-size:.85rem;font-family:inherit}
+.nl-form input:focus{outline:none;border-color:var(--black)}
+.nl-form button{padding:16px 28px;background:var(--black);color:#fff;border:1px solid var(--black);text-transform:uppercase;letter-spacing:2px;font-size:.75rem;cursor:pointer;font-family:inherit}
+
+footer{padding:60px 0}
+footer .container{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:40px}
+.foot-col h4{font-family:'Cormorant Garamond',serif;font-size:1rem;margin-bottom:16px;letter-spacing:2px;text-transform:uppercase;font-weight:400}
+.foot-col a{display:block;color:#888;text-decoration:none;font-size:.82rem;margin-bottom:8px}
+.foot-bottom{text-align:center;padding:24px 0;border-top:1px solid var(--gray);color:#888;font-size:.8rem;margin-top:40px}
+
+@media(max-width:768px){
+  .hero h1{font-size:2.5rem}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .look-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .look-item:first-child{grid-row:auto}
+  .new-grid{grid-template-columns:1fr}
+  nav ul{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <ul><li><a href="#products">Shop</a></li><li><a href="#lookbook">Lookbook</a></li></ul>
+  <div class="logo">MAISON</div>
+  <div class="nav-icons"><a href="#" style="text-decoration:none">🔍</a><a href="#" style="text-decoration:none">👤</a><a href="#" style="text-decoration:none">🛒</a></div>
+</div></nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Autumn Collection</h1>
+    <p>Understated Elegance for Every Moment</p>
+    <a href="#products" class="btn-shop">Shop the Collection</a>
+  </div>
+</section>
+
+<section class="products" id="products"><div class="container">
+  <h2>New Arrivals</h2>
+  <div class="prod-grid">
+    <div class="prod-card"><div class="prod-img">👗</div><div class="prod-name">Silk Midi Dress</div><div class="prod-price">$285</div></div>
+    <div class="prod-card"><div class="prod-img">🧥</div><div class="prod-name">Wool Overcoat</div><div class="prod-price">$420</div></div>
+    <div class="prod-card"><div class="prod-img">👜</div><div class="prod-name">Leather Tote</div><div class="prod-price">$195</div></div>
+    <div class="prod-card"><div class="prod-img">👠</div><div class="prod-name">Suede Ankle Boot</div><div class="prod-price">$340</div></div>
+  </div>
+</div></section>
+
+<section class="lookbook" id="lookbook"><div class="container">
+  <h2>Lookbook</h2>
+  <div class="look-grid">
+    <div class="look-item">📸</div>
+    <div class="look-item">📸</div>
+    <div class="look-item">📸</div>
+    <div class="look-item">📸</div>
+  </div>
+</div></section>
+
+<section class="new-in"><div class="container">
+  <h2>Collections</h2>
+  <div class="new-grid">
+    <div class="new-item"><div class="new-item-img">🌿</div><h3>Essentials</h3><p>Timeless everyday pieces</p></div>
+    <div class="new-item"><div class="new-item-img">✨</div><h3>Evening</h3><p>After-dark sophistication</p></div>
+    <div class="new-item"><div class="new-item-img">🧶</div><h3>Knitwear</h3><p>Luxe cashmere & merino</p></div>
+  </div>
+</div></section>
+
+<section class="newsletter"><div class="container">
+  <h2>Join the Maison</h2>
+  <p>First access to new collections and exclusive offers.</p>
+  <form class="nl-form"><input type="email" placeholder="Email address"><button>Subscribe</button></form>
+</div></section>
+
+<footer><div class="container">
+  <div class="foot-col"><h4>Shop</h4><a href="#">New In</a><a href="#">Clothing</a><a href="#">Accessories</a><a href="#">Sale</a></div>
+  <div class="foot-col"><h4>Help</h4><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Size Guide</a><a href="#">Contact</a></div>
+  <div class="foot-col"><h4>About</h4><a href="#">Our Story</a><a href="#">Sustainability</a><a href="#">Careers</a></div>
+</div><div class="foot-bottom">&copy; 2025 MAISON. All rights reserved.</div></footer>
+</body>
+</html>

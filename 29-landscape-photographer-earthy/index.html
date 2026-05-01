@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cole Mercer - Landscape Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@300;400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#2D5016;--amber:#D4922B;--blue:#3B7EA1;--stone:#8C8C7A;--warm:#F8F5F0}
+body{font-family:'Inter',sans-serif;background:var(--warm);color:#444;font-weight:300}
+h1,h2,h3{font-family:'Bitter',serif}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+nav{padding:20px 0;border-bottom:1px solid #ddd}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Bitter',serif;font-size:1.3rem;font-weight:500}
+nav ul{list-style:none;display:flex;gap:24px}
+nav a{text-decoration:none;color:var(--stone);font-size:.82rem;text-transform:uppercase;letter-spacing:2px}
+.hero{height:85vh;background:linear-gradient(180deg,var(--green),#1a3a0a);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;position:relative}
+.hero-icon{font-size:6rem;margin-bottom:20px}
+.hero h1{font-size:3.5rem;font-weight:300;margin-bottom:8px}
+.hero p{color:var(--amber);letter-spacing:4px;text-transform:uppercase;font-size:.85rem}
+.portfolio{padding:80px 0}
+.portfolio h2{text-align:center;font-size:2rem;margin-bottom:48px}
+.terrain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.terrain{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;cursor:pointer}
+.terrain-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.5rem;transition:.3s}
+.terrain:nth-child(1) .terrain-bg{background:var(--green);opacity:.5}
+.terrain:nth-child(2) .terrain-bg{background:var(--blue);opacity:.5}
+.terrain:nth-child(3) .terrain-bg{background:var(--amber);opacity:.4}
+.terrain:nth-child(4) .terrain-bg{background:var(--stone);opacity:.4}
+.terrain:hover .terrain-bg{opacity:.7}
+.terrain-info{position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;z-index:2}
+.terrain-info h3{font-size:.9rem}
+.prints{padding:80px 0;background:var(--green);color:#fff;text-align:center}
+.prints h2{font-size:2rem;margin-bottom:12px}
+.prints p{color:rgba(255,255,255,.7);margin-bottom:28px;max-width:440px;margin-left:auto;margin-right:auto}
+.print-sizes{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.size-opt{background:rgba(255,255,255,.1);padding:16px 24px;border-radius:8px;border:1px solid rgba(255,255,255,.15);text-align:center}
+.size-opt h3{font-size:.9rem;margin-bottom:2px}.size-opt p{font-size:.78rem;opacity:.7}
+.workshops{padding:80px 0}
+.workshops h2{text-align:center;font-size:2rem;margin-bottom:48px}
+.ws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ws{background:#fff;border-radius:12px;padding:28px;text-align:center;border:1px solid #e0ddd5;transition:.3s}
+.ws:hover{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.ws-icon{font-size:2rem;margin-bottom:12px}
+.ws h3{font-size:1rem;margin-bottom:4px}.ws p{color:#888;font-size:.82rem;line-height:1.6;margin-bottom:8px}
+.ws-price{color:var(--amber);font-weight:600}
+footer{padding:32px 0;text-align:center;color:#aaa;font-size:.8rem;border-top:1px solid #ddd}
+@media(max-width:768px){.hero h1{font-size:2.2rem}.terrain-grid{grid-template-columns:repeat(2,1fr)}.ws-grid{grid-template-columns:1fr}nav ul{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="container"><div class="logo">Cole Mercer</div><ul><li><a href="#portfolio">Portfolio</a></li><li><a href="#prints">Prints</a></li><li><a href="#workshops">Workshops</a></li></ul></div></nav>
+<section class="hero"><div><div class="hero-icon">🏔️</div><h1>Wild Places</h1><p>Landscape &middot; Nature &middot; Fine Art</p></div></section>
+<section class="portfolio" id="portfolio"><div class="container"><h2>By Terrain</h2><div class="terrain-grid">
+<div class="terrain"><div class="terrain-bg">⛰️</div><div class="terrain-info"><h3>Mountains</h3></div></div>
+<div class="terrain"><div class="terrain-bg">🌊</div><div class="terrain-info"><h3>Coast</h3></div></div>
+<div class="terrain"><div class="terrain-bg">🌲</div><div class="terrain-info"><h3>Forest</h3></div></div>
+<div class="terrain"><div class="terrain-bg">🏜️</div><div class="terrain-info"><h3>Desert</h3></div></div>
+</div></div></section>
+<section class="prints" id="prints"><div class="container"><h2>Fine Art Prints</h2><p>Museum-quality prints on Hahnemuhle Photo Rag. Each signed, numbered, and shipped worldwide.</p><div class="print-sizes">
+<div class="size-opt"><h3>16×24"</h3><p>From $180</p></div>
+<div class="size-opt"><h3>24×36"</h3><p>From $320</p></div>
+<div class="size-opt"><h3>40×60"</h3><p>From $580</p></div>
+</div></div></section>
+<section class="workshops" id="workshops"><div class="container"><h2>Field Workshops</h2><div class="ws-grid">
+<div class="ws"><div class="ws-icon">🏔️</div><h3>Patagonia Expedition</h3><p>7 days of landscape photography in Torres del Paine.</p><div class="ws-price">$3,200</div></div>
+<div class="ws"><div class="ws-icon">🌅</div><h3>Iceland Winter</h3><p>5 days chasing northern lights and glacial ice.</p><div class="ws-price">$2,800</div></div>
+<div class="ws"><div class="ws-icon">🍂</div><h3>New England Autumn</h3><p>4 days of fall foliage in Vermont and New Hampshire.</p><div class="ws-price">$1,600</div></div>
+</div></div></section>
+<footer><div class="container">&copy; 2025 Cole Mercer Photography. All rights reserved.</div></footer>
+</body>
+</html>

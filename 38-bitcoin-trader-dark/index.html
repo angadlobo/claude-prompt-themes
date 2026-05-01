@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NexBit - Trade the Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0B0B0F;--neon:#00FF88;--blue:#0088FF;--dgray:#1A1A2E;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Exo 2',sans-serif;color:var(--white);background:var(--black)}
+a{text-decoration:none;color:inherit}
+code,.mono{font-family:'JetBrains Mono',monospace}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;background:rgba(11,11,15,.95);border-bottom:1px solid #222;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.logo{font-size:1.5rem;font-weight:800;color:var(--neon);font-family:'JetBrains Mono',monospace}
+nav ul{display:flex;list-style:none;gap:1.5rem}
+nav ul a{font-size:.9rem;font-weight:600;transition:color .3s}
+nav ul a:hover{color:var(--neon)}
+.hamburger{display:none;font-size:1.5rem;cursor:pointer;background:none;border:none;color:var(--neon)}
+.hero{background:linear-gradient(180deg,var(--black),var(--dgray));text-align:center;padding:6rem 5% 5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:50%;left:50%;width:600px;height:600px;background:radial-gradient(circle,rgba(0,255,136,.08),transparent 70%);transform:translate(-50%,-50%);pointer-events:none}
+.hero .icon{font-size:4.5rem;margin-bottom:1rem}
+.hero h1{font-size:3rem;font-weight:800;margin-bottom:1rem}
+.hero h1 span{color:var(--neon)}
+.hero p{font-size:1.15rem;max-width:600px;margin:0 auto 2rem;color:#aaa}
+.btn{display:inline-block;padding:.85rem 2rem;border-radius:4px;font-weight:700;cursor:pointer;transition:all .3s;border:none;font-family:inherit;font-size:1rem}
+.btn-neon{background:var(--neon);color:var(--black)}
+.btn-neon:hover{box-shadow:0 0 20px rgba(0,255,136,.5);transform:translateY(-2px)}
+.btn-blue{background:transparent;border:2px solid var(--blue);color:var(--blue);margin-left:1rem}
+.btn-blue:hover{background:var(--blue);color:var(--white)}
+.ticker{background:var(--dgray);padding:1rem 5%;display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:.9rem;border-bottom:1px solid #2a2a3e}
+.ticker span{color:#888}
+.ticker .up{color:var(--neon)}
+.ticker .down{color:#FF4444}
+section{padding:4rem 5%}
+.section-title{text-align:center;font-size:2rem;margin-bottom:.5rem}
+.section-sub{text-align:center;color:#888;margin-bottom:3rem}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;max-width:1100px;margin:0 auto}
+.feature-card{background:var(--dgray);border:1px solid #2a2a3e;border-radius:8px;padding:2rem;text-align:center;transition:all .3s;position:relative;overflow:hidden}
+.feature-card:hover{border-color:var(--neon);box-shadow:0 0 30px rgba(0,255,136,.1)}
+.feature-card .emoji{font-size:2.5rem;margin-bottom:1rem}
+.feature-card h3{margin-bottom:.5rem;font-size:1.1rem}
+.feature-card p{color:#888;font-size:.9rem;line-height:1.5}
+.fee-section{background:var(--dgray)}
+.fee-table{max-width:900px;margin:0 auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:1rem;text-align:center;border-bottom:1px solid #2a2a3e;font-family:'JetBrains Mono',monospace;font-size:.9rem}
+th{color:var(--neon);font-weight:600;text-transform:uppercase;font-size:.8rem;letter-spacing:1px}
+td:first-child{text-align:left;font-family:'Exo 2',sans-serif}
+.highlight-row{color:var(--neon);font-weight:700}
+.app-section{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.app-mockup{text-align:center;font-size:8rem;background:var(--dgray);border-radius:20px;padding:3rem;border:1px solid #2a2a3e}
+.app-content h2{font-size:2rem;margin-bottom:1rem}
+.app-content p{color:#aaa;line-height:1.7;margin-bottom:1.5rem}
+.app-features{list-style:none}
+.app-features li{padding:.5rem 0;color:#ccc;font-size:.95rem}
+.app-features li::before{content:'✓ ';color:var(--neon);font-weight:700}
+.security{background:var(--dgray)}
+.security-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1000px;margin:0 auto}
+.sec-card{background:var(--black);border:1px solid #2a2a3e;border-radius:8px;padding:2rem;text-align:center}
+.sec-card .emoji{font-size:2.5rem;margin-bottom:1rem}
+.sec-card h3{color:var(--neon);margin-bottom:.5rem}
+.sec-card p{color:#888;font-size:.9rem;line-height:1.5}
+.cta-section{text-align:center;background:linear-gradient(180deg,var(--black),var(--dgray));position:relative}
+.cta-section::before{content:'';position:absolute;top:0;left:50%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,136,255,.08),transparent 70%);transform:translate(-50%,-50%);pointer-events:none}
+.cta-section h2{font-size:2.2rem;margin-bottom:1rem}
+.cta-section p{color:#888;max-width:500px;margin:0 auto 2rem}
+footer{background:var(--dgray);border-top:1px solid #2a2a3e;text-align:center;padding:2rem 5%;color:#666;font-size:.9rem}
+footer a:hover{color:var(--neon)}
+@media(max-width:900px){.features-grid{grid-template-columns:repeat(2,1fr)}.app-section{grid-template-columns:1fr}.app-mockup{font-size:5rem;padding:2rem}.security-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.features-grid{grid-template-columns:1fr}.hero h1{font-size:2rem}nav ul{display:none;position:absolute;top:100%;left:0;width:100%;background:rgba(11,11,15,.98);flex-direction:column;padding:1rem 5%;border-bottom:1px solid #222}nav ul.active{display:flex}.hamburger{display:block}.btn-blue{margin-left:0;margin-top:.5rem}.ticker{gap:1.5rem;font-size:.8rem}table{font-size:.75rem}th,td{padding:.6rem .3rem}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">NEXBIT</div>
+<button class="hamburger" onclick="document.querySelector('nav ul').classList.toggle('active')">&#9776;</button>
+<ul>
+<li><a href="#features">Features</a></li>
+<li><a href="#fees">Fees</a></li>
+<li><a href="#app">App</a></li>
+<li><a href="#security">Security</a></li>
+<li><a href="#cta">Sign Up</a></li>
+</ul>
+</nav>
+
+<div class="ticker">
+<span>BTC <span class="up">$67,842.30 +2.4%</span></span>
+<span>ETH <span class="up">$3,521.18 +1.8%</span></span>
+<span>SOL <span class="down">$142.55 -0.6%</span></span>
+<span>BNB <span class="up">$584.20 +0.9%</span></span>
+</div>
+
+<section class="hero">
+<div class="icon">₿</div>
+<h1>Trade the <span>Future</span></h1>
+<p>The next-generation crypto exchange built for speed, security, and serious traders. Start trading with as little as $10.</p>
+<a href="#cta" class="btn btn-neon">Open Account</a>
+<a href="#features" class="btn btn-blue">Learn More</a>
+</section>
+
+<section id="features">
+<h2 class="section-title">Why NexBit</h2>
+<p class="section-sub">Built different. Built better.</p>
+<div class="features-grid">
+<div class="feature-card"><div class="emoji">🔒</div><h3>Security First</h3><p>Military-grade encryption with multi-sig cold storage for 98% of assets.</p></div>
+<div class="feature-card"><div class="emoji">⚡</div><h3>Lightning Speed</h3><p>Execute trades in under 10ms with our matching engine processing 1M+ TPS.</p></div>
+<div class="feature-card"><div class="emoji">📊</div><h3>Pro Analytics</h3><p>Advanced charting, order book depth, and real-time market data feeds.</p></div>
+<div class="feature-card"><div class="emoji">💰</div><h3>Lowest Fees</h3><p>Industry-leading fees starting at 0.01% for makers. Volume discounts available.</p></div>
+</div>
+</section>
+
+<section id="fees" class="fee-section">
+<h2 class="section-title">Fee Comparison</h2>
+<p class="section-sub">See how NexBit stacks up against the competition</p>
+<div class="fee-table">
+<table>
+<thead><tr><th>Exchange</th><th>Maker Fee</th><th>Taker Fee</th><th>Withdrawal</th><th>Deposit</th></tr></thead>
+<tbody>
+<tr class="highlight-row"><td>NexBit</td><td>0.01%</td><td>0.05%</td><td>Free</td><td>Free</td></tr>
+<tr><td>Exchange A</td><td>0.10%</td><td>0.10%</td><td>$5.00</td><td>Free</td></tr>
+<tr><td>Exchange B</td><td>0.16%</td><td>0.26%</td><td>$10.00</td><td>$2.00</td></tr>
+<tr><td>Exchange C</td><td>0.20%</td><td>0.40%</td><td>$15.00</td><td>Free</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="app">
+<div class="app-section">
+<div class="app-mockup">📱</div>
+<div class="app-content">
+<h2>Trade <span style="color:var(--neon)">Anywhere</span></h2>
+<p>Our mobile app puts the full power of NexBit in your pocket. Available on iOS and Android.</p>
+<ul class="app-features">
+<li>Real-time price alerts and notifications</li>
+<li>Biometric authentication</li>
+<li>One-tap trading with saved orders</li>
+<li>Full charting suite with 50+ indicators</li>
+<li>Instant deposits and withdrawals</li>
+</ul>
+<div style="margin-top:1.5rem"><a href="#cta" class="btn btn-neon">Download App</a></div>
+</div>
+</div>
+</section>
+
+<section id="security" class="security">
+<h2 class="section-title">Security Features</h2>
+<p class="section-sub">Your assets are protected by industry-leading security</p>
+<div class="security-grid">
+<div class="sec-card"><div class="emoji">🛡️</div><h3>Cold Storage</h3><p>98% of all assets stored in air-gapped cold wallets with multi-signature authorization.</p></div>
+<div class="sec-card"><div class="emoji">🔐</div><h3>2FA & Biometrics</h3><p>Hardware key support, TOTP, and biometric authentication for every transaction.</p></div>
+<div class="sec-card"><div class="emoji">🏦</div><h3>Insurance Fund</h3><p>$500M insurance fund backed by leading insurers to protect against unlikely breaches.</p></div>
+</div>
+</section>
+
+<section id="cta" class="cta-section">
+<h2>Ready to <span style="color:var(--neon)">Start Trading</span>?</h2>
+<p>Join 2M+ traders on NexBit. Create your account in under 2 minutes and get $50 in free BTC.</p>
+<a href="#" class="btn btn-neon" onclick="event.preventDefault();alert('Account created!')">Open Account</a>
+</section>
+
+<footer>
+<p>&copy; 2025 NexBit</p>
+</footer>
+</body>
+</html>

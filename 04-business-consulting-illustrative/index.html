@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Consulting - Business Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#1B2A4A;--gold:#D4AF37;--light:#F7F7F7;--white:#FFFFFF;--text:#333}
+body{font-family:'Poppins',sans-serif;color:var(--text)}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+nav{background:var(--white);padding:16px 0;position:fixed;width:100%;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.06)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.4rem;font-weight:700;color:var(--navy)}
+.logo span{color:var(--gold)}
+nav ul{list-style:none;display:flex;gap:28px}
+nav a{text-decoration:none;color:var(--text);font-size:.9rem;font-weight:500}
+.nav-cta{background:var(--navy);color:#fff;padding:10px 28px;border-radius:6px;font-size:.85rem;font-weight:600}
+
+.hero{padding:160px 0 100px;background:var(--light);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-100px;top:-100px;width:400px;height:400px;background:var(--gold);opacity:.08;border-radius:50%}
+.hero .container{display:flex;align-items:center;gap:60px}
+.hero-text{flex:1}
+.hero-text h1{font-size:2.8rem;color:var(--navy);line-height:1.2;margin-bottom:20px;font-weight:700}
+.hero-text p{color:#666;font-size:1.05rem;line-height:1.8;margin-bottom:32px}
+.btn{display:inline-block;padding:14px 36px;border-radius:8px;font-weight:600;text-decoration:none;font-size:.95rem;transition:.3s}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:#142040}
+.btn-secondary{background:transparent;color:var(--navy);border:2px solid var(--navy);margin-left:12px}
+.hero-visual{flex:1;background:var(--white);border-radius:20px;height:400px;display:flex;align-items:center;justify-content:center;font-size:6rem;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+
+.services{padding:100px 0}
+.section-header{text-align:center;margin-bottom:60px}
+.section-header h2{font-size:2rem;color:var(--navy);margin-bottom:12px}
+.section-header p{color:#888;max-width:520px;margin:0 auto;font-size:.95rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.svc{background:var(--white);border:1px solid #eee;border-radius:16px;padding:36px;text-align:center;transition:.3s}
+.svc:hover{box-shadow:0 12px 40px rgba(0,0,0,.08);transform:translateY(-4px)}
+.svc-icon{width:64px;height:64px;background:var(--light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.6rem}
+.svc h3{color:var(--navy);margin-bottom:10px;font-size:1.1rem}
+.svc p{color:#888;font-size:.88rem;line-height:1.7}
+
+.process{padding:100px 0;background:var(--light)}
+.process h2{text-align:center;font-size:2rem;color:var(--navy);margin-bottom:60px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
+.steps::before{content:'';position:absolute;top:40px;left:16%;right:16%;height:2px;background:var(--gold);opacity:.3}
+.step{text-align:center;position:relative}
+.step-num{width:80px;height:80px;background:var(--navy);color:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;margin:0 auto 20px;position:relative;z-index:2}
+.step h3{color:var(--navy);margin-bottom:8px}
+.step p{color:#888;font-size:.88rem;line-height:1.6}
+
+.clients{padding:80px 0;border-top:1px solid #eee}
+.clients h2{text-align:center;font-size:1.2rem;color:#888;font-weight:400;margin-bottom:40px;letter-spacing:2px;text-transform:uppercase}
+.client-logos{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;align-items:center}
+.client-logo{background:var(--light);padding:16px 32px;border-radius:8px;color:#aaa;font-weight:600;font-size:.9rem}
+
+.testimonials{padding:100px 0;background:var(--navy)}
+.testimonials h2{color:#fff;text-align:center;font-size:2rem;margin-bottom:60px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi{background:rgba(255,255,255,.08);border-radius:16px;padding:32px;border:1px solid rgba(255,255,255,.1)}
+.testi p{color:rgba(255,255,255,.8);font-size:.92rem;line-height:1.7;font-style:italic;margin-bottom:20px}
+.testi-author{color:var(--gold);font-weight:600;font-size:.85rem}
+
+.contact{padding:100px 0}
+.contact .container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.contact h2{font-size:2rem;color:var(--navy);margin-bottom:16px}
+.contact>div>p{color:#888;line-height:1.8;margin-bottom:24px}
+.form{background:var(--light);padding:40px;border-radius:16px}
+.form input,.form textarea{width:100%;padding:14px 16px;border:1px solid #ddd;border-radius:8px;margin-bottom:14px;font-family:inherit;font-size:.95rem;background:#fff}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--gold)}
+.form textarea{height:100px;resize:vertical}
+.form button{width:100%;padding:16px;background:var(--navy);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:1rem;font-weight:600;cursor:pointer}
+
+footer{padding:40px 0;background:var(--navy);text-align:center;color:rgba(255,255,255,.5);font-size:.85rem}
+@media(max-width:768px){
+  .hero .container,.contact .container{flex-direction:column}
+  .services-grid,.steps,.testi-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2rem}
+  .hero-visual{width:100%}
+  nav ul{display:none}
+  .contact .container{grid-template-columns:1fr}
+  .steps::before{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="container">
+  <div class="logo">Apex<span>.</span></div>
+  <ul><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a href="#contact" class="nav-cta">Free Consultation</a>
+</div></nav>
+
+<section class="hero"><div class="container">
+  <div class="hero-text">
+    <h1>Strategic Growth for Ambitious Businesses</h1>
+    <p>We partner with forward-thinking organizations to unlock growth, optimize operations, and build lasting competitive advantages.</p>
+    <a href="#contact" class="btn btn-primary">Get Started</a>
+    <a href="#services" class="btn btn-secondary">Learn More</a>
+  </div>
+  <div class="hero-visual">📊</div>
+</div></section>
+
+<section class="services" id="services"><div class="container">
+  <div class="section-header"><h2>Our Expertise</h2><p>Comprehensive consulting services designed to accelerate your business transformation.</p></div>
+  <div class="services-grid">
+    <div class="svc"><div class="svc-icon">📈</div><h3>Growth Strategy</h3><p>Market analysis, competitive positioning, and actionable growth roadmaps tailored to your goals.</p></div>
+    <div class="svc"><div class="svc-icon">⚙️</div><h3>Operations</h3><p>Streamline processes, reduce costs, and build scalable operational frameworks.</p></div>
+    <div class="svc"><div class="svc-icon">💡</div><h3>Digital Transformation</h3><p>Leverage technology to modernize your business and create new value streams.</p></div>
+    <div class="svc"><div class="svc-icon">👥</div><h3>Change Management</h3><p>Navigate organizational change with proven frameworks and stakeholder alignment.</p></div>
+    <div class="svc"><div class="svc-icon">🎯</div><h3>M&A Advisory</h3><p>End-to-end merger and acquisition support from due diligence to integration.</p></div>
+    <div class="svc"><div class="svc-icon">📋</div><h3>Risk & Compliance</h3><p>Identify, assess, and mitigate risks while ensuring regulatory compliance.</p></div>
+  </div>
+</div></section>
+
+<section class="process" id="process"><div class="container">
+  <h2>How We Work</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><h3>Discover</h3><p>Deep-dive into your business, market, and challenges through stakeholder interviews and data analysis.</p></div>
+    <div class="step"><div class="step-num">2</div><h3>Strategize</h3><p>Develop tailored solutions with clear milestones, KPIs, and implementation roadmaps.</p></div>
+    <div class="step"><div class="step-num">3</div><h3>Execute</h3><p>Work alongside your team to implement changes, measure impact, and iterate for results.</p></div>
+  </div>
+</div></section>
+
+<section class="clients"><div class="container">
+  <h2>Trusted by leading brands</h2>
+  <div class="client-logos">
+    <div class="client-logo">Acme Corp</div><div class="client-logo">Vertex Inc</div><div class="client-logo">NovaTech</div><div class="client-logo">Horizon Group</div><div class="client-logo">BlueWave</div>
+  </div>
+</div></section>
+
+<section class="testimonials" id="testimonials"><div class="container">
+  <h2>Client Success Stories</h2>
+  <div class="testi-grid">
+    <div class="testi"><p>"Apex transformed our go-to-market strategy, resulting in 40% revenue growth within 18 months."</p><div class="testi-author">— Sarah Chen, CEO at NovaTech</div></div>
+    <div class="testi"><p>"Their operational expertise saved us $2.3M annually while improving team productivity by 60%."</p><div class="testi-author">— Marcus Webb, COO at Vertex</div></div>
+    <div class="testi"><p>"The most strategic and hands-on consulting team we've ever worked with. True partners."</p><div class="testi-author">— Lisa Park, VP at Horizon</div></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="container">
+  <div><h2>Let's Build Your Growth Strategy</h2><p>Schedule a complimentary 30-minute consultation to discuss your business challenges and explore how we can help.</p></div>
+  <div class="form">
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email Address">
+    <input type="text" placeholder="Company">
+    <textarea placeholder="Tell us about your business challenge..."></textarea>
+    <button>Schedule Free Consultation</button>
+  </div>
+</div></section>
+
+<footer><div class="container">&copy; 2025 Apex Consulting. All rights reserved.</div></footer>
+</body>
+</html>

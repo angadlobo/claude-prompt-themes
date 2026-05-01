@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>STRIDE - Running Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#FF6D00;--charcoal:#212121;--green:#4CAF50;--blue:#03A9F4;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--charcoal);line-height:1.7}
+h1,h2,h3,h4{font-family:'Oswald',sans-serif;text-transform:uppercase}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+/* Nav */
+nav{background:var(--charcoal);padding:14px 0;position:sticky;top:0;z-index:100}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+nav .logo{font-family:'Oswald',sans-serif;font-size:1.8rem;color:var(--orange);font-weight:700;letter-spacing:4px}
+nav ul{list-style:none;display:flex;gap:25px}
+nav ul a{color:rgba(255,255,255,.8);font-size:.85rem;font-weight:500;transition:color .3s}
+nav ul a:hover{color:var(--orange)}
+.m-toggle{display:none;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer}
+/* Hero */
+.hero{background:var(--charcoal);color:#fff;text-align:center;padding:100px 20px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(255,109,0,.03) 60px,rgba(255,109,0,.03) 61px)}
+.hero .icon{font-size:4rem;margin-bottom:10px}
+.hero h1{font-size:4.5rem;letter-spacing:3px;margin-bottom:15px}
+.hero h1 span{color:var(--orange)}
+.hero p{font-size:1.1rem;opacity:.7;max-width:500px;margin:0 auto 30px}
+.hero .cta{display:inline-block;background:var(--orange);color:#fff;padding:14px 40px;font-family:'Oswald',sans-serif;font-size:1rem;text-transform:uppercase;letter-spacing:2px;border-radius:4px;transition:background .3s}
+.hero .cta:hover{background:#E65100}
+/* Timeline Posts */
+.posts{padding:80px 0}
+.posts h2{text-align:center;font-size:2rem;margin-bottom:50px;color:var(--charcoal)}
+.timeline{max-width:800px;margin:0 auto;position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:3px;background:var(--orange)}
+.timeline-item{position:relative;margin-bottom:40px;background:#f9f9f9;border-radius:10px;padding:25px 30px;border-left:4px solid var(--orange)}
+.timeline-item::before{content:'';position:absolute;left:-33px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--orange);border:3px solid #fff}
+.timeline-item .date{font-size:.75rem;color:var(--orange);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:5px}
+.timeline-item h3{font-size:1.2rem;margin-bottom:8px}
+.timeline-item p{font-size:.9rem;color:#666}
+/* Race Recap */
+.race-recap{padding:80px 0;background:var(--charcoal);color:#fff}
+.race-recap h2{text-align:center;font-size:2rem;margin-bottom:50px}
+.recap-card{max-width:800px;margin:0 auto;background:rgba(255,255,255,.05);border-radius:12px;padding:40px;border:1px solid rgba(255,255,255,.1)}
+.recap-card .title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap;gap:10px}
+.recap-card h3{font-size:1.5rem}
+.recap-card .badge{font-size:2.5rem}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat-box{background:rgba(255,255,255,.08);border-radius:8px;padding:20px}
+.stat-box .num{font-family:'Oswald',sans-serif;font-size:2rem;color:var(--orange);display:block}
+.stat-box .label{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;opacity:.6;margin-top:4px}
+/* Training Plans */
+.training{padding:80px 0}
+.training h2{text-align:center;font-size:2rem;margin-bottom:50px}
+.training-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.train-card{border:2px solid #eee;border-radius:10px;padding:30px;text-align:center;transition:border-color .3s}
+.train-card:hover{border-color:var(--orange)}
+.train-card .icon{font-size:2.5rem;margin-bottom:12px}
+.train-card h3{font-size:1.1rem;margin-bottom:8px}
+.train-card p{font-size:.85rem;color:#777;margin-bottom:15px}
+.train-card .dl{display:inline-block;background:var(--orange);color:#fff;padding:10px 24px;border-radius:6px;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+/* Gear Reviews */
+.gear{padding:80px 0;background:#f5f5f5}
+.gear h2{text-align:center;font-size:2rem;margin-bottom:50px}
+.gear-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.gear-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.gear-card .img{height:160px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.gear-card .body{padding:20px}
+.gear-card h3{font-size:1rem;margin-bottom:4px}
+.gear-card .stars{color:var(--orange);margin-bottom:8px;font-size:.9rem}
+.gear-card p{font-size:.85rem;color:#777}
+/* Race Calendar */
+.calendar{padding:80px 0}
+.calendar h2{text-align:center;font-size:2rem;margin-bottom:50px}
+.cal-list{max-width:800px;margin:0 auto}
+.cal-item{display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid #eee}
+.cal-date{background:var(--orange);color:#fff;border-radius:8px;padding:12px 16px;text-align:center;min-width:70px;font-family:'Oswald',sans-serif}
+.cal-date .month{font-size:.7rem;text-transform:uppercase;letter-spacing:1px}
+.cal-date .day{font-size:1.8rem;font-weight:700;line-height:1}
+.cal-info h3{font-size:1rem;margin-bottom:2px}
+.cal-info p{font-size:.85rem;color:#777}
+.cal-info .dist{display:inline-block;background:var(--green);color:#fff;padding:2px 10px;border-radius:10px;font-size:.7rem;font-weight:600;margin-top:4px}
+/* Community Signup */
+.community{padding:80px 0;background:var(--orange);color:#fff;text-align:center}
+.community h2{font-size:2.5rem;margin-bottom:10px}
+.community p{opacity:.9;margin-bottom:30px}
+.community form{display:flex;max-width:480px;margin:0 auto;gap:10px}
+.community input{flex:1;padding:14px 18px;border:none;border-radius:6px;font-family:'Inter',sans-serif;font-size:.9rem}
+.community button{padding:14px 28px;background:var(--charcoal);color:#fff;border:none;border-radius:6px;cursor:pointer;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:2px;font-size:.9rem;transition:background .3s}
+.community button:hover{background:#333}
+/* Footer */
+footer{background:var(--charcoal);color:rgba(255,255,255,.5);text-align:center;padding:30px 20px;font-size:.85rem}
+@media(max-width:900px){
+ .stats-grid{grid-template-columns:repeat(2,1fr)}
+ .training-grid,.gear-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .hero h1{font-size:2.5rem}
+ nav ul{display:none}
+ .m-toggle{display:block}
+ nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--charcoal);padding:20px;gap:12px}
+ .stats-grid,.training-grid,.gear-grid{grid-template-columns:1fr}
+ .cal-item{flex-direction:column;text-align:center}
+ .community form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav>
+ <div class="container">
+  <div class="logo">STRIDE</div>
+  <button class="m-toggle" onclick="this.parentElement.parentElement.classList.toggle('open')">&#9776;</button>
+  <ul>
+   <li><a href="#">Blog</a></li>
+   <li><a href="#">Training</a></li>
+   <li><a href="#">Gear</a></li>
+   <li><a href="#">Races</a></li>
+   <li><a href="#">Community</a></li>
+  </ul>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="container">
+  <div class="icon">🏃</div>
+  <h1>Every Mile <span>Matters</span></h1>
+  <p>Training tips, race recaps, and the running community that keeps you going.</p>
+  <a href="#" class="cta">Start Running</a>
+ </div>
+</section>
+
+<section class="posts">
+ <div class="container">
+  <h2>Latest Posts</h2>
+  <div class="timeline">
+   <div class="timeline-item">
+    <div class="date">April 28, 2025</div>
+    <h3>Why I Switched to Morning Runs</h3>
+    <p>After years of evening runs, I made the switch and it transformed my training. Here's what happened when I started chasing sunrises instead of sunsets.</p>
+   </div>
+   <div class="timeline-item">
+    <div class="date">April 22, 2025</div>
+    <h3>Nutrition for Your First Marathon</h3>
+    <p>What to eat before, during, and after your race. A complete fueling guide from a certified sports nutritionist and fellow marathoner.</p>
+   </div>
+   <div class="timeline-item">
+    <div class="date">April 15, 2025</div>
+    <h3>Dealing With Runner's Knee</h3>
+    <p>I spent 6 months recovering from runner's knee. Here are the PT exercises that got me back on the road, plus the mistakes to avoid.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="race-recap">
+ <div class="container">
+  <h2>Race Recap</h2>
+  <div class="recap-card">
+   <div class="title-row">
+    <h3>Boston Marathon 2025</h3>
+    <div class="badge">🏅</div>
+   </div>
+   <div class="stats-grid">
+    <div class="stat-box"><span class="num">26.2</span><span class="label">Miles</span></div>
+    <div class="stat-box"><span class="num">3:18</span><span class="label">Finish Time</span></div>
+    <div class="stat-box"><span class="num">7:34</span><span class="label">Avg Pace/Mi</span></div>
+    <div class="stat-box"><span class="num">782</span><span class="label">Elev. Gain (ft)</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="training">
+ <div class="container">
+  <h2>Training Plans</h2>
+  <div class="training-grid">
+   <div class="train-card">
+    <div class="icon">🏃‍♀️</div>
+    <h3>Couch to 5K</h3>
+    <p>8-week beginner plan to get you from zero to your first 5K finish line.</p>
+    <a href="#" class="dl">Download</a>
+   </div>
+   <div class="train-card">
+    <div class="icon">⚡</div>
+    <h3>Half Marathon PR</h3>
+    <p>12-week intermediate plan focused on speed work and tempo runs.</p>
+    <a href="#" class="dl">Download</a>
+   </div>
+   <div class="train-card">
+    <div class="icon">🏆</div>
+    <h3>Marathon Beast Mode</h3>
+    <p>16-week advanced plan with periodized training for race day glory.</p>
+    <a href="#" class="dl">Download</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="gear">
+ <div class="container">
+  <h2>Gear Reviews</h2>
+  <div class="gear-grid">
+   <div class="gear-card">
+    <div class="img" style="background:#E8F5E9">👟</div>
+    <div class="body">
+     <h3>CloudRunner Pro Max</h3>
+     <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+     <p>The best daily trainer I've tested this year. Cushioned, responsive, and durable.</p>
+    </div>
+   </div>
+   <div class="gear-card">
+    <div class="img" style="background:#FFF3E0">⌚</div>
+    <div class="body">
+     <h3>Garmin Forerunner 965</h3>
+     <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+     <p>Incredible GPS accuracy and training metrics. Battery life is a game changer.</p>
+    </div>
+   </div>
+   <div class="gear-card">
+    <div class="img" style="background:#E3F2FD">🎧</div>
+    <div class="body">
+     <h3>Shokz OpenRun Pro 2</h3>
+     <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+     <p>Open-ear design keeps you aware of traffic. Sound quality is surprisingly good.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="calendar">
+ <div class="container">
+  <h2>Race Calendar</h2>
+  <div class="cal-list">
+   <div class="cal-item">
+    <div class="cal-date"><span class="month">May</span><span class="day">18</span></div>
+    <div class="cal-info"><h3>Brooklyn Half Marathon</h3><p>Brooklyn, NY</p><span class="dist">13.1 mi</span></div>
+   </div>
+   <div class="cal-item">
+    <div class="cal-date"><span class="month">Jun</span><span class="day">07</span></div>
+    <div class="cal-info"><h3>Trail Beast 50K</h3><p>Asheville, NC</p><span class="dist">31 mi</span></div>
+   </div>
+   <div class="cal-item">
+    <div class="cal-date"><span class="month">Sep</span><span class="day">14</span></div>
+    <div class="cal-info"><h3>Chicago Marathon</h3><p>Chicago, IL</p><span class="dist">26.2 mi</span></div>
+   </div>
+   <div class="cal-item">
+    <div class="cal-date"><span class="month">Nov</span><span class="day">02</span></div>
+    <div class="cal-info"><h3>NYC Marathon</h3><p>New York, NY</p><span class="dist">26.2 mi</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="community">
+ <div class="container">
+  <h2>Join Run Club</h2>
+  <p>Weekly meetups, training partners, and a community that pushes you further.</p>
+  <form onsubmit="return false">
+   <input type="email" placeholder="Your email address">
+   <button type="submit">Join Now</button>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="container">&copy; 2025 Stride Running</div>
+</footer>
+</body>
+</html>
